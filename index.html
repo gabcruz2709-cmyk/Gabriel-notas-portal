@@ -2159,7 +2159,7 @@ var _titOrig=null;
 function tituloImpressao(){
   var t=T()[ta];var nm=t?t.nome:'Turma';
   var nomesBim={0:'1º Bimestre',1:'2º Bimestre',2:'3º Bimestre',3:'4º Bimestre',4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',8:'Gráficos',9:'Evolução do Aluno',10:'Comparativo',11:'Relatório',12:'Observações',13:'Evolução da Turma'};
-  var bm=nomesBim[ba]||'';
+  var bm=nomesBim[ba]||'';if(ba>=0&&ba<=3)bm='Notas do '+bm;
   return (nm+(bm?' - '+bm:'')+' - '+ano).replace(/[\\\/:*?"<>|]/g,'-');
 }
 window.addEventListener('beforeprint',function(){if(_titOrig===null)_titOrig=document.title;document.title=tituloImpressao();});
