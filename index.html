@@ -2154,6 +2154,16 @@ function abrirMenuPrint(){
     wrap.style.top=(r.bottom+8)+'px';
   }
 }
+// Nome do arquivo ao salvar/imprimir: "6º A - 1º Bimestre - 2027"
+var _titOrig=null;
+function tituloImpressao(){
+  var t=T()[ta];var nm=t?t.nome:'Turma';
+  var nomesBim={0:'1º Bimestre',1:'2º Bimestre',2:'3º Bimestre',3:'4º Bimestre',4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',8:'Gráficos',9:'Evolução do Aluno',10:'Comparativo',11:'Relatório',12:'Observações',13:'Evolução da Turma'};
+  var bm=nomesBim[ba]||'';
+  return (nm+(bm?' - '+bm:'')+' - '+ano).replace(/[\\\/:*?"<>|]/g,'-');
+}
+window.addEventListener('beforeprint',function(){if(_titOrig===null)_titOrig=document.title;document.title=tituloImpressao();});
+window.addEventListener('afterprint',function(){if(_titOrig!==null){document.title=_titOrig;_titOrig=null;}});
 function imprimirCom(orient){
   _pgOrient=orient;
   var st=document.getElementById('print-orient');
