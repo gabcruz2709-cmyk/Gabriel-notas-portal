@@ -999,6 +999,7 @@ tbody tr[hidden]{display:none}
   .rw tbody td{color:var(--txt)}
   .rw .nc:not(.baixo):not(.ns){color:var(--txt);font-weight:500}
 }
+@media screen and (min-width:769px){.stats-panel{padding-bottom:12px}.lista-cab{min-height:30px;padding-bottom:8px}.lista-tit{font-size:13px;font-weight:500;letter-spacing:0;color:var(--txt2)}}
 .oculto,.toolbar .oculto{display:none!important}
 
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
@@ -1599,7 +1600,7 @@ function bBim(t,bim){
   var bN=(N()[tid]&&N()[tid]['b'+bim])||{};
   var stats=cardsHtml(t,bim,function(i,c){return(bN[i]||{})[c];});
   var html=pH(t.nome,bn[bim]).replace('class="ph"','class="ph ph-imp"')+stats
-    +'<div class="ed-bar so-cel np"><span>Toque no nome para corrigir</span><button onclick="modoLista()">Concluir</button></div><div class="lista-cab np"><div class="lista-tit">'+t.nome+', '+bn[bim]+'<span>'+t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+'</span></div><div id="filtro-info" aria-live="polite"></div></div>'
+    +'<div class="ed-bar so-cel np"><span>Toque no nome para corrigir</span><button onclick="modoLista()">Concluir</button></div><div class="lista-cab np"><div class="lista-tit">'+t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+'</div><div id="filtro-info" aria-live="polite"></div></div>'
     +'<div class="bim-layout"><div class="table-wrap"><table><thead><tr>'
     +'<th class="ca">Aluno(a)</th>'
     +'<th><span class="th-p">Ativ. </span>Classe<br><small>(máx 3,0)</small></th>'
@@ -2809,7 +2810,7 @@ function pintaCel(){
   if(ts){ts.innerHTML='';T().forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x.nome;ts.appendChild(o);});
     var n=document.createElement('option');n.value='n';n.textContent=T().length?'+ Nova turma':'Criar turma';ts.appendChild(n);ts.value=t?String(ta):'n';}
   if(bs&&ba>3)bs.options[0].textContent={4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',8:'Gráfico',9:'Evolução do Aluno',10:'Comparativo',11:'Ata Final',12:'Observações',13:'Evolução da Turma'}[ba]||'Bimestre';
-  if(q)q.textContent=(t?t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+', ':'')+ano;
+  if(q)q.textContent=(t?t.alunos.length+(t.alunos.length===1?' aluno':' alunos'):'');
   document.querySelectorAll('.so-notas').forEach(function(e){e.style.display=t&&ba<4?'':'none';});
   topoCel();
   if(ba>3)nomesTab();
