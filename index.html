@@ -892,6 +892,113 @@ tbody tr[hidden]{display:none}
   .bim-layout th{width:49px}.bim-layout th.cm{width:44px}.bim-layout input.cell{width:43px}
 }
 @media screen and (max-width:768px){#tb-edl{order:3}#ord{order:4}.bim-layout input.cell,.bim-layout tr.abaixo input.cell{background:rgba(148,163,184,.17)}}
+/* ══ CELULAR: lista de alunos (nome + média; toque abre as notas) ══ */
+.nm-cel,.sub-cel{display:none}
+@media screen and (max-width:768px){
+  .view-bar,.pwa-btn,.pwa-btn.show{display:none!important}
+  /* topo: turma + bimestre + buscar + mais */
+  .app-header{height:64px;padding:0 10px 0 14px;gap:6px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:none}
+  .app-header>*:not(.cab-cel):not(.hdr-search){display:none!important}
+  .cab-cel{align-items:center;gap:4px;width:100%;min-width:0}
+  .cab-cel select{-webkit-appearance:none;appearance:none;border:none;outline-offset:-2px;height:48px;cursor:pointer;background:transparent no-repeat right 4px center url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")}
+  .cab-cel select option{background:var(--surface-solid);color:var(--txt);font-size:16px}
+  #tur-sel{font:800 25px var(--font);letter-spacing:-.03em;color:var(--txt);padding:0 26px 0 0;flex:0 0 auto;max-width:44%}
+  .cab-cel .bim-sel,.cab-cel .bim-sel.fora{display:block;flex:0 1 auto;min-width:0;margin-right:auto;border:none;border-radius:0;color:var(--accent);background-color:transparent;font:600 16px var(--font);padding:2px 24px 0 8px;text-overflow:ellipsis}
+  .cab-ic{flex:0 0 46px;width:46px;height:48px;border:none;background:none;color:var(--txt);border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .cab-ic .ms{font-size:25px}
+  .hdr-search,body.light .hdr-search{display:none;position:absolute;left:12px;right:12px;top:8px;height:48px;max-width:none;background:var(--surface2);border:none;padding:0 6px 0 14px;z-index:2}
+  body.buscando .hdr-search{display:flex}
+  body.buscando .cab-cel{visibility:hidden}
+  .hdr-search .cab-ic{flex-basis:44px;height:44px;color:var(--txt2)}
+  /* linha de situação */
+  .banner-container{padding:0 16px 10px}
+  .turma-banner{flex-direction:row!important;align-items:center!important;justify-content:space-between}
+  .turma-tabs{display:none}
+  .status-badge{font-size:13px}
+  .dot{width:7px;height:7px;box-shadow:none}
+  #qt-cel{font-size:13px;color:var(--txt2)}
+  /* cartões: uma linha */
+  .stats-panel{padding:4px 14px 12px;gap:8px}
+  .stat-card{min-height:62px;padding:9px 6px 8px;align-items:center;justify-content:center;gap:4px;text-align:center;flex-direction:column-reverse}
+  .stat-card .stat-val{font-size:21px}
+  .stat-card .stat-label{font-size:0}
+  .stat-card .stat-label::after{font-size:12px;letter-spacing:0;font-weight:500}
+  #sc-blue .stat-label::after{content:'Média'}#sc-green .stat-label::after{content:'Acima'}#sc-orange .stat-label::after{content:'Recup.'}#sc-red .stat-label::after{content:'Risco'}
+  /* a tabela vira lista (as mesmas notas, os mesmos campos) */
+  .bim-layout{padding:0 14px 110px;animation:none}
+  .table-wrap{border:none;border-radius:18px;overflow:hidden;background:var(--surface)}
+  .bim-layout table{display:block;min-width:0;width:100%}
+  .bim-layout thead{display:none}
+  .bim-layout tbody{display:block}
+  .bim-layout tbody tr,.bim-layout tbody tr:nth-child(even),.bim-layout tbody tr.abaixo,.bim-layout tbody tr:hover{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:transparent!important;border-bottom:1px solid var(--border)}
+  .bim-layout tbody tr:last-child{border-bottom:none}
+  .bim-layout tbody tr[hidden],.bim-layout tbody tr.busca-oculto{display:none}
+  .bim-layout tbody td{display:none;border:none;padding:0;background:none!important}
+  .bim-layout tbody td.ca{display:block;position:static;box-shadow:none;grid-column:1/5;width:auto!important;padding:12px 0 12px 16px!important}
+  .bim-layout tbody td.cm{display:flex;align-items:center;justify-content:flex-end;grid-column:5;grid-row:1;padding-right:18px;font-size:20px;font-weight:700;color:var(--txt);cursor:pointer}
+  .bim-layout tbody td.cm.baixo{color:var(--danger-txt)!important}
+  .bim-layout tr[data-vz] td.cm{font-size:0}
+  .bim-layout tr[data-vz] td.cm::after{content:'–';font-size:20px;color:var(--txt3)}
+  .bim-layout .nw{flex-wrap:nowrap;gap:8px;cursor:pointer;min-height:42px}
+  .bim-layout .nt{display:none}
+  .tx-cel{flex:1;min-width:0}
+  .nm-cel{display:block;font-size:16px;font-weight:500;line-height:1.3;color:var(--txt)}
+  .sub-cel{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--txt2);font-variant-numeric:tabular-nums}
+  tr.busca-dest .nm-cel{color:var(--accent)}
+  /* aluno aberto */
+  .bim-layout tbody tr[data-ab]{background:rgba(59,130,246,.09)!important;row-gap:0;padding-bottom:16px}
+  .bim-layout tr[data-ab] .sub-cel{display:none}
+  .bim-layout tr[data-ab] .nm-cel{font-weight:700}
+  .bim-layout tr[data-ab] td[data-l]{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .bim-layout tr[data-ab] td[data-l]:nth-child(2){padding-left:8px}
+  .bim-layout tr[data-ab] td[data-l].cr{padding-right:8px}
+  .bim-layout td[data-l]::before{content:attr(data-l);font-size:12px;font-weight:500;color:var(--txt2);letter-spacing:-.02em}
+  .bim-layout td[data-l]::after{content:attr(data-m);font-size:11.5px;color:var(--txt2)}
+  .bim-layout input.cell,.bim-layout .cr input.cell,.bim-layout tr.abaixo input.cell{width:56px;height:52px;font-size:19px;font-weight:600;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border2)}
+  .bim-layout .bo,.bim-layout .bo.has{display:none}
+  .bim-layout tr[data-ab] .bo{display:inline-flex;height:44px;width:44px;background:none;border:none}
+  .bim-layout .ct{top:-24px}
+  /* editar lista */
+  body.ed-lista .nm-cel,body.ed-lista .sub-cel,body.ed-lista .bim-layout tbody td.cm{display:none}
+  body.ed-lista .tx-cel{display:contents}
+  body.ed-lista .bim-layout tbody td.ca{grid-column:1/6;padding-right:12px!important}
+  body.ed-lista .bim-layout .nt{display:block;flex:1 1 auto;font-size:15px;text-decoration:underline;text-decoration-color:var(--border2);text-underline-offset:4px}
+  body.ed-lista .bim-layout .ni{flex:1 1 auto}
+  .ed-bar{display:none!important}
+  body.ed-lista .ed-bar{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:0 14px 12px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(59,130,246,.14);font-size:14px;color:var(--txt)}
+  .ed-bar button{height:44px;padding:0 18px;border:none;border-radius:10px;background:var(--primary2);color:#fff;font:600 14px var(--font)}
+  .lista-cab{padding:0 16px 10px}
+  /* análises: sem o cartão repetido da escola */
+  .ph{display:none}
+  .rw,.rs,.gc,.rc{border-radius:16px}
+  /* menu */
+  .sb-ano{display:flex!important;align-items:center;justify-content:space-between;padding:6px 6px 6px 14px;min-height:52px;font-size:15px;color:var(--txt2)}
+  .sb-ano .ms{font-size:22px;margin-right:14px}
+  .sb-ano .year-sel{height:44px;font-size:16px;background:var(--surface2);border:none}
+  /* folha de ações */
+  .acoes h3{margin-bottom:6px}
+  .acoes button{display:flex;align-items:center;gap:16px;width:100%;min-height:52px;padding:0 6px;border:none;background:none;color:var(--txt);font:500 16px var(--font);text-align:left}
+  .acoes button .ms{font-size:23px;color:var(--txt2)}
+  .acoes button.per,.acoes button.per .ms{color:var(--danger-txt)}
+  .acoes hr{border:none;border-top:1px solid var(--border);margin:6px 0}
+}
+.nm-tab{display:none}
+@media screen and (max-width:768px){
+  #tur-sel,.cab-cel .bim-sel,.cab-cel .bim-sel.fora{max-width:none}
+  #tur-sel{flex:0 0 auto}
+  .sub-cel{white-space:pre}
+  /* tabelas das análises: sem grade, só linhas finas */
+  .nm-tab{display:inline}.nm-orig{display:none}
+  .rw table,.rs table{border:none;box-shadow:none}
+  .rw{padding-left:14px;padding-right:14px}
+  .rw thead th,.rw tbody td,.rs thead th,.rs tbody td,.rc table th,.rc table td{border-left:none!important;border-right:none!important;border-top:none}
+  .rw thead th,.rs thead th,.rc thead th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;background:var(--surface-solid)!important}
+  .rw tbody tr,.rs tbody tr,.rc tbody tr,.rw tbody tr:nth-child(even),.rs tbody tr:nth-child(even),.rc tbody tr:nth-child(even),.rw tbody tr.abaixo,.rc tbody tr.abaixo,.rw tbody tr.alerta{background:transparent!important}
+  .rw tbody td.ca,.rs tbody td.ca,.rc tbody td.ca{background:var(--surface-solid)!important;box-shadow:none;font-size:14px;font-weight:500;line-height:1.3}
+  .rw thead th.ca,.rw tbody td.ca{min-width:136px;width:136px;max-width:136px;padding-left:16px}
+  .rw tbody td{color:var(--txt)}
+  .rw .nc:not(.baixo):not(.ns){color:var(--txt);font-weight:500}
+}
 .oculto,.toolbar .oculto{display:none!important}
 
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
@@ -1050,9 +1157,12 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
     <button class="sb-item" onclick="mudaBim(11);setSnav(this)"><span class="ms">description</span><span>Ata Final</span></button>
     <button class="sb-item" onclick="mudaBim(12);setSnav(this)"><span class="ms">chat_bubble</span><span>Observações</span></button>
     <div class="sb-section so-cel">Ajustes</div>
+    <div class="sb-ano so-cel"><span style="display:flex;align-items:center"><span class="ms">event</span>Ano letivo</span><span id="sb-ano"></span></div>
+    <button class="sb-item so-cel" onclick="togModo()"><span class="ms">contrast</span><span>Tema claro ou escuro</span></button>
+    <button class="sb-item so-cel oculto" id="pwa-item" onclick="toggleSidebar(false);instalarPWA()"><span class="ms">install_mobile</span><span>Instalar no celular</span></button>
     <button class="sb-item so-cel" onclick="toggleSidebar(false);addAluno()"><span class="ms">person_add</span><span>Novo aluno</span></button>
     <button class="sb-item so-cel" onclick="toggleSidebar(false);editTurma()"><span class="ms">edit</span><span>Editar turma</span></button>
-    <button class="sb-item so-cel" onclick="toggleSidebar(false);abrirAnos()"><span class="ms">calendar_today</span><span>Anos letivos</span></button>
+    <button class="sb-item so-cel" onclick="toggleSidebar(false);abrirAnos()"><span class="ms">calendar_today</span><span>Gerenciar anos letivos</span></button>
     <button class="sb-item so-cel" onclick="toggleSidebar(false);abrirEscola()"><span class="ms">school</span><span>Dados da escola e do portal</span></button>
     <button class="sb-item so-cel" onclick="sair()"><span class="ms">logout</span><span>Sair da conta</span></button>
   </nav>
@@ -1076,11 +1186,18 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 
 <!-- HEADER -->
 <header class="app-header">
+  <div class="cab-cel so-cel">
+  <select id="tur-sel" aria-label="Escolher a turma" onchange="trocaTurma(this)"></select>
+  <select class="bim-sel" id="bim-sel" aria-label="Escolher o bimestre" onchange="mudaBim(+this.value);this.blur();window.scrollTo(0,0)"><option value="-1" hidden>Escolher bimestre</option><option value="0">1º Bimestre</option><option value="1">2º Bimestre</option><option value="2">3º Bimestre</option><option value="3">4º Bimestre</option></select>
+  <button class="cab-ic" onclick="buscaCel(true)" aria-label="Pesquisar aluno"><span class="ms">search</span></button>
+  <button class="cab-ic" onclick="abreAcoes()" aria-label="Mais opções"><span class="ms">more_vert</span></button>
+  </div>
   <button class="hdr-btn hdr-menu np" onclick="ehCel()?toggleSidebar(true):sbToggle()" title="Mostrar ou ocultar o menu" aria-label="Mostrar ou ocultar o menu"><span class="ms">menu</span></button>
   <div class="hdr-search">
     <span class="ms">search</span>
     <input type="text" id="busca" placeholder="Pesquisar aluno..." oninput="buscar(this.value)">
     <span id="busca-cnt" style="font-size:10px;color:var(--txt3);white-space:nowrap"></span>
+    <button class="cab-ic so-cel" onclick="buscaCel(false)" aria-label="Fechar a busca"><span class="ms">close</span></button>
   </div>
   <span class="hdr-title" id="hdr-title" style="white-space:nowrap">1º Bimestre</span>
   <div class="hdr-btns">
@@ -1103,12 +1220,12 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
   <div class="turma-banner">
     <div class="status-badge np" title="Estado da conexão e do salvamento"><span class="dot" id="sdot"></span><span id="smsg">Conectando...</span></div>
     <div class="turma-tabs" id="ttabs"></div>
+    <span class="so-cel np" id="qt-cel"></span>
   </div>
 </div>
 
 <!-- BIMESTRES + AÇÕES -->
 <div class="view-bar">
-  <select class="bim-sel" id="bim-sel" aria-label="Escolher o bimestre" onchange="mudaBim(+this.value)"><option value="-1" hidden>Escolher bimestre</option><option value="0">1º Bimestre</option><option value="1">2º Bimestre</option><option value="2">3º Bimestre</option><option value="3">4º Bimestre</option></select>
   <div class="bim-seg so-pc" role="group" aria-label="Bimestre">
     <button class="btab active" onclick="mudaBim(0)">1º Bim</button>
     <button class="btab" onclick="mudaBim(1)">2º Bim</button>
@@ -1147,6 +1264,16 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 <div class="toast" id="toast"></div>
 <button class="pwa-btn" id="pwa-btn" onclick="instalarPWA()">&#128640; Instalar no celular</button>
 <!-- MODAIS -->
+<div class="overlay" id="ov-acoes"><div class="modal acoes"><h3>Opções</h3>
+<button onclick="acao(function(){imprimirCom('portrait')})"><span class="ms">print</span>Imprimir em retrato</button>
+<button onclick="acao(function(){imprimirCom('landscape')})"><span class="ms">print</span>Imprimir em paisagem</button>
+<div class="so-notas"><hr><button onclick="acao(function(){ordenar('alfa')})"><span class="ms">sort_by_alpha</span>Ordenar por nome</button>
+<button onclick="acao(function(){ordenar('nota')})"><span class="ms">sort</span>Ordenar pela menor média</button><hr>
+<button onclick="acao(addAluno)"><span class="ms">person_add</span>Adicionar aluno</button>
+<button onclick="acao(addLista)"><span class="ms">playlist_add</span>Colar lista de alunos</button>
+<button onclick="acao(function(){if(!document.body.classList.contains('ed-lista')){abreAluno(null);modoLista();}})"><span class="ms">edit</span>Corrigir nomes ou excluir alunos</button>
+<button class="per" onclick="acao(limparBim)"><span class="ms">delete_sweep</span>Limpar notas do bimestre</button></div>
+<div class="mb"><button style="justify-content:center;width:100%" onclick="fM('acoes')">Fechar</button></div></div></div>
 <div class="overlay" id="ov-confirm"><div class="modal"><h3 id="mc-t">Confirmar</h3><p id="mc-m"></p><div class="mb"><button onclick="fM('confirm')">Cancelar</button><button class="bd2" id="mc-ok" onclick="var cb=_mcb;fM('confirm');if(cb)cb();">Confirmar</button></div></div></div>
 <div class="overlay" id="ov-lista"><div class="modal"><h3>Lista de alunos</h3><p>Cole os nomes abaixo, um por linha.</p><textarea id="lst-in" placeholder="NOME DO ALUNO&#10;OUTRO NOME"></textarea><div class="mb"><button onclick="fM('lista')">Cancelar</button><button class="bc" onclick="okLista()">Adicionar</button></div></div></div>
 <div class="overlay" id="ov-turma"><div class="modal"><h3 id="ot-t">Turma</h3><label>Nome:</label><input type="text" id="ot-n" placeholder="Ex: 8º C"><div class="mb"><button onclick="fM('turma')">Cancelar</button><button class="bd2" id="ot-del" style="display:none" onclick="delTurma()">&#128465; Excluir</button><button class="bc" onclick="okTurma()">Salvar</button></div></div></div>
@@ -1410,7 +1537,7 @@ function bCell(campo,max,val,tid,bim,i){
 // ── TABELA BIM ──
 function calcM(tid,bim,i){
   var s=0;CL.forEach(function(campo,ci){var el=document.getElementById(tid+'_b'+bim+'_'+campo+i);if(el)s+=Math.min(parseFloat(el.value)||0,MX[ci]);});
-  var el=document.getElementById(tid+'_b'+bim+'_md'+i);if(el){el.textContent=s.toFixed(1);el.className='cm'+(s>0&&s<6?' baixo':'');}
+  var el=document.getElementById(tid+'_b'+bim+'_md'+i);if(el){el.textContent=vg(s.toFixed(1));el.className='cm'+(s>0&&s<6?' baixo':'');}
   var tr=document.getElementById(tid+'_b'+bim+'_tr'+i);if(tr)tr.className=s>0&&s<6?'abaixo':'';
 }
 function getOrd(t,bim){
@@ -1430,7 +1557,7 @@ function calcCards(t,get){
 }
 function txtCards(o){
   var p=function(v){return (o.total?Math.round(v/o.total*100):0)+'% dos alunos';};
-  return{blue:[o.avg.toFixed(1),o.n?o.n+(o.n===1?' aluno com nota':' alunos com nota'):'Sem notas lançadas'],green:[o.green,p(o.green)],orange:[o.orange,p(o.orange)],red:[o.red,'Abaixo de 4 pontos']};
+  return{blue:[vg(o.avg.toFixed(1)),o.n?o.n+(o.n===1?' aluno com nota':' alunos com nota'):'Sem notas lançadas'],green:[o.green,p(o.green)],orange:[o.orange,p(o.orange)],red:[o.red,'Abaixo de 4 pontos']};
 }
 function cardsHtml(t,bim,get){
   var x=txtCards(calcCards(t,get)),h='<div class="stats-panel">';
@@ -1472,7 +1599,7 @@ function bBim(t,bim){
   var bN=(N()[tid]&&N()[tid]['b'+bim])||{};
   var stats=cardsHtml(t,bim,function(i,c){return(bN[i]||{})[c];});
   var html=pH(t.nome,bn[bim]).replace('class="ph"','class="ph ph-imp"')+stats
-    +'<div class="lista-cab np"><div class="lista-tit">'+t.nome+', '+bn[bim]+'<span>'+t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+'</span></div><div id="filtro-info" aria-live="polite"></div></div>'
+    +'<div class="ed-bar so-cel np"><span>Toque no nome para corrigir</span><button onclick="modoLista()">Concluir</button></div><div class="lista-cab np"><div class="lista-tit">'+t.nome+', '+bn[bim]+'<span>'+t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+'</span></div><div id="filtro-info" aria-live="polite"></div></div>'
     +'<div class="bim-layout"><div class="table-wrap"><table><thead><tr>'
     +'<th class="ca">Aluno(a)</th>'
     +'<th><span class="th-p">Ativ. </span>Classe<br><small>(máx 3,0)</small></th>'
@@ -1487,14 +1614,14 @@ function bBim(t,bim){
     var hO=!!gO(tid,i);
     html+='<tr id="'+tid+'_b'+bim+'_tr'+i+'" class="'+(s>0&&s<6?'abaixo':'')+'">'
       +'<td class="ca"><div class="nw">'
-      +'<span class="nt" id="'+tid+'_b'+bim+'_nt'+i+'" onclick="edN(\''+tid+'\','+bim+','+i+')">'+item.nome+'</span>'
+      +'<span class="nt" id="'+tid+'_b'+bim+'_nt'+i+'" onclick="edN(\''+tid+'\','+bim+','+i+')">'+item.nome+'</span><span class="tx-cel"><span class="nm-cel">'+nmCel(item.nome)+'</span><span class="sub-cel"></span></span>'
       +'<input class="ni" id="'+tid+'_b'+bim+'_ni'+i+'" onblur="svN(\''+tid+'\','+bim+','+i+')" onkeydown="if(event.key===\'Enter\')svN(\''+tid+'\','+bim+','+i+')">'
       +'<button class="bo'+(hO?' has':'')+'" data-tid="'+tid+'" data-idx="'+i+'" onclick="abrirObsByEl(this)" title="'+(hO?'Ver observação':'Adicionar observação')+'"><span class="ms" style="font-size:14px">'+(hO?'chat':'chat_bubble_outline')+'</span></button>'
       +'<button class="bd" onclick="delAluno('+i+')" title="Excluir aluno"><span class="ms" style="font-size:14px">delete</span></button>'
       +'</div></td>'
-      +CL.map(function(campo,ci){return '<td>'+bCell(campo,MX[ci],r[campo]||'0.0',tid,bim,i)+'</td>';}).join('')
-      +'<td class="cm'+(s>0&&s<6?' baixo':'')+'" id="'+tid+'_b'+bim+'_md'+i+'">'+s.toFixed(1)+'</td>'
-      +'<td class="cr"><input inputmode="decimal" enterkeyhint="next" class="cell" type="number" min="0" max="10" step="0.1" value="'+(r.rec||'')+'" placeholder="—" id="'+tid+'_b'+bim+'_rc'+i+'" oninput="onN(\''+tid+'\','+bim+','+i+')"></td>'
+      +CL.map(function(campo,ci){return '<td data-l="'+['Classe','Formativa','Extraclasse','Diversif.'][ci]+'" data-m="até '+MX[ci]+',0">'+bCell(campo,MX[ci],r[campo]||'0.0',tid,bim,i)+'</td>';}).join('')
+      +'<td class="cm'+(s>0&&s<6?' baixo':'')+'" id="'+tid+'_b'+bim+'_md'+i+'">'+vg(s.toFixed(1))+'</td>'
+      +'<td class="cr" data-l="Recup." data-m="até 10"><input inputmode="decimal" enterkeyhint="next" class="cell" type="number" min="0" max="10" step="0.1" value="'+(r.rec||'')+'" placeholder="—" id="'+tid+'_b'+bim+'_rc'+i+'" oninput="onN(\''+tid+'\','+bim+','+i+')"></td>'
       +'</tr>';
   });
   return html+'</tbody></table></div></div>';
@@ -1766,6 +1893,7 @@ function render(){
   var turma=T()[ta],mc=document.getElementById('mc'),show=ba<4;
   if(!mc)return;
   if(!turma){
+    setTimeout(pintaCel,0);
     ['tb-add','tb-lst','tb-lmp','tb-edl'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
     var _fo=document.getElementById('ord');if(_fo)_fo.style.display='none';
     mc.innerHTML='<div class="im" style="margin:28px 20px"><div style="font-size:15px;font-weight:700;margin-bottom:6px">Nenhuma turma no ano letivo '+ano+'</div><div style="margin-bottom:16px">Crie as turmas deste ano para lançar as notas.</div>'+(roMode?'':'<button onclick="novaTurma()" style="padding:10px 22px;border-radius:99px;border:1.5px solid rgba(21,87,176,.35);background:var(--primary);color:#fff;font-weight:700;cursor:pointer;font-family:inherit">+ Criar primeira turma</button>')+'</div>';
@@ -1787,6 +1915,7 @@ function render(){
   if(roMode)setTimeout(aplicaRO,50);
   buscar(document.getElementById('busca').value||'');
   aplicaFiltro();
+  pintaCel();
 }
 function flushNow(){if(pend&&!roMode)autoSave();}
 function mudaBim(b){flushNow();ba=b;render();}
@@ -1871,7 +2000,7 @@ function delTurma(){
   render();autoSave();saveObs();toast('Turma "'+nm+'" excluída','var(--success-txt)');
 }
 // ── SALVAR ──
-function onN(tid,bim,i){calcM(tid,bim,i);attCards(tid,bim);clearTimeout(stmr);pend=true;stmr=setTimeout(autoSave,900);}
+function onN(tid,bim,i){calcM(tid,bim,i);attCards(tid,bim);subCel(tid,bim,i);clearTimeout(stmr);pend=true;stmr=setTimeout(autoSave,900);}
 function colN(){
   var out={};
   T().forEach(function(t){out[t.id]={};for(var b=0;b<4;b++){out[t.id]['b'+b]={};
@@ -2467,10 +2596,10 @@ var _pwaPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault();
   _pwaPrompt=e;
-  document.getElementById('pwa-btn').classList.add('show');
+  document.getElementById('pwa-btn').classList.add('show');document.getElementById('pwa-item').classList.remove('oculto');
 });
 window.addEventListener('appinstalled',function(){
-  document.getElementById('pwa-btn').classList.remove('show');
+  document.getElementById('pwa-btn').classList.remove('show');document.getElementById('pwa-item').classList.add('oculto');
   toast('App instalado com sucesso!','var(--success-txt)');
 });
 
@@ -2638,7 +2767,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.bo
   document.addEventListener('click',function(e){var c=e.target;if(c.classList&&c.classList.contains('cell')&&foco!==c){try{c.select();}catch(_){}}});
   document.addEventListener('keydown',function(e){
     var c=e.target;if(e.key!=='Enter'||!c.classList||!c.classList.contains('cell'))return;
-    e.preventDefault();var td=c.closest('td'),tr=c.closest('tr'),n=[].indexOf.call(tr.children,td);
+    e.preventDefault();if(ehCel()){proxCel(c);return;}var td=c.closest('td'),tr=c.closest('tr'),n=[].indexOf.call(tr.children,td);
     do{tr=tr.nextElementSibling;}while(tr&&(tr.hidden||tr.classList.contains('busca-oculto')));
     var p=tr&&tr.children[n]&&tr.children[n].querySelector('.cell');if(p){p.focus();p.select();}else c.blur();
   });
@@ -2657,6 +2786,71 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.bo
 // celular: notas sempre com uma casa (2 → 2,0). É só aparência: o valor da nota é o mesmo.
 function fmtCel(v){v=String(v==null?'':v);return ehCel()&&/^\d+(\.\d?)?$/.test(v)?parseFloat(v).toFixed(1):v;}
 document.addEventListener('focusout',function(e){var c=e.target;if(!ehCel()||!c.classList||!c.classList.contains('cell')||!c.value)return;var f=fmtCel(c.value);if(f!==c.value)c.value=f;c.classList.toggle('zero',!(parseFloat(c.value)>0));});
+// ═══════════ CELULAR: lista de alunos ═══════════
+var _ab=null,PEQ={da:1,de:1,do:1,das:1,dos:1,e:1};
+function nmCel(n){return String(n||'').toLowerCase().split(/\s+/).map(function(p,i){return i&&PEQ[p]?p:p.charAt(0).toUpperCase()+p.slice(1);}).join(' ');}   // só na tela; o nome salvo não muda
+function vg(s){return ehCel()?String(s).replace('.',','):s;}
+function linhaCel(tid,b,i){return document.getElementById(tid+'_b'+b+'_tr'+i);}
+function subCel(tid,b,i){
+  var tr=linhaCel(tid,b,i);if(!tr)return;var g=domGet(tid,b),s=somaNota(g,i),e=tr.querySelector('.sub-cel'),r=(document.getElementById(tid+'_b'+b+'_rc'+i)||{}).value;
+  if(s>0)tr.removeAttribute('data-vz');else tr.setAttribute('data-vz','');
+  if(e)e.textContent=(s>0?CL.map(function(c){return (parseFloat(g(i,c))||0).toFixed(1).replace('.',',');}).join('   '):'Sem notas')+(parseFloat(r)>0?'   Rec. '+parseFloat(r).toFixed(1).replace('.',','):'');
+}
+function abreAluno(i,foca){
+  var t=T()[ta];if(!t||ba>3)return;
+  document.querySelectorAll('#mc tr[data-ab]').forEach(function(x){x.removeAttribute('data-ab');});
+  if(i==null){_ab=null;return;}
+  var tr=linhaCel(t.id,ba,i);if(!tr){_ab=null;return;}
+  tr.setAttribute('data-ab','');_ab={k:t.id+'|'+ba+'|'+ano+'|'+t.alunos.length,i:i};
+  if(foca){var c=document.getElementById(t.id+'_b'+ba+'_ac'+i);if(c){c.focus();try{c.select();}catch(e){}}}
+}
+function pintaCel(){
+  var t=T()[ta],ts=document.getElementById('tur-sel'),q=document.getElementById('qt-cel'),bs=document.getElementById('bim-sel');
+  if(ts){ts.innerHTML='';T().forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x.nome;ts.appendChild(o);});
+    var n=document.createElement('option');n.value='n';n.textContent=T().length?'+ Nova turma':'Criar turma';ts.appendChild(n);ts.value=t?String(ta):'n';}
+  if(bs&&ba>3)bs.options[0].textContent={4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',8:'Gráfico',9:'Evolução do Aluno',10:'Comparativo',11:'Ata Final',12:'Observações',13:'Evolução da Turma'}[ba]||'Bimestre';
+  if(q)q.textContent=(t?t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+', ':'')+ano;
+  document.querySelectorAll('.so-notas').forEach(function(e){e.style.display=t&&ba<4?'':'none';});
+  topoCel();
+  if(ba>3)nomesTab();
+  if(!t||ba>3)return;
+  t.alunos.forEach(function(_,i){subCel(t.id,ba,i);});
+  if(_ab&&_ab.k===t.id+'|'+ba+'|'+ano+'|'+t.alunos.length)abreAluno(_ab.i);else _ab=null;
+}
+function trocaTurma(s){if(s.value==='n'){s.value=T()[ta]?String(ta):'n';novaTurma();return;}flushNow();ta=+s.value;render();window.scrollTo(0,0);}
+function buscaCel(on){document.body.classList.toggle('buscando',on);var b=document.getElementById('busca');if(on)b.focus();else{b.value='';buscar('');b.blur();}}
+function abreAcoes(){document.getElementById('ov-acoes').classList.add('show');}
+function acao(f){fM('acoes');setTimeout(f,60);}
+function ordenar(v){document.getElementById('ord').value=v;flushNow();_ab=null;render();}
+function lugarAno(){   // o ano letivo mora no menu, no celular; no computador, no topo
+  var s=document.getElementById('year-sel'),m=document.getElementById('sb-ano'),h=document.querySelector('.hdr-btns');
+  if(ehCel()){if(s.parentNode!==m)m.appendChild(s);}else if(s.parentNode!==h)h.insertBefore(s,h.firstChild);
+}
+lugarAno();window.addEventListener('resize',lugarAno);
+document.addEventListener('click',function(e){   // tocar no aluno abre/fecha
+  if(!ehCel()||ba>3||document.body.classList.contains('ed-lista'))return;
+  var el=e.target;if(!el.closest||el.closest('input,button,select'))return;
+  if(el.id==='ov-acoes'){fM('acoes');return;}
+  var tr=el.closest('.bim-layout tbody tr');if(!tr)return;
+  var i=+/_tr(\d+)$/.exec(tr.id)[1];if(tr.hasAttribute('data-ab')){if(!el.closest('td[data-l]')){if(document.activeElement)document.activeElement.blur();abreAluno(null);}}else abreAluno(i,true);
+});
+function proxCel(c){   // Próximo: nota seguinte; na última, aluno seguinte
+  var m=/_(ac|af|ae|aad|rc)(\d+)$/.exec(c.id),n={ac:'af',af:'ae',ae:'aad'}[m[1]],p;
+  if(n){p=document.getElementById(c.id.replace(/_(ac|af|ae)(\d+)$/,'_'+n+'$2'));p.focus();p.select();return;}
+  var tr=c.closest('tr');do{tr=tr.nextElementSibling;}while(tr&&(tr.hidden||tr.classList.contains('busca-oculto')));
+  if(tr)abreAluno(+/_tr(\d+)$/.exec(tr.id)[1],true);else{c.blur();abreAluno(null);}
+}
+function larg(sel,extra){   // o seletor ocupa só o tamanho do texto escolhido
+  var o=sel.options[sel.selectedIndex];if(!o)return;var c=larg.c||(larg.c=document.createElement('canvas').getContext('2d')),g=getComputedStyle(sel);
+  c.font=g.fontWeight+' '+g.fontSize+' '+g.fontFamily;sel.style.width=Math.ceil(c.measureText(o.textContent).width+extra)+'px';
+}
+function topoCel(){if(!ehCel())return;var a=document.getElementById('tur-sel'),b=document.getElementById('bim-sel');if(a&&b){larg(a,28);larg(b,36);}}
+window.addEventListener('resize',topoCel);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(topoCel);
+function nomesTab(){
+  document.querySelectorAll('#mc .rw td.ca,#mc .rs td.ca,#mc .rc td.ca').forEach(function(td){
+    if(td.children.length)return;var n=td.textContent,a=document.createElement('span'),b=document.createElement('span');
+    a.className='nm-orig';a.textContent=n;b.className='nm-tab';b.textContent=nmCel(n);td.textContent='';td.appendChild(a);td.appendChild(b);});
+}
 
 // ── INIT ──
 (function init(){
@@ -2721,9 +2915,9 @@ mudaBim=function(b){
 
 // ── PWA ──
 var _pwaPrompt=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_pwaPrompt=e;document.getElementById('pwa-btn').classList.add('show');});
-window.addEventListener('appinstalled',function(){document.getElementById('pwa-btn').classList.remove('show');toast('App instalado!','var(--success-txt)');});
-function instalarPWA(){if(!_pwaPrompt)return;_pwaPrompt.prompt();_pwaPrompt.userChoice.then(function(){_pwaPrompt=null;document.getElementById('pwa-btn').classList.remove('show');});}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_pwaPrompt=e;document.getElementById('pwa-btn').classList.add('show');document.getElementById('pwa-item').classList.remove('oculto');});
+window.addEventListener('appinstalled',function(){document.getElementById('pwa-btn').classList.remove('show');document.getElementById('pwa-item').classList.add('oculto');toast('App instalado!','var(--success-txt)');});
+function instalarPWA(){if(!_pwaPrompt)return;_pwaPrompt.prompt();_pwaPrompt.userChoice.then(function(){_pwaPrompt=null;document.getElementById('pwa-btn').classList.remove('show');document.getElementById('pwa-item').classList.add('oculto');});}
 
 </script>
 </body>
