@@ -706,7 +706,6 @@ tbody tr[hidden]{display:none}
   .stat-card .stat-val{font-size:26px}
   .lista-cab{padding:0 14px 10px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ══ ABERTURA 3D ══ */
 .senha-overlay{background:#0c1f55}
@@ -838,6 +837,11 @@ tbody tr[hidden]{display:none}
 
 @media screen and (max-width:380px){.bim-layout table{min-width:408px}.bim-layout th.ca,.bim-layout td.ca{width:96px!important;padding-left:8px}.bim-layout th{width:53px}.bim-layout th.cm{width:42px}.bim-layout input.cell{width:47px}.bim-layout .bo,.bim-layout .bd{width:36px}.stat-card .stat-label{font-size:10.8px}}
 @media screen and (min-width:769px) and (max-width:1000px){.hdr-prof-info,.hdr-avatar,.hdr-sep{display:none}.app-header{padding:0 16px;gap:10px}.turma-banner,.bim-layout{min-width:0}.stats-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ══ CARTÕES: animação (brilho que passa + elevação) ══ */
+.stat-card{transition:transform .3s var(--ease-spring),box-shadow .3s var(--ease-spring),opacity .2s,filter .2s}
+.stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);background-size:200% 100%;animation:cardShimmer 6s infinite linear;pointer-events:none}
+@media (hover:hover){.stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28);filter:none}}
+.stat-card:active{transform:scale(.97)}
 .oculto,.toolbar .oculto{display:none!important}
 
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
@@ -2440,7 +2444,7 @@ function abrirCena(){
 }
 function fecharCena(){if(_cena){_cena.fim();_cena=null;}_cenaPedida=false;}
 function montarCena(cv){
-  var T3=THREE,parado=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=innerWidth<=768;
+  var T3=THREE,parado=false,cel=innerWidth<=768;
   var R=new T3.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'});
   R.outputEncoding=T3.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio||1,cel?1.25:1.75));
   R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
