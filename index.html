@@ -840,8 +840,13 @@ tbody tr[hidden]{display:none}
 /* ══ CARTÕES: animação (brilho que passa + elevação) ══ */
 .stat-card{transition:transform .3s var(--ease-spring),box-shadow .3s var(--ease-spring),opacity .2s,filter .2s}
 .stat-card::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);background-size:200% 100%;animation:cardShimmer 6s infinite linear;pointer-events:none}
-@media (hover:hover){.stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28);filter:none}}
-.stat-card:active{transform:scale(.97)}
+/* controlado por script para funcionar igual em mouse, toque e app instalado */
+.stats-panel{padding-top:14px}
+.view-bar{padding-bottom:8px}
+.stat-card{will-change:transform;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.stat-card.sobe{transform:translateY(-8px) scale(1.025);box-shadow:0 20px 34px -6px rgba(2,8,35,.5);z-index:2}
+.stat-card.aperta{transform:scale(.93);box-shadow:0 2px 6px rgba(2,8,35,.35);transition-duration:.09s}
+@media screen and (max-width:768px){.stats-panel{padding-top:10px}.view-bar{padding-bottom:4px}}
 .oculto,.toolbar .oculto{display:none!important}
 
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
@@ -1396,7 +1401,7 @@ function attCards(tid,bim){
   Object.keys(x).forEach(function(k){var e=document.getElementById('sc-'+k);if(e){e.querySelector('.stat-val').textContent=x[k][0];e.querySelector('.stat-sub').textContent=x[k][1];}});
 }
 function clicaCard(k){
-  if(k==='blue'){_flt=null;mudaBim(13);return;}
+  if(k==='blue'){setTimeout(function(){_flt=null;mudaBim(13);},260);return;}
   var t=T()[ta];if(!t)return;
   if(_flt&&_flt.k===k)_flt=null;
   else{
@@ -2591,6 +2596,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.bo
     do{tr=tr.nextElementSibling;}while(tr&&(tr.hidden||tr.classList.contains('busca-oculto')));
     var p=tr&&tr.children[n]&&tr.children[n].querySelector('.cell');if(p){p.focus();p.select();}else c.blur();
   });
+})();
+
+// cartões: sobem com o mouse e afundam no clique/toque
+(function(){
+  var q=function(e){return e.target&&e.target.closest?e.target.closest('.stat-card'):null;},ap=null,t0=0;
+  function tira(c){document.querySelectorAll('.stat-card.'+c).forEach(function(x){x.classList.remove(c);});}
+  document.addEventListener('pointerover',function(e){if(e.pointerType==='touch')return;var c=q(e);if(c&&c.classList.contains('sobe'))return;tira('sobe');if(c)c.classList.add('sobe');});
+  document.documentElement.addEventListener('pointerleave',function(){tira('sobe');});
+  document.addEventListener('pointerdown',function(e){var c=q(e);if(!c)return;ap=c;t0=Date.now();c.classList.add('aperta');});
+  function solta(){if(!ap)return;var c=ap;ap=null;setTimeout(function(){c.classList.remove('aperta');},Math.max(0,170-(Date.now()-t0)));}   // fica visível mesmo num toque rápido
+  document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);
 })();
 
 // ── INIT ──
