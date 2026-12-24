@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Notas Escolar">
 <title>Portal Escolar — Língua Portuguesa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 <style>
 /* ══ RESET & DESIGN TOKENS (Glassmorphism & Animações) ══ */
@@ -597,6 +597,115 @@ input.cell.over{border-color:var(--danger)!important;background:rgba(239,68,68,.
   .fab-wrap{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 
+/* ══ DESIGN 2027: login, cartões no topo e barra única ══ */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Login */
+.senha-overlay{padding:0;background:var(--bg);align-items:stretch;justify-content:stretch}
+.senha-overlay.show{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.lg-marca{position:relative;overflow:hidden;background:linear-gradient(150deg,#1e3a8a 0%,#1d4ed8 55%,#3b82f6 100%);color:#fff;padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.lg-cedilha{position:absolute;right:4%;top:50%;transform:translateY(-62%);font-family:'Literata',Georgia,serif;font-weight:500;font-size:min(88vh,44vw);line-height:1;color:rgba(255,255,255,.12);pointer-events:none;user-select:none;-webkit-user-select:none}
+.lg-topo{display:flex;align-items:center;gap:14px;position:relative}
+.lg-brasao{width:56px;height:56px;border-radius:12px;background:#fff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;padding:4px}
+.lg-brasao .ms{font-size:30px}
+.lg-brasao img{max-width:100%;max-height:100%;object-fit:contain}
+.lg-escola{font-size:16px;font-weight:600;line-height:1.35}
+.lg-frase{position:relative;max-width:440px}
+.lg-titulo{font-family:'Literata',Georgia,serif;font-weight:700;font-size:clamp(32px,4vw,50px);line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+.lg-frase p{margin-top:16px;font-size:15px;color:rgba(255,255,255,.88)}
+.lg-lado{display:flex;align-items:center;justify-content:center;padding:40px 32px;background:var(--surface)}
+.senha-box{background:none;border:none;box-shadow:none;border-radius:0;padding:0;max-width:360px;text-align:left;margin:0;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+.senha-box h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.senha-box p.lg-ajuda{font-size:14px;margin-bottom:28px}
+.lg-rot{display:block;font-size:13px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.senha-box input[type=email],.senha-box input[type=password],.senha-box input[type=text]{width:100%;height:48px;padding:0 14px;border:1px solid var(--border2);border-radius:10px;font-size:16px;font-family:var(--font);letter-spacing:normal;text-align:left;background:var(--input);color:var(--txt);margin:0 0 18px;outline:none;transition:border-color .2s,box-shadow .2s}
+.senha-box input:focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+.lg-senha{position:relative}
+.lg-senha input{padding-right:50px!important}
+.lg-olho{position:absolute;right:4px;top:4px;width:40px;height:40px;border:none;background:none;color:var(--txt2);cursor:pointer;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.lg-olho:hover{color:var(--txt)}
+.lg-olho .ms{font-size:21px}
+.senha-lembrar{justify-content:flex-start;margin-bottom:24px;font-size:14px}
+.senha-btn{height:48px;padding:0;font-size:15px;font-weight:600;box-shadow:none;background:var(--primary2)}
+.senha-btn:hover{transform:none;box-shadow:none;background:#1e40af}
+.senha-erro{font-size:13.5px;margin-top:14px}
+
+/* Cabeçalho e menu */
+#sb-toggle-fixed{display:none!important}
+.hdr-menu{padding:8px 10px}
+.sb-logo-title{white-space:normal;font-size:13.5px;line-height:1.3}
+#btn-collapse{display:none!important}
+.hdr-btn:hover,.ttab:hover,.ttab.active,.btab:hover,.toolbar button:hover,.sb-item:hover,.sb-new-btn:hover,.sb-user:hover{transform:none}
+.hdr-prof-role,.sb-logo-sub,.sb-section{text-transform:none;letter-spacing:0}
+.hdr-prof-role,.sb-logo-sub{font-size:11.5px;font-weight:500}
+.sb-section{font-size:11.5px;font-weight:600;color:var(--txt2)}
+.sb-item{font-size:13px;padding:10px 12px}
+
+/* Bimestres à esquerda, ações à direita */
+.view-bar{position:relative;z-index:50;padding:16px 28px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.bim-seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--surface);border:1px solid var(--border)}
+.btab{border:none;background:none;padding:8px 18px;font-size:12.5px}
+.btab:hover{border:none}
+.btab.active{box-shadow:none}
+.ttab.active{box-shadow:none}
+.toolbar{padding:0;overflow:visible;flex-wrap:wrap;gap:8px}
+.toolbar button,.toolbar select{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;height:38px;padding:0 14px}
+.toolbar button .ms{font-size:18px}
+.fab-wrap{position:relative;inset:auto;z-index:auto;display:block}
+.fab-menu{position:absolute;top:calc(100% + 6px);right:0;padding:6px;gap:2px;align-items:stretch;background:var(--surface-solid);border:1px solid var(--border2);border-radius:14px;box-shadow:var(--shadow);z-index:60}
+.toolbar .fab-opt{border:none;background:none;box-shadow:none;border-radius:9px;font-weight:600;color:var(--txt)}
+.toolbar .fab-opt:hover{background:var(--surface2);color:var(--txt)}
+
+/* Cartões no topo */
+.stats-panel{width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:4px 28px 18px}
+.stat-card{display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "v v" "s s";gap:2px 8px;align-items:start;font-family:var(--font);text-align:left;cursor:pointer;padding:16px 18px;box-shadow:none;transition:opacity .2s,filter .2s}
+.stat-card::after{content:none}
+.stat-card:hover{transform:none;box-shadow:none;filter:brightness(1.12)}
+.stat-card .stat-label{grid-area:l;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;opacity:1}
+.stat-card .stat-ico{grid-area:i;font-size:20px;opacity:.9}
+.stat-card .stat-val{grid-area:v;font-size:32px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat-card .stat-sub{grid-area:s;font-size:12px;opacity:.95}
+.stat-card:focus-visible{outline:2px solid var(--txt);outline-offset:2px}
+.stats-panel.filtrando .stat-card{opacity:.5}
+.stats-panel.filtrando .stat-card:hover{opacity:.8}
+.stats-panel.filtrando .stat-card[aria-pressed=true]{opacity:1;outline:2px solid var(--txt);outline-offset:2px}
+.ph-imp{display:none}
+.lista-cab{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:0 28px 12px;min-height:42px}
+.lista-tit{font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--txt)}
+.lista-tit span{margin-left:10px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--txt2)}
+#filtro-info{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--txt2)}
+#filtro-info button{height:30px;padding:0 14px;border-radius:99px;border:1px solid var(--border2);background:var(--surface);color:var(--accent);font:600 12.5px var(--font);cursor:pointer}
+tbody tr[hidden]{display:none}
+.table-wrap{box-shadow:none}
+.ph{box-shadow:none;animation:none}
+
+@media screen and (max-width:960px){
+  .bim-layout{flex-direction:column;align-items:stretch}
+  .stats-panel{overflow:visible;padding:4px 16px 16px}
+  .lista-cab{padding:0 16px 10px}
+}
+@media screen and (max-width:768px){
+  .senha-overlay.show{display:flex;flex-direction:column;justify-content:flex-start}
+  .lg-marca{min-height:0;flex:none;padding:26px 24px 28px;gap:26px}
+  .lg-cedilha{font-size:250px;right:16px}
+  .lg-titulo{font-size:30px}
+  .lg-frase p{margin-top:8px;font-size:14px}
+  .lg-lado{flex:1;align-items:flex-start;padding:30px 24px 40px}
+  .senha-box{max-width:420px}
+  .hdr-menu{display:none}
+  .view-bar{padding:12px 14px;gap:10px}
+  .bim-seg{width:100%}
+  .btab{flex:1;padding:9px 4px}
+  .toolbar{width:100%}
+  .toolbar button,.toolbar select{height:40px;padding:0 13px;font-size:12.5px}
+  .fab-menu{right:auto;left:0}
+  .stats-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px 14px 14px}
+  .stat-card{padding:13px 14px}
+  .stat-card .stat-val{font-size:26px}
+  .lista-cab{padding:0 14px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
 @media print{
   :root,body,body.light{
@@ -665,6 +774,9 @@ input.cell.over{border-color:var(--danger)!important;background:rgba(239,68,68,.
   .rw tbody td{font-size:8pt!important}
   .rw tbody td.ca{font-weight:600!important}
 
+  tbody tr[hidden]{display:table-row!important}
+  input.cell{height:13pt!important;line-height:13pt!important}
+  .cw{display:block!important}
   @page{size:A4 landscape;margin:.4cm .4cm}
 }
 
@@ -680,20 +792,35 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 <body>
 <!-- SENHA -->
 <div class="senha-overlay" id="senha-overlay">
-  <div class="senha-box">
-    <div class="senha-box-logo"><span class="ms">school</span></div>
-    <h2 id="senha-escola-nome">E.M.E.F. Dr. Gedeão Chaves</h2>
-    <p id="senha-prof-nome">Prof. Gabriel Alves da Cruz &mdash; Língua Portuguesa</p>
-    <p class="senha-tab-desc">Acesso do professor</p>
-    <input type="email" id="login-email" placeholder="Seu e-mail" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('senha-input').focus()">
-    <input type="password" id="senha-input" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')verificarSenha()">
-    <!-- Lembrar -->
-    <div class="senha-lembrar" onclick="toggleLembrar()" id="lembrar-wrap">
-      <div class="lembrar-toggle on" id="lembrar-toggle"></div>
-      <span id="lembrar-txt">Lembrar neste dispositivo</span>
+  <div class="lg-marca">
+    <div class="lg-cedilha" aria-hidden="true">ç</div>
+    <div class="lg-topo">
+      <div class="lg-brasao" id="lg-brasao"><span class="ms">school</span></div>
+      <div class="lg-escola" id="senha-escola-nome">E.M.E.F. Dr. Gedeão Chaves</div>
     </div>
-    <button class="senha-btn" onclick="verificarSenha()">Entrar &rarr;</button>
-    <div class="senha-erro" id="senha-erro"></div>
+    <div class="lg-frase">
+      <div class="lg-titulo">Portal de notas</div>
+      <p id="senha-prof-nome">Prof. Gabriel Alves da Cruz &mdash; Língua Portuguesa</p>
+    </div>
+  </div>
+  <div class="lg-lado">
+    <form class="senha-box" onsubmit="verificarSenha();return false" novalidate>
+      <h2>Entrar no portal</h2>
+      <p class="lg-ajuda">Use o e-mail e a senha de professor.</p>
+      <label class="lg-rot" for="login-email">E-mail</label>
+      <input type="email" id="login-email" autocomplete="username">
+      <label class="lg-rot" for="senha-input">Senha</label>
+      <div class="lg-senha">
+        <input type="password" id="senha-input" autocomplete="current-password">
+        <button type="button" class="lg-olho" id="lg-olho" onclick="verSenha()" aria-label="Mostrar senha"><span class="ms">visibility</span></button>
+      </div>
+      <div class="senha-lembrar" onclick="toggleLembrar()" id="lembrar-wrap">
+        <div class="lembrar-toggle on" id="lembrar-toggle"></div>
+        <span id="lembrar-txt">Lembrar neste dispositivo</span>
+      </div>
+      <button type="submit" class="senha-btn">Entrar</button>
+      <div class="senha-erro" id="senha-erro" role="alert"></div>
+    </form>
   </div>
 </div>
 
@@ -712,7 +839,7 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
       <div class="sb-logo-title" id="sb-escola-title">E.M.E.F. Dr. Gedeão Chaves</div>
       <div class="sb-logo-sub" id="sb-escola-sub">Portal Escolar</div>
     </div>
-    <button id="btn-collapse" onclick="colapsarSidebar()" title="Recolher menu"
+    <button id="btn-collapse" onclick="sbToggle()" title="Recolher menu"
       style="background:none;border:none;cursor:pointer;color:var(--txt3);padding:4px;border-radius:6px;transition:all .2s;flex-shrink:0;display:flex;align-items:center"
       onmouseover="this.style.background='rgba(255,255,255,.08)';this.style.color='var(--txt)'"
       onmouseout="this.style.background='none';this.style.color='var(--txt3)'">
@@ -755,12 +882,13 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 
 <!-- HEADER -->
 <header class="app-header">
+  <button class="hdr-btn hdr-menu np" onclick="sbToggle()" title="Mostrar ou ocultar o menu" aria-label="Mostrar ou ocultar o menu"><span class="ms">menu</span></button>
   <div class="hdr-search">
     <span class="ms">search</span>
     <input type="text" id="busca" placeholder="Pesquisar aluno..." oninput="buscar(this.value)">
     <span id="busca-cnt" style="font-size:10px;color:var(--txt3);white-space:nowrap"></span>
   </div>
-  <span class="hdr-title" id="hdr-title" style="white-space:nowrap">Lançar Notas</span>
+  <span class="hdr-title" id="hdr-title" style="white-space:nowrap">1º Bimestre</span>
   <div class="hdr-btns">
     <select class="year-sel" id="year-sel" onchange="mudaAno(this.value)"></select>
     <button class="hdr-btn np" onclick="abrirAnos()" title="Anos letivos"><span class="ms">calendar_today</span></button>
@@ -784,38 +912,28 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
   </div>
 </div>
 
-<!-- VIEW TABS -->
+<!-- BIMESTRES + AÇÕES -->
 <div class="view-bar">
-  <div class="view-row">
-    <span class="bim-label">Bimestre:</span>
+  <div class="bim-seg" role="group" aria-label="Bimestre">
     <button class="btab active" onclick="mudaBim(0)">1º Bim</button>
     <button class="btab" onclick="mudaBim(1)">2º Bim</button>
     <button class="btab" onclick="mudaBim(2)">3º Bim</button>
     <button class="btab" onclick="mudaBim(3)">4º Bim</button>
   </div>
-  <div class="view-row">
-    <span class="bim-label">Análise:</span>
-    <button class="btab" onclick="mudaBim(4)">&#128202; Resumo</button>
-    <button class="btab" onclick="mudaBim(5)">&#9888; Abaixo</button>
-    <button class="btab" onclick="mudaBim(6)">&#128260; Recuperações</button>
-    <button class="btab" onclick="mudaBim(7)">&#128203; Relatório</button>
-    <button class="btab" onclick="mudaBim(8)">&#128200; Gráfico</button>
-    <button class="btab" onclick="mudaBim(9)">&#128201; Evolução</button>
-    <button class="btab" onclick="mudaBim(13)">&#128200; Evolução da Turma</button>
-    <button class="btab" onclick="mudaBim(10)">&#9878; Comparativo</button>
-    <button class="btab" onclick="mudaBim(11)">&#128220; Ata</button>
-    <button class="btab" onclick="mudaBim(12)">&#128172; Observações</button>
+  <div class="toolbar" id="toolbar">
+    <button class="btn-grn" id="tb-add" onclick="addAluno()"><span class="ms">person_add</span>Aluno</button>
+    <button class="btn-grn" id="tb-lst" onclick="addLista()"><span class="ms">playlist_add</span>Lista</button>
+    <select id="ord" onchange="flushNow();render()" aria-label="Ordem dos alunos"><option value="alfa">A-Z</option><option value="nota">Por nota &#8593;</option></select>
+    <div class="fab-wrap np" id="fab-wrap">
+      <button onclick="abrirMenuPrint()" id="btn-print"><span class="ms">print</span>Imprimir</button>
+      <div class="fab-menu" id="fab-menu">
+        <button class="fab-opt" data-orient="portrait" onclick="imprimirCom(this.getAttribute('data-orient'))"><span class="ms">crop_portrait</span>Retrato (A4)</button>
+        <button class="fab-opt" data-orient="landscape" onclick="imprimirCom(this.getAttribute('data-orient'))"><span class="ms">crop_landscape</span>Paisagem (A4)</button>
+      </div>
+    </div>
+    <button onclick="expExcel()"><span class="ms">table_view</span>Excel</button>
+    <button class="btn-red" id="tb-lmp" onclick="limparBim()"><span class="ms">delete_sweep</span>Limpar</button>
   </div>
-</div>
-
-<!-- TOOLBAR -->
-<div class="toolbar" id="toolbar">
-  <button class="btn-grn" id="tb-add" onclick="addAluno()">&#65291; Aluno</button>
-  <button class="btn-grn" id="tb-lst" onclick="addLista()">&#65291; Lista</button>
-  <select id="ord" onchange="flushNow();render()"><option value="alfa">A-Z</option><option value="nota">Por nota &#8593;</option></select>
-  <button onclick="abrirMenuPrint()" id="btn-print">&#128424; Imprimir</button>
-  <button style="color:var(--success-txt)" onclick="expExcel()">&#128202; Excel</button>
-  <button class="btn-red" id="tb-lmp" onclick="limparBim()">&#128465; Limpar</button>
 </div>
 
 <!-- CONTENT -->
@@ -824,14 +942,6 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 </div><!-- /main-col -->
 </div><!-- /app-layout -->
 
-<!-- FAB -->
-<div class="fab-wrap np" id="fab-wrap">
-  <div class="fab-menu" id="fab-menu">
-    <button class="fab-opt" data-orient="portrait" onclick="imprimirCom(this.getAttribute('data-orient'))">&#128203; Retrato (A4)</button>
-    <button class="fab-opt" data-orient="landscape" onclick="imprimirCom(this.getAttribute('data-orient'))">&#127765; Paisagem (A4)</button>
-  </div>
-  <button class="fab" onclick="toggleFabMenu()">&#128424;</button>
-</div>
 <div class="toast" id="toast"></div>
 <button class="pwa-btn" id="pwa-btn" onclick="instalarPWA()">&#128640; Instalar no celular</button>
 <!-- MODAIS -->
@@ -1101,24 +1211,61 @@ function getOrd(t,bim){
   if(tp==='nota')l.sort(function(a,b){return a.med-b.med;});
   return l;
 }
+// ── CARTÕES CLICÁVEIS ── (só mostram/ocultam linhas; nunca alteram notas)
+var FT={green:'com média 6,0 ou mais',orange:'em recuperação (abaixo de 6,0)',red:'em risco (abaixo de 4,0)'},_flt=null;
+function somaNota(get,i){return CL.reduce(function(a,c){return a+(parseFloat(get(i,c))||0);},0);}
+function noGrupo(k,s){return s>0&&(k==='green'?s>=6:k==='orange'?s<6:s<4);}
+function calcCards(t,get){
+  var o={total:t.alunos.length,green:0,orange:0,red:0,n:0,soma:0};
+  t.alunos.forEach(function(_,i){var s=somaNota(get,i);if(s>0){o.soma+=s;o.n++;['green','orange','red'].forEach(function(k){if(noGrupo(k,s))o[k]++;});}});
+  o.avg=o.n?o.soma/o.n:0;return o;
+}
+function txtCards(o){
+  var p=function(v){return (o.total?Math.round(v/o.total*100):0)+'% dos alunos';};
+  return{blue:[o.avg.toFixed(1),o.n?o.n+(o.n===1?' aluno com nota':' alunos com nota'):'Sem notas lançadas'],green:[o.green,p(o.green)],orange:[o.orange,p(o.orange)],red:[o.red,'Abaixo de 4 pontos']};
+}
+function cardsHtml(t,bim,get){
+  var x=txtCards(calcCards(t,get)),h='<div class="stats-panel">';
+  [['blue','Média da turma','show_chart','Ver a evolução da turma'],['green','Acima da média','trending_up','Mostrar só estes alunos'],['orange','Em recuperação','history_edu','Mostrar só estes alunos'],['red','Alunos em risco','priority_high','Mostrar só estes alunos']].forEach(function(c){
+    h+='<button type="button" class="stat-card sc-'+c[0]+'" id="sc-'+c[0]+'" title="'+c[3]+'"'+(c[0]==='blue'?'':' aria-pressed="false"')+' onclick="clicaCard(\''+c[0]+'\')"><span class="stat-label">'+c[1]+'</span><span class="ms stat-ico">'+c[2]+'</span><span class="stat-val">'+x[c[0]][0]+'</span><span class="stat-sub">'+x[c[0]][1]+'</span></button>';
+  });
+  return h+'</div>';
+}
+function domGet(tid,bim){return function(i,c){return(document.getElementById(tid+'_b'+bim+'_'+c+i)||{}).value;};}
+function attCards(tid,bim){
+  var t=T()[ta];if(!t||t.id!==tid||ba!==bim)return;
+  var x=txtCards(calcCards(t,domGet(tid,bim)));
+  Object.keys(x).forEach(function(k){var e=document.getElementById('sc-'+k);if(e){e.querySelector('.stat-val').textContent=x[k][0];e.querySelector('.stat-sub').textContent=x[k][1];}});
+}
+function clicaCard(k){
+  if(k==='blue'){_flt=null;mudaBim(13);return;}
+  var t=T()[ta];if(!t)return;
+  if(_flt&&_flt.k===k)_flt=null;
+  else{
+    var g=domGet(t.id,ba),ids=t.alunos.map(function(_,i){return i;}).filter(function(i){return noGrupo(k,somaNota(g,i));});
+    if(!ids.length){toast('Nenhum aluno '+FT[k]+' neste bimestre','var(--primary2)');return;}
+    _flt={k:k,tid:t.id,b:ba,y:ano,n:t.alunos.join('|'),ids:ids};   // lista fixa: o aluno não some enquanto a nota é digitada
+  }
+  aplicaFiltro();
+}
+function limpaFiltro(){_flt=null;aplicaFiltro();}
+function aplicaFiltro(){
+  var t=T()[ta];
+  if(_flt&&(!t||_flt.tid!==t.id||_flt.b!==ba||_flt.y!==ano||_flt.n!==t.alunos.join('|')))_flt=null;
+  if(!t||ba>3)return;
+  t.alunos.forEach(function(_,i){var tr=document.getElementById(t.id+'_b'+ba+'_tr'+i);if(tr)tr.hidden=!!_flt&&_flt.ids.indexOf(i)<0;});
+  ['green','orange','red'].forEach(function(k){var e=document.getElementById('sc-'+k);if(e)e.setAttribute('aria-pressed',_flt&&_flt.k===k?'true':'false');});
+  var p=document.querySelector('.stats-panel');if(p)p.classList.toggle('filtrando',!!_flt);
+  var f=document.getElementById('filtro-info');
+  if(f)f.innerHTML=_flt?'<span>Mostrando '+_flt.ids.length+' '+FT[_flt.k]+'</span><button type="button" onclick="limpaFiltro()">Mostrar todos</button>':'';
+}
 function bBim(t,bim){
   var tid=t.id,bn=['1º Bimestre','2º Bimestre','3º Bimestre','4º Bimestre'];
   var bN=(N()[tid]&&N()[tid]['b'+bim])||{};
-  // Calcular stats
-  var total=t.alunos.length,above=0,below=0,atRisk=0,sumAvg=0,countAvg=0;
-  t.alunos.forEach(function(_,i){
-    var s=(parseFloat((bN[i]||{}).ac)||0)+(parseFloat((bN[i]||{}).af)||0)+(parseFloat((bN[i]||{}).ae)||0)+(parseFloat((bN[i]||{}).aad)||0);
-    if(s>0){sumAvg+=s;countAvg++;if(s>=6)above++;else below++;if(s<4)atRisk++;}
-  });
-  var avg=countAvg?sumAvg/countAvg:0;
-  var pct=function(v){return total?Math.round(v/total*100):0;};
-  var stats='<div class="stats-panel">'
-    +'<div class="stat-card sc-blue"><div class="stat-label">Média da Turma</div><div class="stat-val">'+avg.toFixed(1)+'</div><div class="stat-sub">'+(countAvg?countAvg+' aluno(s) com nota':'Sem notas lançadas')+'</div></div>'
-    +'<div class="stat-card sc-green"><div class="stat-label">Acima da Média</div><div class="stat-val">'+above+'</div><div class="stat-sub">'+pct(above)+'% dos alunos</div></div>'
-    +'<div class="stat-card sc-orange"><div class="stat-label">Em Recuperação</div><div class="stat-val">'+below+'</div><div class="stat-sub">'+pct(below)+'% dos alunos</div></div>'
-    +'<div class="stat-card sc-red"><div class="stat-label">Alunos em Risco</div><div class="stat-val">'+atRisk+'</div><div class="stat-sub">Abaixo de 4 pontos</div></div>'
-    +'</div>';
-  var html=pH(t.nome,bn[bim])+'<div class="bim-layout"><div class="table-wrap"><table><thead><tr>'
+  var stats=cardsHtml(t,bim,function(i,c){return(bN[i]||{})[c];});
+  var html=pH(t.nome,bn[bim]).replace('class="ph"','class="ph ph-imp"')+stats
+    +'<div class="lista-cab np"><div class="lista-tit">'+t.nome+', '+bn[bim]+'<span>'+t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+'</span></div><div id="filtro-info" aria-live="polite"></div></div>'
+    +'<div class="bim-layout"><div class="table-wrap"><table><thead><tr>'
     +'<th class="ca">Aluno(a)</th>'
     +'<th>Ativ. Classe<br><small>(máx 3,0)</small></th>'
     +'<th>Aval. Formativa<br><small>(máx 3,0)</small></th>'
@@ -1142,7 +1289,7 @@ function bBim(t,bim){
       +'<td class="cr"><input class="cell" type="number" min="0" max="10" step="0.1" value="'+(r.rec||'')+'" placeholder="—" id="'+tid+'_b'+bim+'_rc'+i+'" oninput="onN(\''+tid+'\','+bim+','+i+')"></td>'
       +'</tr>';
   });
-  return html+'</tbody></table></div>'+stats+'</div>';
+  return html+'</tbody></table></div></div>';
 }
 // ── RESUMO ──
 function bRes(t){
@@ -1431,6 +1578,7 @@ function render(){
   else if(ba===13){mc.innerHTML=bEvT();setTimeout(rChET,100);}
   if(roMode)setTimeout(aplicaRO,50);
   buscar(document.getElementById('busca').value||'');
+  aplicaFiltro();
 }
 function flushNow(){if(pend&&!roMode)autoSave();}
 function mudaBim(b){flushNow();ba=b;render();}
@@ -1515,7 +1663,7 @@ function delTurma(){
   render();autoSave();saveObs();toast('Turma "'+nm+'" excluída','var(--success-txt)');
 }
 // ── SALVAR ──
-function onN(tid,bim,i){calcM(tid,bim,i);clearTimeout(stmr);pend=true;stmr=setTimeout(autoSave,900);}
+function onN(tid,bim,i){calcM(tid,bim,i);attCards(tid,bim);clearTimeout(stmr);pend=true;stmr=setTimeout(autoSave,900);}
 function colN(){
   var out={};
   T().forEach(function(t){out[t.id]={};for(var b=0;b<4;b++){out[t.id]['b'+b]={};
@@ -1950,8 +2098,18 @@ function fbAuth(){
     return firebase.auth();
   }catch(e){return null;}
 }
+function verSenha(){
+  var i=document.getElementById('senha-input'),b=document.getElementById('lg-olho'),v=i.type==='password';
+  i.type=v?'text':'password';b.querySelector('.ms').textContent=v?'visibility_off':'visibility';
+  b.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha');i.focus();
+}
+function brasaoLogin(){
+  var e=lj(EK),b=document.getElementById('lg-brasao');
+  if(b&&e&&e.logo){var im=new Image();im.alt='';im.onload=function(){b.innerHTML='';b.appendChild(im);};im.src=e.logo;}
+}
 function erroLogin(m){document.getElementById('senha-erro').textContent=m;}
 function mostrarLogin(){
+  brasaoLogin();
   document.getElementById('senha-overlay').classList.add('show');
   var em=document.getElementById('login-email');
   if(!em.value)em.value=ls('ng9mail')||'';
@@ -2011,6 +2169,7 @@ function iniciarApp(){
   render();
   updSidebar();
   try{
+    if(!localStorage.getItem('ng9ui2')){localStorage.setItem('ng9ui2','1');localStorage.removeItem('sb_off');}
     if(localStorage.getItem('sb_off')==='1'){
       document.body.classList.add('sb-off');
       var ic=document.getElementById('sb-toggle-fixed-icon');
@@ -2061,16 +2220,7 @@ function colapsarSidebar(){
 // ── IMPRESSÃO ──
 function abrirMenuPrint(){
   var menu=document.getElementById('fab-menu');
-  var wrap=document.getElementById('fab-wrap');
   if(menu)menu.classList.toggle('show');
-  // Posicionar próximo ao botão da toolbar
-  var btn=document.getElementById('btn-print');
-  if(btn&&wrap){
-    var r=btn.getBoundingClientRect();
-    wrap.style.bottom='auto';
-    wrap.style.right='24px';
-    wrap.style.top=(r.bottom+8)+'px';
-  }
 }
 // Nome do arquivo ao salvar/imprimir: "6º A - 1º Bimestre - 2027"
 var _titOrig=null;
@@ -2152,7 +2302,7 @@ function toggleSidebar(){
 function setSnav(el){
   document.querySelectorAll('.sb-item').forEach(function(b){b.classList.remove('active');});
   el.classList.add('active');
-  var titles={'0':'Lançar Notas','1':'2º Bimestre','2':'3º Bimestre','3':'4º Bimestre',
+  var titles={'0':'1º Bimestre','1':'2º Bimestre','2':'3º Bimestre','3':'4º Bimestre',
     '4':'Resumo Anual','5':'Abaixo da Média','6':'Recuperações','7':'Relatório',
     '8':'Gráfico','9':'Evolução do Aluno','10':'Comparativo','11':'Ata Final','12':'Observações','13':'Evolução da Turma'};
   var t=document.getElementById('hdr-title');
@@ -2179,9 +2329,9 @@ updHdr=function(){_origUpdHdr();updSidebar();};
 var _origMudaBim=mudaBim;
 mudaBim=function(b){
   _origMudaBim(b);
-  var titles={0:'Lançar Notas',1:'2º Bimestre',2:'3º Bimestre',3:'4º Bimestre',
+  var titles={0:'1º Bimestre',1:'2º Bimestre',2:'3º Bimestre',3:'4º Bimestre',
     4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',
-    8:'Gráfico',9:'Evolução do Aluno',10:'Comparativo',11:'Ata Final',12:'Observações'};
+    8:'Gráfico',9:'Evolução do Aluno',10:'Comparativo',11:'Ata Final',12:'Observações',13:'Evolução da Turma'};
   var t=document.getElementById('hdr-title');
   if(t)t.textContent=titles[b]||'Portal Escolar';
   // update sidebar active
@@ -2190,7 +2340,7 @@ mudaBim=function(b){
   // just match by onclick text
   document.querySelectorAll('.sb-item').forEach(function(btn){
     var fn=btn.getAttribute('onclick')||'';
-    if(fn.indexOf('mudaBim('+b+')')>=0) btn.classList.add('active');
+    if(fn.indexOf('mudaBim('+(b<4?0:b)+')')>=0) btn.classList.add('active');
   });
 };
 
