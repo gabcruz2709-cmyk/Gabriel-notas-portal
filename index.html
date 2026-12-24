@@ -831,7 +831,6 @@ tbody tr[hidden]{display:none}
   .bnav .ms{font-size:23px;width:54px;height:28px;line-height:28px;text-align:center;border-radius:99px}
   .bnav .on{color:var(--accent);font-weight:700}
   .bnav .on .ms{background:rgba(59,130,246,.18)}
-  body:has(input.cell:focus) .bnav{display:none!important}
   .toast,.pwa-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 
@@ -847,6 +846,52 @@ tbody tr[hidden]{display:none}
 .stat-card.sobe{transform:translateY(-8px) scale(1.025);box-shadow:0 20px 34px -6px rgba(2,8,35,.5);z-index:2}
 .stat-card.aperta{transform:scale(.93);box-shadow:0 2px 6px rgba(2,8,35,.35);transition-duration:.09s}
 @media screen and (max-width:768px){.stats-panel{padding-top:10px}.view-bar{padding-bottom:4px}}
+/* ══ CELULAR: tela limpa ══ */
+.bim-sel{display:none}
+@media screen and (max-width:768px){
+  .banner-container{padding:10px 14px 0}
+  .turma-banner,body.light .turma-banner{background:none;border:none;border-radius:0;padding:0;gap:8px}
+  .status-badge{font-size:12px;color:var(--txt2)}
+  .view-bar{display:flex;flex-flow:row wrap;gap:8px;padding:10px 14px 6px}
+  .toolbar{display:contents}
+  .bim-sel{display:block;flex:1 1 132px;min-width:0;height:46px;padding:0 38px 0 16px;border-radius:12px;border:1px solid var(--primary);color:#fff;font:600 16px var(--font);-webkit-appearance:none;appearance:none;background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+  .bim-sel.fora{background-color:var(--surface);color:var(--txt);border-color:var(--border2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E")}
+  .bim-sel option{background:var(--surface-solid);color:var(--txt)}
+  .toolbar>button,.toolbar>select,.fab-wrap>button{width:auto;height:46px!important;border-radius:12px;padding:0 14px!important}
+  .fab-wrap{flex:0 0 auto}
+  #tb-edl{flex:0 0 auto}
+  .fab-menu{left:auto;right:0;transform:none}
+  #ord,#tb-add,#tb-lst,#tb-lmp{flex:1 1 20%;padding:0 8px!important}
+  body:not(.ed-lista) #ord{display:none!important}
+  .stats-panel{padding:8px 14px 14px}
+  .stat-card{min-height:76px;padding:9px 8px}
+  .stat-card .stat-val{font-size:22px}
+  .lista-tit{display:none}
+  .lista-cab{min-height:0;padding:0 14px 10px}
+  .lista-cab:has(#filtro-info:empty){display:none}
+  #filtro-info{width:100%;justify-content:space-between}
+  /* notas: números leves, do mesmo tamanho e alinhados */
+  .bim-layout table{min-width:452px}
+  .bim-layout th.ca,.bim-layout td.ca{width:140px!important;padding:8px 6px 8px 14px}
+  .bim-layout th{width:50px;border-right:none;padding:10px 0;font-weight:500;color:var(--txt2)}
+  .bim-layout th.cm{width:46px;font-size:11px;font-weight:600}
+  .bim-layout th.cr{width:66px}
+  .bim-layout td{border-right:none;padding:5px 0}
+  .bim-layout .nt{font-size:12.5px;line-height:1.3}
+  .bim-layout input.cell{width:44px;height:40px;padding:0;border-radius:9px;border-color:transparent;background:var(--surface2);font-size:16px;font-weight:500;letter-spacing:-.01em;transform:none!important}
+  .bim-layout .cr input.cell{width:50px}
+  .bim-layout input.cell.zero{color:var(--txt3)}
+  .bim-layout tr.abaixo input.cell{background:rgba(148,163,184,.16)}
+  .bim-layout input.cell:focus{background:var(--surface-solid);border-color:var(--primary);color:var(--txt)}
+  .bim-layout td.cm{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .th-l{display:none}
+}
+@media screen and (max-width:380px){
+  .bim-layout table{min-width:424px}
+  .bim-layout th.ca,.bim-layout td.ca{width:118px!important;padding-left:12px}
+  .bim-layout th{width:49px}.bim-layout th.cm{width:44px}.bim-layout input.cell{width:43px}
+}
+@media screen and (max-width:768px){#tb-edl{order:3}#ord{order:4}.bim-layout input.cell,.bim-layout tr.abaixo input.cell{background:rgba(148,163,184,.17)}}
 .oculto,.toolbar .oculto{display:none!important}
 
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
@@ -1063,7 +1108,8 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 
 <!-- BIMESTRES + AÇÕES -->
 <div class="view-bar">
-  <div class="bim-seg" role="group" aria-label="Bimestre">
+  <select class="bim-sel" id="bim-sel" aria-label="Escolher o bimestre" onchange="mudaBim(+this.value)"><option value="-1" hidden>Escolher bimestre</option><option value="0">1º Bimestre</option><option value="1">2º Bimestre</option><option value="2">3º Bimestre</option><option value="3">4º Bimestre</option></select>
+  <div class="bim-seg so-pc" role="group" aria-label="Bimestre">
     <button class="btab active" onclick="mudaBim(0)">1º Bim</button>
     <button class="btab" onclick="mudaBim(1)">2º Bim</button>
     <button class="btab" onclick="mudaBim(2)">3º Bim</button>
@@ -1080,7 +1126,6 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
         <button class="fab-opt" data-orient="landscape" onclick="imprimirCom(this.getAttribute('data-orient'))"><span class="ms">crop_landscape</span>Paisagem (A4)</button>
       </div>
     </div>
-    <button id="tb-xls" onclick="expExcel()"><span class="ms">table_view</span>Excel</button>
     <button class="so-cel" id="tb-edl" aria-pressed="false" onclick="modoLista()"><span class="ms">checklist</span>Editar</button>
     <button class="btn-red" id="tb-lmp" onclick="limparBim()"><span class="ms">delete_sweep</span>Limpar</button>
   </div>
@@ -1359,7 +1404,7 @@ function valCell(inp,campo,tid,bim,i){
 }
 function bCell(campo,max,val,tid,bim,i){
   var ov=parseFloat(val)>max;
-  return '<div class="cw"><input inputmode="decimal" enterkeyhint="next" class="cell'+(ov?' over':'')+'" type="number" min="0" max="'+max+'" step="0.1" value="'+val+'" id="'+tid+'_b'+bim+'_'+campo+i+'" oninput="valCell(this,\''+campo+'\',\''+tid+'\','+bim+','+i+')">'
+  return '<div class="cw"><input inputmode="decimal" enterkeyhint="next" class="cell'+(ov?' over':'')+(parseFloat(val)>0?'':' zero')+'" type="number" min="0" max="'+max+'" step="0.1" value="'+fmtCel(val)+'" id="'+tid+'_b'+bim+'_'+campo+i+'" oninput="valCell(this,\''+campo+'\',\''+tid+'\','+bim+','+i+')">'
     +'<span class="ct"'+(ov?'':' style="display:none"')+'>Máx: '+max+'</span></div>';
 }
 // ── TABELA BIM ──
@@ -1432,7 +1477,7 @@ function bBim(t,bim){
     +'<th class="ca">Aluno(a)</th>'
     +'<th><span class="th-p">Ativ. </span>Classe<br><small>(máx 3,0)</small></th>'
     +'<th><span class="th-p">Aval. </span>Formativa<br><small>(máx 3,0)</small></th>'
-    +'<th>Extraclasse<br><small>(máx 2,0)</small></th>'
+    +'<th>Extra<span class="th-l">classe</span><br><small>(máx 2,0)</small></th>'
     +'<th><span class="th-p">Aval. </span>Diversif.<br><small>(máx 2,0)</small></th>'
     +'<th class="cm">Média</th><th class="cr">Recuperação</th>'
     +'</tr></thead><tbody>';
@@ -2550,6 +2595,7 @@ function toggleSidebar(abrir){
 }
 function attBnav(){
   if(ba<4)_ubim=ba;
+  var bs=document.getElementById('bim-sel');if(bs){bs.value=ba<4?String(ba):'-1';bs.classList.toggle('fora',ba>3);}
   document.querySelectorAll('.bnav button[data-v]').forEach(function(b){var v=b.getAttribute('data-v');b.classList.toggle('on',v==='n'?ba<4:+v===ba);});
 }
 function irNotas(){mudaBim(_ubim);window.scrollTo(0,0);}
@@ -2608,6 +2654,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.bo
   function solta(){if(!ap)return;var c=ap;ap=null;setTimeout(function(){c.classList.remove('aperta');},Math.max(0,170-(Date.now()-t0)));}   // fica visível mesmo num toque rápido
   document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',solta);
 })();
+// celular: notas sempre com uma casa (2 → 2,0). É só aparência: o valor da nota é o mesmo.
+function fmtCel(v){v=String(v==null?'':v);return ehCel()&&/^\d+(\.\d?)?$/.test(v)?parseFloat(v).toFixed(1):v;}
+document.addEventListener('focusout',function(e){var c=e.target;if(!ehCel()||!c.classList||!c.classList.contains('cell')||!c.value)return;var f=fmtCel(c.value);if(f!==c.value)c.value=f;c.classList.toggle('zero',!(parseFloat(c.value)>0));});
 
 // ── INIT ──
 (function init(){
