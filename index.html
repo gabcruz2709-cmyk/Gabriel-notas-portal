@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#0b1121">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Notas Escolar">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii01MTIgLTUxMiAxMDI0IDEwMjQiPjxyZWN0IHg9Ii01MTIiIHk9Ii01MTIiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIyMzAiIGZpbGw9IiMxZDRlZDgiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTIgMTQ2US02NiAxNDYgLTEyMyAxMTRRLTE4MCA4MiAtMjEwIDI0US0yNDAgLTM0IC0yNDAgLTExNFEtMjQwIC0xOTggLTIwNyAtMjYyUS0xNzQgLTMyNSAtMTEzIC0zNjFRLTUxIC0zOTYgMzUgLTM5NlE5NyAtMzk2IDE0MiAtMzc3UTE4NyAtMzU3IDIxMCAtMzI2UTIzNCAtMjk1IDIzNCAtMjU5UTIzNCAtMjM3IDIyNiAtMjE5UTIxNyAtMjAxIDIwMCAtMTg5UTE4MiAtMTc4IDE1MyAtMTc4UTEyMCAtMTc4IDEwMCAtMTkzUTgxIC0yMDggODEgLTIzNFE4MSAtMjQ3IDg4IC0yNjVROTYgLTI4MyAxMTUgLTMxNFE5OCAtMzI2IDc5IC0zMzFRNjAgLTMzNiAzNSAtMzM2UTIgLTMzNiAtMjMgLTMxNlEtNDkgLTI5NSAtNjMgLTI1NFEtNzcgLTIxMyAtNzcgLTE1MVEtNzcgLTYwIC00MSAtMTJRLTUgMzYgNjUgMzZRMTA1IDM2IDEzOSAyM1ExNzMgMTAgMjA3IC0xNEwyNDAgMjhRMjAzIDgyIDE0NyAxMTRROTEgMTQ2IDEyIDE0NloiLz48cGF0aCBmaWxsPSIjMzRkMzk5IiBkPSJNLTE2OCAyNzNMLTExMiAyMTVMLTI4IDI5OUwxNzYgMTc1TDIyMCAyNDNMLTIwIDQwOVoiLz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
 <title>Portal Escolar — Língua Portuguesa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
@@ -183,8 +186,7 @@ body.light .sb-user:hover{background:#f1f5f9}
 #sb-toggle-fixed:hover{opacity:1}
 #sb-toggle-fixed .ms{font-size:13px;pointer-events:none}
 body.sb-off #sb-toggle-fixed{left:0}
-body.sb-off .sidebar{transform:translateX(-100%)}
-body.sb-off .main-col{margin-left:0!important}
+@media screen and (min-width:769px){body.sb-off .sidebar{transform:translateX(-100%)}body.sb-off .main-col{margin-left:0!important}}
 
 /* ══ HEADER ══ */
 .app-header{
@@ -706,6 +708,138 @@ tbody tr[hidden]{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* ══ ABERTURA 3D ══ */
+.senha-overlay{background:#0c1f55}
+.senha-overlay.show{display:block}
+.lg-fundo{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 32% 38%,#2563eb 0%,#1e3a8a 45%,#0c1f55 100%)}
+#lg-cena{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+.tem3d #lg-cena{opacity:1}
+.lg-parada{position:absolute;left:calc((100% - 500px)/2);top:42%;transform:translate(-50%,-50%);width:200px;height:200px;filter:drop-shadow(0 24px 40px rgba(2,8,35,.45))}
+.tem3d .lg-parada{display:none}
+.lg-veu{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(8,20,62,.96) 8%,rgba(8,20,62,.72) 42%,rgba(8,20,62,0));pointer-events:none}
+.lg-texto{position:absolute;left:52px;bottom:46px;right:540px;color:#fff;pointer-events:none}
+.lg-texto h1{font-family:'Literata',Georgia,serif;font-weight:700;font-size:clamp(38px,4.6vw,68px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.lg-texto p{font-size:16px;line-height:1.5;color:rgba(255,255,255,.9);margin-top:12px}
+.lg-texto p+p{margin-top:0;color:rgba(255,255,255,.78)}
+.lg-lado{position:absolute;top:16px;right:16px;bottom:16px;width:468px;border-radius:22px;padding:40px 54px;background:var(--surface);overflow-y:auto;box-shadow:0 24px 70px rgba(2,8,35,.45)}
+.lg-lado .senha-box{margin:auto;max-width:none}
+.lg-logo{width:52px;height:52px;display:block;margin-bottom:28px}
+.sb-logo-icon{background:none;box-shadow:none;border-radius:0}
+.sb-logo-icon svg{width:42px;height:42px;display:block}
+.sb-logo:hover .sb-logo-icon{transform:none}
+.chk{display:flex!important;align-items:center;gap:10px;color:var(--txt)!important;cursor:pointer;margin:2px 0 14px!important}
+.chk input{width:18px;height:18px;accent-color:var(--primary)}
+@media screen and (min-width:769px) and (max-width:1000px){.lg-lado{width:400px;padding:36px 38px}.lg-texto{right:440px;left:32px}.lg-parada{left:calc((100% - 420px)/2)}}
+@media screen and (min-width:769px) and (max-height:560px){.lg-lado{padding-top:22px;padding-bottom:22px}.lg-logo{width:42px;height:42px;margin-bottom:14px}.senha-box p.lg-ajuda{margin-bottom:16px}}
+
+/* ══ CELULAR ══ */
+.bnav,.so-cel{display:none!important}
+@media screen and (max-width:768px){
+  .so-cel{display:flex!important}
+  .toolbar .so-cel{display:inline-flex!important}
+  .so-pc{display:none!important}
+  /* abertura */
+  .senha-overlay.show{display:flex;flex-direction:column}
+  .lg-fundo{position:relative;flex:none;height:42vh;height:42svh;min-height:250px;inset:auto}
+  .lg-parada{left:50%;top:38%;width:120px;height:120px}
+  .lg-veu{height:54%}
+  .lg-texto{left:24px;right:24px;bottom:44px}
+  .lg-texto h1{font-size:34px}
+  .lg-texto p{font-size:14px;margin-top:6px}
+  .lg-lado{position:relative;inset:auto;width:auto;flex:1 0 auto;margin-top:-24px;border-radius:24px 24px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));display:block;box-shadow:none;overflow:visible}
+  .lg-lado .senha-box{max-width:440px;padding:0}
+  .lg-logo{display:none}
+  .senha-box h2{font-size:23px}
+  .senha-box p.lg-ajuda{margin-bottom:20px}
+  .senha-lembrar{min-height:44px;margin:-6px 0 12px}
+  .senha-btn{height:52px;font-size:16px}
+  /* menu lateral */
+  .sidebar{width:min(86vw,320px);transform:translateX(-102%);transition:transform .28s var(--ease-smooth);z-index:420;padding-bottom:env(safe-area-inset-bottom,0px);overscroll-behavior:contain;touch-action:pan-y}
+  .sidebar.open,body.sb-off .sidebar.open{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.4)}
+  .sb-overlay{z-index:410;backdrop-filter:none;-webkit-backdrop-filter:none;touch-action:none}
+  body.menu-aberto{overflow:hidden}
+  .sb-item{min-height:48px;font-size:15px;gap:14px}
+  .sb-item .ms{font-size:22px}
+  .sb-section{font-size:13px;padding-top:18px}
+  .sb-logo-title{max-width:none;font-size:15px}
+  .sb-fecha{width:44px;height:44px;margin:-6px -8px -6px 0;border:none;background:none;color:var(--txt2);align-items:center;justify-content:center;border-radius:10px}
+  .sb-bottom .sb-new-btn{display:none}
+  .sb-user{margin:0}
+  /* cabeçalho */
+  .sb-toggle{display:none!important}
+  .app-header{padding:0 12px;height:60px;gap:8px;animation:none}
+  .hdr-search{height:44px}
+  .year-sel{height:44px;font-size:14px;padding:0 8px}
+  #btn-modo{width:44px;height:44px;padding:0;justify-content:center}
+  .banner-container{padding:12px 12px 0}
+  .turma-banner{padding:10px 12px 8px;flex-direction:column;align-items:stretch;gap:8px}
+  .turma-tabs .ttab{min-height:44px;padding:0 18px;font-size:14px}
+  .view-bar{padding:12px}
+  .btab{min-height:44px;font-size:14px;padding:0 4px}
+  .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .toolbar>button .ms,.fab-wrap>button .ms{display:none}
+  #ord{order:1}.fab-wrap{order:2}#tb-xls{order:3}#tb-edl{order:4}#tb-add{order:5}#tb-lst{order:6}#tb-lmp{order:7}
+  .toolbar>button,.toolbar>select,.fab-wrap>button{width:100%;justify-content:center;height:44px!important;font-size:13.5px!important;padding:0 6px!important}
+  .fab-menu{left:50%;transform:translateX(-50%)}
+  .fab-menu.show{animation:none}
+  .fab-opt{height:48px!important;font-size:14px!important;padding:0 18px!important}
+  .stats-panel{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:2px 12px 14px}
+  .stat-card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 8px;min-height:84px;border-radius:12px}
+  .stat-card .stat-label{font-size:11.5px;line-height:1.2;letter-spacing:-.02em}
+  .stat-card .stat-val{font-size:25px;line-height:1}
+  .stat-card .stat-sub,.stat-card .stat-ico{display:none}
+  .lista-cab{padding:0 14px 10px}
+  #filtro-info button{height:40px}
+  .ph{margin:4px 12px 12px}
+  /* tabela de notas: nome + 4 notas + média cabem na largura */
+  .bim-layout{padding:0 0 110px}
+  .table-wrap{border-radius:0;border-left:none;border-right:none}
+  .bim-layout table{table-layout:fixed;width:100%;min-width:448px}
+  .bim-layout th.ca,.bim-layout td.ca{width:112px!important;min-width:0!important;padding:6px 6px 6px 12px}
+  .th-p{display:none}
+  .bim-layout th{width:56px;color:var(--txt);white-space:normal;padding:8px 1px;font-size:9.5px;line-height:1.25;overflow-wrap:anywhere}
+  .bim-layout th{letter-spacing:-.03em}
+  .bim-layout th:not(.ca):not(.cm):not(.cr){font-size:10px;letter-spacing:-.045em;overflow-wrap:normal}
+  .bim-layout th small{font-size:10px;opacity:.8}
+  body:not(.ed-lista) #tb-add,body:not(.ed-lista) #tb-lst,body:not(.ed-lista) #tb-lmp{display:none!important}
+  .sb-fecha .ms{font-size:24px}
+  .bim-layout th.cm{width:46px;color:var(--accent);font-size:11.5px}
+  .bim-layout th.cr{width:66px}
+  .bim-layout td{padding:4px 1px}
+  .bim-layout input.cell{width:49px;height:46px;font-size:16px}
+  .bim-layout .cr input.cell{width:54px}
+  .bim-layout .cm{font-size:15px}
+  .bim-layout .nw{flex-wrap:wrap;gap:6px}
+  .bim-layout .nt{white-space:normal;overflow:visible;font-size:12px;line-height:1.25;padding:2px 0;flex:1 1 100%}
+  .bim-layout .ni{font-size:16px;flex:1 1 100%;width:100%}
+  .bim-layout .bo,.bim-layout .bd{display:none;width:40px;height:44px;color:var(--txt2)}
+  .bim-layout .nw{justify-content:space-between}
+  .bim-layout .bd{color:var(--danger-txt);background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3)}
+  .bim-layout .bo .ms,.bim-layout .bd .ms{font-size:20px!important}
+  .bim-layout .bo.has{display:inline-flex;height:30px}
+  body.ed-lista .bim-layout .bo,body.ed-lista .bim-layout .bd{display:inline-flex;height:44px}
+  body.ed-lista #tb-edl{background:var(--primary);color:#fff;border-color:var(--primary)}
+  /* outras telas */
+  .rw,.gw,.ew,.cw2,.aw,.ow,.relw,.lrw{padding:0 12px 110px}
+  .rw{padding-left:0;padding-right:0}
+  .rw thead th.ca,.rw tbody td.ca{min-width:132px;width:132px;max-width:132px;white-space:normal;padding-left:12px;font-size:12px;line-height:1.3}
+  .rw thead th{font-size:10.5px;padding:10px 6px}
+  .rw tbody td{padding:11px 7px;font-size:13.5px}
+  .gc,.rc{padding:16px 14px}
+  /* barra inferior */
+  .bnav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:250;background:var(--surface-solid);border-top:1px solid var(--border2);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .bnav button{height:56px;border:none;background:none;color:var(--txt2);font:500 12px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:12px}
+  .bnav .ms{font-size:23px;width:54px;height:28px;line-height:28px;text-align:center;border-radius:99px}
+  .bnav .on{color:var(--accent);font-weight:700}
+  .bnav .on .ms{background:rgba(59,130,246,.18)}
+  body:has(input.cell:focus) .bnav{display:none!important}
+  .toast,.pwa-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+
+@media screen and (max-width:380px){.bim-layout table{min-width:408px}.bim-layout th.ca,.bim-layout td.ca{width:96px!important;padding-left:8px}.bim-layout th{width:53px}.bim-layout th.cm{width:42px}.bim-layout input.cell{width:47px}.bim-layout .bo,.bim-layout .bd{width:36px}.stat-card .stat-label{font-size:10.8px}}
+@media screen and (min-width:769px) and (max-width:1000px){.hdr-prof-info,.hdr-avatar,.hdr-sep{display:none}.app-header{padding:0 16px;gap:10px}.turma-banner,.bim-layout{min-width:0}.stats-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.oculto,.toolbar .oculto{display:none!important}
+
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
 @media print{
   :root,body,body.light{
@@ -792,19 +926,19 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 <body>
 <!-- SENHA -->
 <div class="senha-overlay" id="senha-overlay">
-  <div class="lg-marca">
-    <div class="lg-cedilha" aria-hidden="true">ç</div>
-    <div class="lg-topo">
-      <div class="lg-brasao" id="lg-brasao"><span class="ms">school</span></div>
-      <div class="lg-escola" id="senha-escola-nome">E.M.E.F. Dr. Gedeão Chaves</div>
-    </div>
-    <div class="lg-frase">
-      <div class="lg-titulo">Portal de notas</div>
-      <p id="senha-prof-nome">Prof. Gabriel Alves da Cruz &mdash; Língua Portuguesa</p>
+  <div class="lg-fundo">
+    <div class="lg-parada" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-512 -512 1024 1024"><rect x="-512" y="-512" width="1024" height="1024" rx="230" fill="#fff"/><path fill="#1d4ed8" d="M12 146Q-66 146 -123 114Q-180 82 -210 24Q-240 -34 -240 -114Q-240 -198 -207 -262Q-174 -325 -113 -361Q-51 -396 35 -396Q97 -396 142 -377Q187 -357 210 -326Q234 -295 234 -259Q234 -237 226 -219Q217 -201 200 -189Q182 -178 153 -178Q120 -178 100 -193Q81 -208 81 -234Q81 -247 88 -265Q96 -283 115 -314Q98 -326 79 -331Q60 -336 35 -336Q2 -336 -23 -316Q-49 -295 -63 -254Q-77 -213 -77 -151Q-77 -60 -41 -12Q-5 36 65 36Q105 36 139 23Q173 10 207 -14L240 28Q203 82 147 114Q91 146 12 146Z"/><path fill="#10b981" d="M-168 273L-112 215L-28 299L176 175L220 243L-20 409Z"/></svg></div>
+    <canvas id="lg-cena" aria-hidden="true"></canvas>
+    <div class="lg-veu"></div>
+    <div class="lg-texto">
+      <h1 id="lg-portal">Portal de notas</h1>
+      <p id="senha-escola-nome">E.M.E.F. Dr. Gedeão Chaves</p>
+      <p id="senha-prof-nome">Prof. Gabriel Alves da Cruz, Língua Portuguesa</p>
     </div>
   </div>
   <div class="lg-lado">
     <form class="senha-box" onsubmit="verificarSenha();return false" novalidate>
+      <div class="lg-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-512 -512 1024 1024"><rect x="-512" y="-512" width="1024" height="1024" rx="230" fill="#1d4ed8"/><path fill="#fff" d="M12 146Q-66 146 -123 114Q-180 82 -210 24Q-240 -34 -240 -114Q-240 -198 -207 -262Q-174 -325 -113 -361Q-51 -396 35 -396Q97 -396 142 -377Q187 -357 210 -326Q234 -295 234 -259Q234 -237 226 -219Q217 -201 200 -189Q182 -178 153 -178Q120 -178 100 -193Q81 -208 81 -234Q81 -247 88 -265Q96 -283 115 -314Q98 -326 79 -331Q60 -336 35 -336Q2 -336 -23 -316Q-49 -295 -63 -254Q-77 -213 -77 -151Q-77 -60 -41 -12Q-5 36 65 36Q105 36 139 23Q173 10 207 -14L240 28Q203 82 147 114Q91 146 12 146Z"/><path fill="#34d399" d="M-168 273L-112 215L-28 299L176 175L220 243L-20 409Z"/></svg></div>
       <h2>Entrar no portal</h2>
       <p class="lg-ajuda">Use o e-mail e a senha de professor.</p>
       <label class="lg-rot" for="login-email">E-mail</label>
@@ -829,16 +963,16 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 
 <!-- SIDEBAR OVERLAY (mobile) -->
 <div class="sb-overlay" id="sb-overlay" onclick="toggleSidebar()"></div>
-<button class="sb-toggle np" onclick="toggleSidebar()"><span class="ms">menu</span></button>
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="sb-logo">
-    <div class="sb-logo-icon"><span class="ms">auto_stories</span></div>
+    <div class="sb-logo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-512 -512 1024 1024"><rect x="-512" y="-512" width="1024" height="1024" rx="230" fill="#1d4ed8"/><path fill="#fff" d="M12 146Q-66 146 -123 114Q-180 82 -210 24Q-240 -34 -240 -114Q-240 -198 -207 -262Q-174 -325 -113 -361Q-51 -396 35 -396Q97 -396 142 -377Q187 -357 210 -326Q234 -295 234 -259Q234 -237 226 -219Q217 -201 200 -189Q182 -178 153 -178Q120 -178 100 -193Q81 -208 81 -234Q81 -247 88 -265Q96 -283 115 -314Q98 -326 79 -331Q60 -336 35 -336Q2 -336 -23 -316Q-49 -295 -63 -254Q-77 -213 -77 -151Q-77 -60 -41 -12Q-5 36 65 36Q105 36 139 23Q173 10 207 -14L240 28Q203 82 147 114Q91 146 12 146Z"/><path fill="#34d399" d="M-168 273L-112 215L-28 299L176 175L220 243L-20 409Z"/></svg></div>
     <div style="flex:1;min-width:0">
       <div class="sb-logo-title" id="sb-escola-title">E.M.E.F. Dr. Gedeão Chaves</div>
       <div class="sb-logo-sub" id="sb-escola-sub">Portal Escolar</div>
     </div>
+    <button class="sb-fecha so-cel" onclick="toggleSidebar(false)" aria-label="Fechar o menu"><span class="ms">close</span></button>
     <button id="btn-collapse" onclick="sbToggle()" title="Recolher menu"
       style="background:none;border:none;cursor:pointer;color:var(--txt3);padding:4px;border-radius:6px;transition:all .2s;flex-shrink:0;display:flex;align-items:center"
       onmouseover="this.style.background='rgba(255,255,255,.08)';this.style.color='var(--txt)'"
@@ -861,6 +995,12 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
     <div class="sb-section">Documentos</div>
     <button class="sb-item" onclick="mudaBim(11);setSnav(this)"><span class="ms">description</span><span>Ata Final</span></button>
     <button class="sb-item" onclick="mudaBim(12);setSnav(this)"><span class="ms">chat_bubble</span><span>Observações</span></button>
+    <div class="sb-section so-cel">Ajustes</div>
+    <button class="sb-item so-cel" onclick="toggleSidebar(false);addAluno()"><span class="ms">person_add</span><span>Novo aluno</span></button>
+    <button class="sb-item so-cel" onclick="toggleSidebar(false);editTurma()"><span class="ms">edit</span><span>Editar turma</span></button>
+    <button class="sb-item so-cel" onclick="toggleSidebar(false);abrirAnos()"><span class="ms">calendar_today</span><span>Anos letivos</span></button>
+    <button class="sb-item so-cel" onclick="toggleSidebar(false);abrirEscola()"><span class="ms">school</span><span>Dados da escola e do portal</span></button>
+    <button class="sb-item so-cel" onclick="sair()"><span class="ms">logout</span><span>Sair da conta</span></button>
   </nav>
   <div class="sb-bottom">
     <div class="sb-user" onclick="abrirEscola()">
@@ -882,7 +1022,7 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 
 <!-- HEADER -->
 <header class="app-header">
-  <button class="hdr-btn hdr-menu np" onclick="sbToggle()" title="Mostrar ou ocultar o menu" aria-label="Mostrar ou ocultar o menu"><span class="ms">menu</span></button>
+  <button class="hdr-btn hdr-menu np" onclick="ehCel()?toggleSidebar(true):sbToggle()" title="Mostrar ou ocultar o menu" aria-label="Mostrar ou ocultar o menu"><span class="ms">menu</span></button>
   <div class="hdr-search">
     <span class="ms">search</span>
     <input type="text" id="busca" placeholder="Pesquisar aluno..." oninput="buscar(this.value)">
@@ -891,9 +1031,9 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
   <span class="hdr-title" id="hdr-title" style="white-space:nowrap">1º Bimestre</span>
   <div class="hdr-btns">
     <select class="year-sel" id="year-sel" onchange="mudaAno(this.value)"></select>
-    <button class="hdr-btn np" onclick="abrirAnos()" title="Anos letivos"><span class="ms">calendar_today</span></button>
-    <button class="hdr-btn np" onclick="editTurma()" title="Editar turma"><span class="ms">edit</span></button>
-    <button class="hdr-btn np" onclick="sair()" title="Sair da conta"><span class="ms">logout</span></button>
+    <button class="hdr-btn np so-pc" onclick="abrirAnos()" title="Anos letivos"><span class="ms">calendar_today</span></button>
+    <button class="hdr-btn np so-pc" onclick="editTurma()" title="Editar turma"><span class="ms">edit</span></button>
+    <button class="hdr-btn np so-pc" onclick="sair()" title="Sair da conta"><span class="ms">logout</span></button>
     <button class="hdr-btn np" onclick="togModo()" id="btn-modo" title="Alternar modo claro/escuro"><span class="ms" id="modo-icon">light_mode</span></button>
     <div class="hdr-sep"></div>
     <div class="hdr-prof-info" onclick="abrirEscola()">
@@ -931,7 +1071,8 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
         <button class="fab-opt" data-orient="landscape" onclick="imprimirCom(this.getAttribute('data-orient'))"><span class="ms">crop_landscape</span>Paisagem (A4)</button>
       </div>
     </div>
-    <button onclick="expExcel()"><span class="ms">table_view</span>Excel</button>
+    <button id="tb-xls" onclick="expExcel()"><span class="ms">table_view</span>Excel</button>
+    <button class="so-cel" id="tb-edl" aria-pressed="false" onclick="modoLista()"><span class="ms">checklist</span>Editar</button>
     <button class="btn-red" id="tb-lmp" onclick="limparBim()"><span class="ms">delete_sweep</span>Limpar</button>
   </div>
 </div>
@@ -941,6 +1082,13 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 
 </div><!-- /main-col -->
 </div><!-- /app-layout -->
+<nav class="bnav np" aria-label="Navegação">
+  <button data-v="n" onclick="irNotas()"><span class="ms">edit_note</span>Notas</button>
+  <button data-v="4" onclick="irTela(4)"><span class="ms">summarize</span>Resumo</button>
+  <button data-v="7" onclick="irTela(7)"><span class="ms">assessment</span>Relatório</button>
+  <button data-v="11" onclick="irTela(11)"><span class="ms">description</span>Ata</button>
+  <button id="bn-menu" onclick="toggleSidebar()" aria-expanded="false" aria-controls="sidebar"><span class="ms">menu</span>Menu</button>
+</nav>
 
 <div class="toast" id="toast"></div>
 <button class="pwa-btn" id="pwa-btn" onclick="instalarPWA()">&#128640; Instalar no celular</button>
@@ -950,7 +1098,7 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
 <div class="overlay" id="ov-turma"><div class="modal"><h3 id="ot-t">Turma</h3><label>Nome:</label><input type="text" id="ot-n" placeholder="Ex: 8º C"><div class="mb"><button onclick="fM('turma')">Cancelar</button><button class="bd2" id="ot-del" style="display:none" onclick="delTurma()">&#128465; Excluir</button><button class="bc" onclick="okTurma()">Salvar</button></div></div></div>
 <div class="overlay" id="ov-novoano"><div class="modal"><h3>Novo ano letivo</h3><p id="nv-txt"></p><div class="mb" style="flex-direction:column;align-items:stretch"><button class="bc" onclick="novoAnoAcao('vazio')">Criar ano novo vazio (novas turmas)</button><button id="nv-copy" onclick="novoAnoAcao('copiar')">Criar copiando turmas e alunos</button><button onclick="novoAnoAcao('skip')">Agora não</button></div></div></div>
 <div class="overlay" id="ov-anos"><div class="modal"><h3>Anos Letivos</h3><ul class="yl" id="yl"></ul><label>Adicionar novo ano letivo:</label><input type="text" id="yr-in" placeholder="Ex: 2027" maxlength="4" inputmode="numeric"><p style="font-size:11px">Os anos anteriores continuam guardados. Quando um ano passar, use <b>Apagar</b> para excluí-lo (recomendado baixar o <b>Backup</b> antes).</p><div class="mb" style="justify-content:space-between"><button onclick="fM('anos')">Fechar</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button onclick="okAno('copiar')">Copiar turmas do ano atual</button><button class="bc" onclick="okAno('vazio')">&#65291; Criar vazio</button></div></div></div></div>
-<div class="overlay" id="ov-escola"><div class="modal"><h3>Dados da Escola</h3><label>Nome da Escola</label><input type="text" id="e-esc" placeholder="Ex: E.M.E.F. Nome da Escola"><label>Nome no Login (tela de senha)</label><input type="text" id="e-login" placeholder="Ex: E.M.E.F. Dr. Gedeão Chaves" style="border-color:rgba(59,130,246,.3)"><label>Nome do Professor</label><input type="text" id="e-prof" placeholder="Ex: Gabriel Alves da Cruz"><label>Componente Curricular</label><input type="text" id="e-comp" placeholder="Ex: Língua Portuguesa"><label>Brasão / Logo</label><div class="lpw"><img id="lg-img" src="" alt="" style="display:none"><div id="lg-ph" style="font-size:32px;margin:8px 0">&#127962;</div></div><div style="text-align:center"><label class="lub" for="lg-file">&#128193; Escolher imagem</label><input type="file" id="lg-file" accept="image/*" style="display:none" onchange="carregarLogo(event)"><button onclick="remLogo()" style="margin-left:8px;padding:6px 14px;border:1px solid var(--danger);border-radius:20px;background:none;color:var(--danger-txt);cursor:pointer;font-size:11px;font-family:var(--font)">&#128465; Remover</button></div><div class="mb" style="margin-top:16px"><button onclick="fM('escola')">Cancelar</button><button class="bc" onclick="okEscola()">&#128190; Salvar</button></div></div></div>
+<div class="overlay" id="ov-escola"><div class="modal"><h3>Dados da escola e do portal</h3><label for="e-portal">Nome do portal (título da abertura)</label><input type="text" id="e-portal" maxlength="40" placeholder="Portal de notas"><label>Nome da Escola</label><input type="text" id="e-esc" placeholder="Ex: E.M.E.F. Nome da Escola"><label>Nome da escola na abertura</label><input type="text" id="e-login" placeholder="Ex: E.M.E.F. Dr. Gedeão Chaves" style="border-color:rgba(59,130,246,.3)"><label class="chk"><input type="checkbox" id="e-mostra">Mostrar o nome da escola na abertura</label><label>Nome do Professor</label><input type="text" id="e-prof" placeholder="Ex: Gabriel Alves da Cruz"><label>Componente Curricular</label><input type="text" id="e-comp" placeholder="Ex: Língua Portuguesa"><label>Brasão / Logo</label><div class="lpw"><img id="lg-img" src="" alt="" style="display:none"><div id="lg-ph" style="font-size:32px;margin:8px 0">&#127962;</div></div><div style="text-align:center"><label class="lub" for="lg-file">&#128193; Escolher imagem</label><input type="file" id="lg-file" accept="image/*" style="display:none" onchange="carregarLogo(event)"><button onclick="remLogo()" style="margin-left:8px;padding:6px 14px;border:1px solid var(--danger);border-radius:20px;background:none;color:var(--danger-txt);cursor:pointer;font-size:11px;font-family:var(--font)">&#128465; Remover</button></div><div class="mb" style="margin-top:16px"><button onclick="fM('escola')">Cancelar</button><button class="bc" onclick="okEscola()">&#128190; Salvar</button></div></div></div>
 <div class="overlay" id="ov-obs"><div class="modal"><h3>Observações &mdash; <span id="obs-t"></span></h3><p>Anote comportamento, dificuldades, necessidades especiais:</p><textarea id="obs-in" style="height:140px" placeholder="Ex: Dificuldades de leitura..."></textarea><div class="mb"><button onclick="fM('obs')">Cancelar</button><button class="bc" onclick="okObs()">&#128190; Salvar</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-auth-compat.min.js"></script>
@@ -1070,6 +1218,12 @@ function togModo(){
 // ── ESCOLA ──
 function loadEsc(){try{var r=lj(EK);if(r)esc=r;}catch(e){}updHdr();}
 function saveEsc(){lj(EK,esc);}
+function pintaLogin(e){
+  var p=document.getElementById('lg-portal'),s=document.getElementById('senha-escola-nome'),q=document.getElementById('senha-prof-nome');
+  if(p)p.textContent=e.portal||'Portal de notas';
+  if(s){s.textContent=e.loginNome||e.escola||'';s.style.display=e.mostraEscola===false?'none':'';}
+  if(q&&e.prof)q.textContent='Prof. '+e.prof+', '+(e.comp||'Língua Portuguesa');
+}
 function updHdr(){
   // hdr-prof/hdr-comp no longer exist — handled by hdr-prof-sub/hdr-comp-sub below
   // Update header subtitle
@@ -1082,17 +1236,15 @@ function updHdr(){
   // Update sidebar escola name
   var et=document.getElementById('sb-escola-title');
   if(et&&esc.escola)et.textContent=esc.escola;
-  // Update login screen — usa loginNome se definido, senao usa escola
-  var se=document.getElementById('senha-escola-nome');
-  if(se)se.textContent=esc.loginNome||esc.escola||'E.M.E.F. Dr. Gedeão Chaves';
-  var sp=document.getElementById('senha-prof-nome');
-  if(sp)sp.textContent='Prof. '+esc.prof+' — '+esc.comp;
+  pintaLogin(esc);
   // Update page title
   document.title=(esc.escola||'Portal Escolar')+' — '+esc.comp;
   updSidebar();
 }
 function abrirEscola(){
   document.getElementById('e-esc').value=esc.escola||'';
+  document.getElementById('e-portal').value=esc.portal||'Portal de notas';
+  document.getElementById('e-mostra').checked=esc.mostraEscola!==false;
   document.getElementById('e-login').value=esc.loginNome||esc.escola||'';
   document.getElementById('e-prof').value=esc.prof||'';
   document.getElementById('e-comp').value=esc.comp||'';
@@ -1103,6 +1255,8 @@ function abrirEscola(){
 }
 function okEscola(){
   esc.escola=document.getElementById('e-esc').value.trim();
+  esc.portal=document.getElementById('e-portal').value.trim()||'Portal de notas';
+  esc.mostraEscola=document.getElementById('e-mostra').checked;
   var loginVal=document.getElementById('e-login').value.trim();
   esc.loginNome=loginVal||esc.escola||'E.M.E.F. Dr. Gedeão Chaves';
   esc.prof=document.getElementById('e-prof').value.trim()||'Gabriel Alves da Cruz';
@@ -1196,7 +1350,7 @@ function valCell(inp,campo,tid,bim,i){
 }
 function bCell(campo,max,val,tid,bim,i){
   var ov=parseFloat(val)>max;
-  return '<div class="cw"><input class="cell'+(ov?' over':'')+'" type="number" min="0" max="'+max+'" step="0.1" value="'+val+'" id="'+tid+'_b'+bim+'_'+campo+i+'" oninput="valCell(this,\''+campo+'\',\''+tid+'\','+bim+','+i+')">'
+  return '<div class="cw"><input inputmode="decimal" enterkeyhint="next" class="cell'+(ov?' over':'')+'" type="number" min="0" max="'+max+'" step="0.1" value="'+val+'" id="'+tid+'_b'+bim+'_'+campo+i+'" oninput="valCell(this,\''+campo+'\',\''+tid+'\','+bim+','+i+')">'
     +'<span class="ct"'+(ov?'':' style="display:none"')+'>Máx: '+max+'</span></div>';
 }
 // ── TABELA BIM ──
@@ -1267,10 +1421,10 @@ function bBim(t,bim){
     +'<div class="lista-cab np"><div class="lista-tit">'+t.nome+', '+bn[bim]+'<span>'+t.alunos.length+(t.alunos.length===1?' aluno':' alunos')+'</span></div><div id="filtro-info" aria-live="polite"></div></div>'
     +'<div class="bim-layout"><div class="table-wrap"><table><thead><tr>'
     +'<th class="ca">Aluno(a)</th>'
-    +'<th>Ativ. Classe<br><small>(máx 3,0)</small></th>'
-    +'<th>Aval. Formativa<br><small>(máx 3,0)</small></th>'
+    +'<th><span class="th-p">Ativ. </span>Classe<br><small>(máx 3,0)</small></th>'
+    +'<th><span class="th-p">Aval. </span>Formativa<br><small>(máx 3,0)</small></th>'
     +'<th>Extraclasse<br><small>(máx 2,0)</small></th>'
-    +'<th>Aval. Diversif.<br><small>(máx 2,0)</small></th>'
+    +'<th><span class="th-p">Aval. </span>Diversif.<br><small>(máx 2,0)</small></th>'
     +'<th class="cm">Média</th><th class="cr">Recuperação</th>'
     +'</tr></thead><tbody>';
   getOrd(t,bim).forEach(function(item){
@@ -1286,7 +1440,7 @@ function bBim(t,bim){
       +'</div></td>'
       +CL.map(function(campo,ci){return '<td>'+bCell(campo,MX[ci],r[campo]||'0.0',tid,bim,i)+'</td>';}).join('')
       +'<td class="cm'+(s>0&&s<6?' baixo':'')+'" id="'+tid+'_b'+bim+'_md'+i+'">'+s.toFixed(1)+'</td>'
-      +'<td class="cr"><input class="cell" type="number" min="0" max="10" step="0.1" value="'+(r.rec||'')+'" placeholder="—" id="'+tid+'_b'+bim+'_rc'+i+'" oninput="onN(\''+tid+'\','+bim+','+i+')"></td>'
+      +'<td class="cr"><input inputmode="decimal" enterkeyhint="next" class="cell" type="number" min="0" max="10" step="0.1" value="'+(r.rec||'')+'" placeholder="—" id="'+tid+'_b'+bim+'_rc'+i+'" oninput="onN(\''+tid+'\','+bim+','+i+')"></td>'
       +'</tr>';
   });
   return html+'</tbody></table></div></div>';
@@ -1554,16 +1708,16 @@ function expExcel(){
 function render(){
   if(chi){chi.destroy();chi=null;}
   _chs.forEach(function(c){try{c.destroy();}catch(e){}});_chs=[];
-  rTabs();rBtabs();rYS();
+  rTabs();rBtabs();rYS();attBnav();
   var turma=T()[ta],mc=document.getElementById('mc'),show=ba<4;
   if(!mc)return;
   if(!turma){
-    ['tb-add','tb-lst','tb-lmp'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
+    ['tb-add','tb-lst','tb-lmp','tb-edl'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='none';});
     var _fo=document.getElementById('ord');if(_fo)_fo.style.display='none';
     mc.innerHTML='<div class="im" style="margin:28px 20px"><div style="font-size:15px;font-weight:700;margin-bottom:6px">Nenhuma turma no ano letivo '+ano+'</div><div style="margin-bottom:16px">Crie as turmas deste ano para lançar as notas.</div>'+(roMode?'':'<button onclick="novaTurma()" style="padding:10px 22px;border-radius:99px;border:1.5px solid rgba(21,87,176,.35);background:var(--primary);color:#fff;font-weight:700;cursor:pointer;font-family:inherit">+ Criar primeira turma</button>')+'</div>';
     return;
   }
-  ['tb-add','tb-lst','tb-lmp'].forEach(function(id){var el=document.getElementById(id);if(el)el.style.display=show?'':'none';});
+  ['tb-add','tb-lst','tb-lmp','tb-edl'].forEach(function(id){var el=document.getElementById(id);if(el){el.style.display=show?'':'none';el.classList.toggle('oculto',!show);}});
   var fo=document.getElementById('ord');if(fo)fo.style.display=show?'':'none';
   if(ba<4)mc.innerHTML=bBim(turma,ba);
   else if(ba===4)mc.innerHTML=bRes(turma);
@@ -1965,6 +2119,8 @@ function iniciarSync(){
         if(d.prof)esc.prof=d.prof;
         if(d.comp)esc.comp=d.comp;
         if(d.logo)esc.logo=d.logo;
+        if(d.portal)esc.portal=d.portal;
+        if(d.mostraEscola!==undefined)esc.mostraEscola=d.mostraEscola;
         saveEsc();updHdr();
       }
     });
@@ -2103,17 +2259,13 @@ function verSenha(){
   i.type=v?'text':'password';b.querySelector('.ms').textContent=v?'visibility_off':'visibility';
   b.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha');i.focus();
 }
-function brasaoLogin(){
-  var e=lj(EK),b=document.getElementById('lg-brasao');
-  if(b&&e&&e.logo){var im=new Image();im.alt='';im.onload=function(){b.innerHTML='';b.appendChild(im);};im.src=e.logo;}
-}
 function erroLogin(m){document.getElementById('senha-erro').textContent=m;}
 function mostrarLogin(){
-  brasaoLogin();
+  setTimeout(abrirCena,60);
   document.getElementById('senha-overlay').classList.add('show');
   var em=document.getElementById('login-email');
   if(!em.value)em.value=ls('ng9mail')||'';
-  setTimeout(function(){document.getElementById(em.value?'senha-input':'login-email').focus();},150);
+  if(!ehCel())setTimeout(function(){document.getElementById(em.value?'senha-input':'login-email').focus();},150);
 }
 function verificarSenha(){
   var em=document.getElementById('login-email').value.trim(),
@@ -2148,7 +2300,7 @@ function iniciarLogin(){
   ls('ng9_auth',null);ls('ng9r',null);   // apaga a sessão do sistema antigo
   au.onAuthStateChanged(function(u){
     if(u){
-      document.getElementById('senha-overlay').classList.remove('show');
+      document.getElementById('senha-overlay').classList.remove('show');fecharCena();
       if(!_appIniciado){_appIniciado=true;iniciarApp();}
     }else if(_appIniciado){location.reload();}
     else mostrarLogin();
@@ -2271,6 +2423,172 @@ window.addEventListener('appinstalled',function(){
 
 // Service Worker removido — não suportado em iOS com file://
 
+// ═══════════ ABERTURA 3D (tipos móveis) ═══════════
+// Só carrega na tela de login. Se o aparelho não tiver 3D ou for lento, fica a versão parada.
+var GL3={"c":["M",12,-271,"Q",-66,-271,-123,-239,"Q",-180,-207,-210,-149,"Q",-240,-91,-240,-11,"Q",-240,73,-207,137,"Q",-174,200,-113,236,"Q",-51,271,35,271,"Q",97,271,142,252,"Q",187,232,210,201,"Q",234,170,234,134,"Q",234,112,226,94,"Q",217,76,200,64,"Q",182,53,153,53,"Q",120,53,100,68,"Q",81,83,81,109,"Q",81,122,88,140,"Q",96,158,115,189,"Q",98,201,79,206,"Q",60,211,35,211,"Q",2,211,-23,191,"Q",-49,170,-63,129,"Q",-77,88,-77,26,"Q",-77,-65,-41,-113,"Q",-5,-161,65,-161,"Q",105,-161,139,-148,"Q",173,-135,207,-111,"L",240,-153,"Q",203,-207,147,-239,"Q",91,-271,12,-271,"Z"],"ç":["M",24,-385,"Q",-20,-385,-53,-371,"Q",-86,-356,-104,-338,"L",-86,-300,"Q",-67,-311,-48,-317,"Q",-30,-322,-12,-322,"Q",11,-322,25,-310,"Q",39,-298,39,-277,"Q",39,-258,28,-248,"Q",17,-237,-6,-237,"Q",-16,-237,-25,-239,"Q",-33,-240,-41,-242,"L",-51,-217,"L",-25,-155,"Q",-93,-147,-141,-114,"Q",-189,-81,-215,-26,"Q",-240,30,-240,103,"Q",-240,187,-207,251,"Q",-174,314,-113,350,"Q",-51,385,35,385,"Q",97,385,142,366,"Q",187,346,210,315,"Q",234,284,234,248,"Q",234,226,226,208,"Q",217,190,200,178,"Q",182,167,153,167,"Q",120,167,100,182,"Q",81,197,81,223,"Q",81,236,88,254,"Q",96,272,115,303,"Q",98,315,79,320,"Q",60,325,35,325,"Q",2,325,-23,305,"Q",-49,284,-63,243,"Q",-77,202,-77,140,"Q",-77,49,-41,1,"Q",-5,-47,65,-47,"Q",105,-47,139,-34,"Q",173,-21,207,3,"L",240,-39,"Q",205,-92,154,-122,"Q",102,-152,30,-156,"L",14,-197,"Q",54,-189,84,-198,"Q",113,-207,128,-228,"Q",144,-250,144,-281,"Q",144,-314,130,-337,"Q",115,-360,88,-373,"Q",61,-385,24,-385,"Z"],"ã":["M",-118,-389,"Q",-189,-389,-228,-352,"Q",-268,-316,-268,-253,"Q",-268,-195,-239,-162,"Q",-210,-129,-146,-113,"Q",-83,-96,20,-92,"L",20,-5,"Q",20,33,12,56,"Q",4,80,-15,91,"Q",-34,102,-66,102,"Q",-90,102,-116,95,"Q",-141,87,-156,75,"Q",-141,56,-133,42,"Q",-125,28,-122,19,"Q",-119,10,-119,2,"Q",-119,-20,-138,-35,"Q",-156,-50,-191,-50,"Q",-226,-50,-244,-33,"Q",-261,-16,-261,12,"Q",-261,49,-233,81,"Q",-205,113,-155,133,"Q",-105,153,-38,153,"Q",34,153,83,133,"Q",131,113,155,70,"Q",179,28,179,-40,"L",179,-262,"Q",179,-286,188,-297,"Q",198,-308,217,-308,"Q",227,-308,237,-306,"Q",247,-304,258,-300,"L",268,-341,"Q",246,-363,213,-376,"Q",181,-389,148,-389,"Q",98,-389,70,-365,"Q",42,-342,34,-302,"Q",21,-328,0,-348,"Q",-21,-367,-50,-378,"Q",-79,-389,-118,-389,"Z","M",-53,-312,"Q",-30,-312,-14,-302,"Q",2,-292,11,-274,"Q",20,-255,20,-232,"L",20,-141,"Q",-26,-142,-55,-151,"Q",-84,-161,-98,-182,"Q",-111,-202,-111,-236,"Q",-111,-273,-97,-292,"Q",-82,-312,-53,-312,"Z","M",39,233,"Q",16,233,-6,240,"Q",-28,246,-56,258,"Q",-78,268,-92,273,"Q",-107,278,-116,281,"Q",-126,283,-135,283,"Q",-148,283,-158,275,"Q",-169,268,-181,244,"L",-219,265,"Q",-204,312,-189,339,"Q",-174,366,-155,378,"Q",-136,389,-109,389,"Q",-86,389,-65,382,"Q",-45,375,-18,363,"Q",12,351,30,345,"Q",47,339,62,339,"Q",77,339,87,347,"Q",97,356,108,378,"L",146,358,"Q",130,310,115,283,"Q",99,256,81,245,"Q",63,233,39,233,"Z"],"é":["M",11,-407,"Q",-71,-407,-129,-376,"Q",-187,-344,-217,-286,"Q",-247,-227,-247,-148,"Q",-247,-58,-212,5,"Q",-177,68,-115,102,"Q",-53,135,26,135,"Q",92,135,140,112,"Q",189,89,215,46,"Q",241,3,241,-57,"Q",241,-77,239,-99,"Q",237,-120,233,-141,"L",-82,-141,"Q",-81,-192,-64,-227,"Q",-47,-262,-16,-280,"Q",15,-298,57,-298,"Q",101,-298,138,-284,"Q",175,-270,212,-241,"L",247,-281,"Q",210,-339,150,-373,"Q",89,-407,11,-407,"Z","M",-83,-83,"L",87,-83,"Q",88,-70,89,-57,"Q",90,-44,90,-30,"Q",90,24,72,51,"Q",54,77,18,77,"Q",-13,77,-34,60,"Q",-55,43,-67,7,"Q",-79,-28,-83,-83,"Z","M",-37,184,"L",-63,211,"L",42,374,"Q",54,393,65,400,"Q",77,407,91,407,"Q",111,407,125,397,"Q",138,386,145,371,"Q",151,355,151,341,"Q",151,324,142,310,"Q",132,295,113,282,"Z"],"õ":["M",-6,-389,"Q",-90,-389,-150,-358,"Q",-211,-328,-243,-270,"Q",-275,-211,-275,-128,"Q",-275,-35,-240,27,"Q",-204,90,-140,121,"Q",-75,153,12,153,"Q",91,153,150,124,"Q",209,96,242,38,"Q",275,-19,275,-106,"Q",275,-195,242,-258,"Q",208,-322,145,-355,"Q",82,-389,-6,-389,"Z","M",8,-324,"Q",43,-324,65,-304,"Q",86,-283,97,-240,"Q",107,-196,107,-127,"Q",107,-67,99,-25,"Q",92,16,77,41,"Q",63,66,42,78,"Q",22,89,-4,89,"Q",-37,89,-60,71,"Q",-83,53,-95,13,"Q",-107,-28,-107,-97,"Q",-107,-176,-94,-227,"Q",-81,-277,-55,-300,"Q",-29,-324,8,-324,"Z","M",74,233,"Q",51,233,29,240,"Q",8,246,-20,258,"Q",-42,268,-57,273,"Q",-71,278,-81,281,"Q",-90,283,-99,283,"Q",-112,283,-123,275,"Q",-134,268,-146,244,"L",-184,265,"Q",-169,312,-154,339,"Q",-138,366,-119,378,"Q",-100,389,-74,389,"Q",-51,389,-30,382,"Q",-9,375,17,363,"Q",48,351,65,345,"Q",83,339,97,339,"Q",112,339,123,347,"Q",133,356,144,378,"L",182,358,"Q",166,310,150,283,"Q",135,256,117,245,"Q",99,233,74,233,"Z"],"á":["M",-118,-407,"Q",-189,-407,-228,-371,"Q",-268,-334,-268,-271,"Q",-268,-214,-239,-180,"Q",-210,-147,-146,-131,"Q",-83,-115,20,-110,"L",20,-23,"Q",20,14,12,38,"Q",4,62,-15,73,"Q",-34,84,-66,84,"Q",-90,84,-116,76,"Q",-141,69,-156,57,"Q",-141,37,-133,23,"Q",-125,10,-122,0,"Q",-119,-9,-119,-16,"Q",-119,-38,-138,-53,"Q",-156,-68,-191,-68,"Q",-226,-68,-244,-51,"Q",-261,-35,-261,-7,"Q",-261,31,-233,63,"Q",-205,95,-155,115,"Q",-105,134,-38,134,"Q",34,134,83,115,"Q",131,95,155,52,"Q",179,9,179,-58,"L",179,-281,"Q",179,-304,188,-316,"Q",198,-327,217,-327,"Q",227,-327,237,-324,"Q",247,-322,258,-318,"L",268,-359,"Q",246,-381,213,-394,"Q",181,-407,148,-407,"Q",98,-407,70,-384,"Q",42,-360,34,-320,"Q",21,-347,0,-366,"Q",-21,-386,-50,-397,"Q",-79,-407,-118,-407,"Z","M",-53,-330,"Q",-30,-330,-14,-320,"Q",2,-310,11,-292,"Q",20,-274,20,-250,"L",20,-160,"Q",-26,-160,-55,-170,"Q",-84,-179,-98,-200,"Q",-111,-220,-111,-254,"Q",-111,-291,-97,-311,"Q",-82,-330,-53,-330,"Z","M",-88,184,"L",-115,211,"L",-10,374,"Q",2,393,14,400,"Q",25,407,39,407,"Q",60,407,73,397,"Q",87,386,93,371,"Q",100,355,100,341,"Q",100,324,90,310,"Q",80,295,61,282,"Z"],"ê":["M",11,-407,"Q",-71,-407,-129,-375,"Q",-187,-344,-217,-285,"Q",-247,-227,-247,-147,"Q",-247,-57,-212,6,"Q",-177,69,-115,102,"Q",-53,135,26,135,"Q",92,135,140,112,"Q",189,90,215,47,"Q",241,4,241,-57,"Q",241,-77,239,-98,"Q",237,-120,233,-140,"L",-82,-140,"Q",-81,-191,-64,-227,"Q",-47,-262,-16,-280,"Q",15,-297,57,-297,"Q",101,-297,138,-284,"Q",175,-270,212,-241,"L",247,-280,"Q",210,-338,150,-373,"Q",89,-407,11,-407,"Z","M",-83,-82,"L",87,-82,"Q",88,-69,89,-56,"Q",90,-43,90,-30,"Q",90,25,72,51,"Q",54,77,18,77,"Q",-13,77,-34,60,"Q",-55,43,-67,8,"Q",-79,-28,-83,-82,"Z","M",-132,183,"L",-162,212,"L",-48,370,"Q",-32,392,-17,399,"Q",-2,407,16,407,"Q",32,407,43,403,"Q",53,398,63,389,"Q",72,379,84,363,"L",192,213,"L",162,183,"L",15,287,"Z"],"à":["M",-118,-407,"Q",-189,-407,-228,-371,"Q",-268,-334,-268,-271,"Q",-268,-214,-239,-180,"Q",-210,-147,-146,-131,"Q",-83,-115,20,-110,"L",20,-23,"Q",20,14,12,38,"Q",4,62,-15,73,"Q",-34,84,-66,84,"Q",-90,84,-116,76,"Q",-141,69,-156,57,"Q",-141,37,-133,23,"Q",-125,10,-122,0,"Q",-119,-9,-119,-16,"Q",-119,-38,-138,-53,"Q",-156,-68,-191,-68,"Q",-226,-68,-244,-51,"Q",-261,-35,-261,-7,"Q",-261,31,-233,63,"Q",-205,95,-155,115,"Q",-105,134,-38,134,"Q",34,134,83,115,"Q",131,95,155,52,"Q",179,9,179,-58,"L",179,-281,"Q",179,-304,188,-316,"Q",198,-327,217,-327,"Q",227,-327,237,-324,"Q",247,-322,258,-318,"L",268,-359,"Q",246,-381,213,-394,"Q",181,-407,148,-407,"Q",98,-407,70,-384,"Q",42,-360,34,-320,"Q",21,-347,0,-366,"Q",-21,-386,-50,-397,"Q",-79,-407,-118,-407,"Z","M",-53,-330,"Q",-30,-330,-14,-320,"Q",2,-310,11,-292,"Q",20,-274,20,-250,"L",20,-160,"Q",-26,-160,-55,-170,"Q",-84,-179,-98,-200,"Q",-111,-220,-111,-254,"Q",-111,-291,-97,-311,"Q",-82,-330,-53,-330,"Z","M",13,184,"L",-136,282,"Q",-155,295,-165,310,"Q",-175,324,-175,341,"Q",-175,355,-168,371,"Q",-162,386,-148,397,"Q",-134,407,-114,407,"Q",-100,407,-89,400,"Q",-77,393,-65,374,"L",40,211,"Z"],"a":["M",-118,-271,"Q",-189,-271,-228,-234,"Q",-268,-198,-268,-135,"Q",-268,-77,-239,-44,"Q",-210,-11,-146,5,"Q",-83,22,20,26,"L",20,113,"Q",20,151,12,174,"Q",4,198,-15,209,"Q",-34,220,-66,220,"Q",-90,220,-116,213,"Q",-141,205,-156,193,"Q",-141,174,-133,160,"Q",-125,146,-122,137,"Q",-119,128,-119,120,"Q",-119,98,-138,83,"Q",-156,68,-191,68,"Q",-226,68,-244,85,"Q",-261,102,-261,130,"Q",-261,167,-233,199,"Q",-205,231,-155,251,"Q",-105,271,-38,271,"Q",34,271,83,251,"Q",131,231,155,188,"Q",179,146,179,78,"L",179,-144,"Q",179,-168,188,-179,"Q",198,-190,217,-190,"Q",227,-190,237,-188,"Q",247,-186,258,-182,"L",268,-223,"Q",246,-245,213,-258,"Q",181,-271,148,-271,"Q",98,-271,70,-247,"Q",42,-224,34,-184,"Q",21,-210,0,-230,"Q",-21,-249,-50,-260,"Q",-79,-271,-118,-271,"Z","M",-53,-194,"Q",-30,-194,-14,-184,"Q",2,-174,11,-156,"Q",20,-137,20,-114,"L",20,-23,"Q",-26,-24,-55,-33,"Q",-84,-43,-98,-64,"Q",-111,-84,-111,-118,"Q",-111,-155,-97,-174,"Q",-82,-194,-53,-194,"Z"],"b":["M",-169,-386,"L",-226,-380,"L",-226,262,"Q",-226,293,-232,306,"Q",-238,318,-265,322,"L",-301,327,"L",-296,381,"L",-80,391,"L",-68,381,"L",-68,68,"L",-65,66,"Q",-48,93,-24,112,"Q",-1,131,29,141,"Q",59,151,94,151,"Q",157,151,204,123,"Q",250,94,275,39,"Q",301,-17,301,-100,"Q",301,-190,272,-255,"Q",243,-320,187,-355,"Q",131,-391,50,-391,"Q",4,-391,-34,-378,"Q",-72,-365,-103,-343,"Z","M",26,-321,"Q",61,-321,85,-300,"Q",109,-280,121,-235,"Q",133,-191,133,-118,"Q",133,-52,121,-11,"Q",110,30,87,49,"Q",65,68,32,68,"Q",1,68,-21,55,"Q",-43,41,-56,15,"Q",-68,-11,-68,-51,"L",-68,-285,"Q",-50,-300,-26,-311,"Q",-2,-321,26,-321,"Z"],"e":["M",11,-271,"Q",-71,-271,-129,-239,"Q",-187,-208,-217,-149,"Q",-247,-91,-247,-11,"Q",-247,79,-212,142,"Q",-177,205,-115,238,"Q",-53,271,26,271,"Q",92,271,140,248,"Q",189,226,215,183,"Q",241,140,241,79,"Q",241,59,239,38,"Q",237,16,233,-5,"L",-82,-5,"Q",-81,-55,-64,-91,"Q",-47,-126,-16,-144,"Q",15,-161,57,-161,"Q",101,-161,138,-148,"Q",175,-134,212,-105,"L",247,-145,"Q",210,-202,150,-237,"Q",89,-271,11,-271,"Z","M",-83,54,"L",87,54,"Q",88,67,89,80,"Q",90,92,90,106,"Q",90,161,72,187,"Q",54,213,18,213,"Q",-13,213,-34,196,"Q",-55,179,-67,144,"Q",-79,108,-83,54,"Z"],"g":["M",-47,-424,"Q",-114,-424,-162,-416,"Q",-210,-408,-240,-392,"Q",-270,-376,-284,-353,"Q",-298,-330,-298,-300,"Q",-298,-269,-284,-248,"Q",-270,-227,-244,-213,"Q",-218,-200,-184,-191,"L",-184,-187,"Q",-228,-176,-247,-152,"Q",-266,-127,-266,-100,"Q",-266,-72,-251,-49,"Q",-235,-26,-200,6,"L",-200,9,"Q",-235,29,-256,62,"Q",-277,96,-277,146,"Q",-277,208,-245,250,"Q",-213,291,-158,313,"Q",-103,334,-34,334,"Q",-13,334,11,331,"Q",36,327,61,321,"Q",85,314,107,303,"Q",128,359,155,392,"Q",181,424,222,424,"Q",242,424,259,416,"Q",276,408,287,393,"Q",298,378,298,356,"Q",298,329,280,308,"Q",262,287,233,287,"Q",217,287,205,296,"Q",194,305,184,319,"L",172,339,"Q",163,327,157,312,"Q",150,298,143,280,"Q",168,255,185,224,"Q",203,193,203,151,"Q",203,99,174,58,"Q",146,17,94,-7,"Q",41,-31,-33,-31,"Q",-66,-31,-93,-26,"Q",-120,-21,-140,-14,"Q",-152,-27,-158,-36,"Q",-164,-46,-164,-57,"Q",-164,-71,-156,-79,"Q",-148,-88,-132,-91,"Q",-116,-94,-93,-94,"L",73,-94,"Q",172,-94,220,-128,"Q",268,-161,268,-228,"Q",268,-256,259,-283,"Q",251,-311,230,-336,"Q",209,-361,173,-381,"Q",137,-401,83,-413,"Q",29,-424,-47,-424,"Z","M",-34,-362,"Q",10,-362,41,-350,"Q",72,-338,88,-317,"Q",104,-297,104,-270,"Q",104,-241,85,-227,"Q",65,-213,27,-213,"L",-124,-213,"Q",-139,-227,-147,-245,"Q",-155,-263,-155,-282,"Q",-155,-323,-125,-343,"Q",-96,-362,-34,-362,"Z","M",-36,33,"Q",3,33,23,62,"Q",43,92,43,149,"Q",43,213,22,243,"Q",0,273,-40,273,"Q",-81,273,-99,241,"Q",-117,210,-117,154,"Q",-117,96,-96,65,"Q",-74,33,-36,33,"Z"],"m":["M",-461,-264,"L",-461,-213,"L",-421,-206,"Q",-405,-204,-400,-195,"Q",-395,-185,-395,-159,"L",-395,127,"Q",-395,159,-402,171,"Q",-408,183,-430,186,"L",-469,191,"L",-464,245,"L",-266,257,"L",-253,249,"L",-249,155,"L",-246,155,"Q",-230,189,-205,213,"Q",-180,238,-148,251,"Q",-116,264,-79,264,"Q",-17,264,21,236,"Q",60,209,74,157,"Q",97,207,141,236,"Q",184,264,241,264,"Q",295,264,331,243,"Q",367,221,385,182,"Q",402,143,402,89,"L",402,-166,"Q",402,-188,408,-197,"Q",414,-205,433,-208,"L",469,-213,"L",469,-264,"L",193,-264,"L",193,-214,"L",217,-209,"Q",234,-206,239,-198,"Q",244,-189,244,-166,"L",244,68,"Q",244,109,237,133,"Q",230,156,216,166,"Q",201,175,177,175,"Q",151,175,130,162,"Q",108,148,96,123,"Q",83,97,83,59,"L",83,-164,"Q",83,-185,87,-195,"Q",90,-205,106,-208,"L",135,-214,"L",135,-264,"L",-126,-264,"L",-126,-214,"L",-103,-209,"Q",-86,-206,-81,-198,"Q",-76,-189,-76,-166,"L",-76,68,"Q",-76,111,-83,134,"Q",-89,157,-104,166,"Q",-118,175,-142,175,"Q",-168,175,-190,161,"Q",-211,148,-224,122,"Q",-237,96,-237,59,"L",-237,-164,"Q",-237,-186,-233,-196,"Q",-229,-205,-213,-208,"L",-185,-214,"L",-185,-264,"Z"],"n":["M",-308,-264,"L",-308,-213,"L",-268,-206,"Q",-252,-204,-247,-195,"Q",-242,-185,-242,-159,"L",-242,127,"Q",-242,159,-248,171,"Q",-254,183,-277,186,"L",-316,191,"L",-311,245,"L",-112,257,"L",-100,249,"L",-95,155,"L",-93,155,"Q",-69,207,-24,235,"Q",22,264,82,264,"Q",139,264,176,243,"Q",213,222,231,183,"Q",249,143,249,89,"L",249,-166,"Q",249,-188,255,-197,"Q",261,-205,280,-208,"L",316,-213,"L",316,-264,"L",32,-264,"L",32,-214,"L",63,-209,"Q",80,-206,85,-197,"Q",90,-189,90,-166,"L",90,65,"Q",90,107,84,131,"Q",77,155,61,165,"Q",45,175,18,175,"Q",-11,175,-34,161,"Q",-57,148,-70,121,"Q",-84,93,-84,54,"L",-84,-164,"Q",-84,-186,-79,-195,"Q",-75,-205,-60,-207,"L",-24,-214,"L",-24,-264,"Z"],"o":["M",-6,-271,"Q",-90,-271,-150,-241,"Q",-211,-210,-243,-152,"Q",-275,-94,-275,-10,"Q",-275,82,-240,145,"Q",-204,207,-140,239,"Q",-75,271,12,271,"Q",91,271,150,242,"Q",209,214,242,156,"Q",275,98,275,12,"Q",275,-77,242,-140,"Q",208,-204,145,-237,"Q",82,-271,-6,-271,"Z","M",8,-206,"Q",43,-206,65,-186,"Q",86,-166,97,-122,"Q",107,-78,107,-9,"Q",107,51,99,92,"Q",92,134,77,159,"Q",63,184,42,196,"Q",22,207,-4,207,"Q",-37,207,-60,189,"Q",-83,171,-95,131,"Q",-107,90,-107,21,"Q",-107,-59,-94,-109,"Q",-81,-159,-55,-183,"Q",-29,-206,8,-206,"Z"],"p":["M",-293,-372,"L",-293,-320,"L",-255,-315,"Q",-240,-313,-234,-304,"Q",-228,-295,-228,-268,"L",-228,232,"Q",-228,268,-234,280,"Q",-241,292,-262,294,"L",-300,299,"L",-295,354,"L",-98,365,"L",-85,357,"L",-80,272,"L",-78,272,"Q",-59,303,-35,325,"Q",-11,347,20,360,"Q",52,372,93,372,"Q",157,372,204,344,"Q",250,315,275,259,"Q",300,203,300,119,"Q",300,31,273,-34,"Q",245,-99,189,-135,"Q",133,-170,51,-170,"Q",17,-170,-14,-163,"Q",-45,-155,-69,-142,"L",-69,-268,"Q",-69,-292,-63,-302,"Q",-56,-312,-35,-314,"L",23,-321,"L",23,-372,"Z","M",27,-99,"Q",62,-99,86,-79,"Q",109,-59,121,-13,"Q",133,32,133,105,"Q",133,169,121,210,"Q",110,250,87,269,"Q",65,287,33,287,"Q",1,287,-22,273,"Q",-44,258,-57,231,"Q",-69,204,-69,166,"L",-69,-65,"Q",-52,-79,-26,-89,"Q",1,-99,27,-99,"Z"],"r":["M",-239,-264,"L",-239,-212,"L",-199,-206,"Q",-183,-204,-178,-194,"Q",-174,-184,-174,-158,"L",-174,125,"Q",-174,157,-179,170,"Q",-185,183,-207,186,"L",-248,191,"L",-242,245,"L",-46,257,"L",-33,249,"L",-27,153,"L",-24,153,"Q",-1,206,40,235,"Q",81,264,131,264,"Q",185,264,216,234,"Q",248,204,248,155,"Q",248,125,238,103,"Q",229,81,210,69,"Q",191,58,162,58,"Q",125,58,107,73,"Q",89,89,89,111,"Q",89,121,92,130,"Q",94,140,101,153,"Q",107,166,118,185,"Q",96,193,72,187,"Q",49,180,29,162,"Q",9,143,-3,114,"Q",-15,86,-15,50,"L",-15,-160,"Q",-15,-184,-10,-193,"Q",-5,-203,13,-205,"L",83,-213,"L",83,-264,"Z"],"s":["M",-195,-271,"L",-210,-88,"L",-150,-84,"Q",-135,-128,-113,-156,"Q",-91,-184,-63,-197,"Q",-35,-211,0,-211,"Q",42,-211,65,-191,"Q",88,-172,88,-137,"Q",88,-114,75,-101,"Q",62,-87,36,-78,"Q",11,-68,-28,-58,"Q",-64,-49,-96,-37,"Q",-128,-24,-152,-6,"Q",-177,12,-190,39,"Q",-204,67,-204,107,"Q",-204,159,-180,195,"Q",-156,232,-112,252,"Q",-68,271,-10,271,"Q",30,271,63,261,"Q",95,251,117,236,"L",127,271,"L",176,271,"L",188,103,"L",129,107,"Q",110,163,77,191,"Q",43,218,-2,218,"Q",-41,218,-62,202,"Q",-83,186,-83,156,"Q",-83,134,-71,120,"Q",-58,106,-32,97,"Q",-6,87,31,76,"Q",71,65,104,53,"Q",136,40,160,22,"Q",184,3,197,-24,"Q",210,-51,210,-90,"Q",210,-146,184,-187,"Q",158,-227,112,-249,"Q",66,-271,6,-271,"Q",-38,-271,-73,-260,"Q",-109,-250,-135,-232,"L",-147,-271,"Z"],"t":["M",24,-350,"Q",-25,-350,-59,-334,"Q",-93,-318,-111,-284,"Q",-129,-249,-129,-197,"L",-129,113,"L",-200,113,"L",-200,167,"Q",-154,173,-128,192,"Q",-102,211,-89,247,"Q",-76,283,-70,339,"L",14,350,"L",30,342,"L",30,178,"L",169,178,"L",169,113,"L",30,113,"L",30,-172,"Q",30,-210,43,-231,"Q",56,-252,89,-252,"Q",112,-252,133,-244,"Q",155,-236,174,-221,"L",200,-264,"Q",168,-303,125,-327,"Q",82,-350,24,-350,"Z"],"?":["M",-67,-143,"L",-67,-10,"Q",-67,16,-61,35,"Q",-55,54,-40,73,"Q",-25,92,4,116,"Q",41,148,59,171,"Q",76,194,76,227,"Q",76,266,50,289,"Q",24,311,-19,311,"Q",-50,311,-77,302,"Q",-104,294,-121,278,"Q",-105,256,-94,235,"Q",-83,215,-83,198,"Q",-83,176,-102,159,"Q",-121,143,-154,143,"Q",-191,143,-209,163,"Q",-228,184,-228,216,"Q",-228,256,-198,291,"Q",-168,326,-115,348,"Q",-62,369,6,369,"Q",76,369,125,350,"Q",175,330,201,294,"Q",228,257,228,206,"Q",228,169,215,138,"Q",202,108,175,79,"Q",148,51,105,19,"Q",74,-6,56,-23,"Q",37,-40,28,-52,"Q",18,-64,15,-74,"Q",11,-84,11,-95,"L",11,-143,"Z","M",-27,-369,"Q",-67,-369,-91,-347,"Q",-115,-325,-115,-288,"Q",-115,-252,-91,-230,"Q",-67,-207,-27,-207,"Q",13,-207,37,-230,"Q",60,-252,60,-288,"Q",60,-324,36,-346,"Q",12,-369,-27,-369,"Z"],"!":["M",-38,-145,"L",-38,-77,"Q",-38,-28,-44,15,"Q",-50,58,-58,95,"Q",-66,132,-75,165,"Q",-84,198,-90,228,"Q",-95,258,-95,286,"Q",-95,316,-82,334,"Q",-69,353,-46,361,"Q",-24,370,3,370,"Q",46,370,71,350,"Q",95,330,95,289,"Q",95,254,86,216,"Q",77,178,64,133,"Q",51,89,42,37,"Q",33,-16,33,-78,"L",33,-145,"Z","M",-2,-370,"Q",-42,-370,-66,-348,"Q",-90,-325,-90,-289,"Q",-90,-253,-66,-230,"Q",-42,-208,-2,-208,"Q",38,-208,61,-230,"Q",85,-253,85,-289,"Q",85,-325,61,-347,"Q",37,-370,-2,-370,"Z"]};
+var CHECK3=[[-168,-398],[-112,-340],[-28,-424],[176,-300],[220,-368],[-20,-534]];
+var _cena=null,_cenaPedida=false;
+function abrirCena(){
+  if(_cenaPedida)return;_cenaPedida=true;
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload=function(){
+    if(!document.getElementById('senha-overlay').classList.contains('show')){_cenaPedida=false;return;}
+    try{_cena=montarCena(document.getElementById('lg-cena'));document.getElementById('senha-overlay').classList.add('tem3d');}
+    catch(e){_cena=null;}
+  };
+  document.head.appendChild(s);
+}
+function fecharCena(){if(_cena){_cena.fim();_cena=null;}_cenaPedida=false;}
+function montarCena(cv){
+  var T3=THREE,parado=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=innerWidth<=768;
+  var R=new T3.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'low-power'});
+  R.outputEncoding=T3.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio||1,cel?1.25:1.75));
+  R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
+  var cor=function(h){return new T3.Color(h).convertSRGBToLinear();};
+  var S=new T3.Scene();S.background=cor('#0c1f55');S.fog=new T3.Fog(cor('#0c1f55'),19,34);
+  var C=new T3.PerspectiveCamera(30,1,.1,80);
+  // reflexos: um pequeno estúdio com painéis de luz
+  var E=new T3.Scene(),pn=function(c,i,x,y,z,w,h){var m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({color:cor(c).multiplyScalar(i),side:T3.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m);};
+  E.background=cor('#16307a');pn('#ffffff',2.2,-5,6,-7,6,3);pn('#bfdbfe',1.6,8,4,-2,3,6);pn('#60a5fa',1,-7,2,3,5,4);
+  var pm=new T3.PMREMGenerator(R);S.environment=pm.fromScene(E,.04).texture;pm.dispose();
+  var sol=new T3.DirectionalLight(0xffffff,1.55);sol.position.set(-6,13,-4);sol.castShadow=true;
+  sol.shadow.mapSize.set(cel?1024:2048,cel?1024:2048);var k=sol.shadow.camera;k.left=k.bottom=-13;k.right=k.top=13;k.far=40;sol.shadow.bias=-.0006;sol.shadow.normalBias=.03;sol.shadow.radius=4;
+  S.add(sol,new T3.HemisphereLight(0xdbeafe,0x0b1a45,.22));
+  function bloco(l,h){
+    var r=.1*Math.sqrt(l),a=l/2-.05,s=new T3.Shape();s.moveTo(-a+r,-a);s.lineTo(a-r,-a);s.quadraticCurveTo(a,-a,a,-a+r);s.lineTo(a,a-r);s.quadraticCurveTo(a,a,a-r,a);s.lineTo(-a+r,a);s.quadraticCurveTo(-a,a,-a,a-r);s.lineTo(-a,-a+r);s.quadraticCurveTo(-a,-a,-a+r,-a);
+    var g=new T3.ExtrudeGeometry(s,{depth:h,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:5});g.rotateX(-Math.PI/2);g.translate(0,-h-.05,0);return g;
+  }
+  function formas(d){
+    var p=new T3.ShapePath(),i=0;
+    while(i<d.length){var c=d[i++];
+      if(c==='M')p.moveTo(d[i++],d[i++]);else if(c==='L')p.lineTo(d[i++],d[i++]);
+      else if(c==='Q')p.quadraticCurveTo(d[i++],d[i++],d[i++],d[i++]);
+      else if(c==='C')p.bezierCurveTo(d[i++],d[i++],d[i++],d[i++],d[i++],d[i++]);}
+    return p.toShapes(false);
+  }
+  function letra(fs,e){var g=new T3.ExtrudeGeometry(fs,{depth:55,bevelSize:7,bevelThickness:10,bevelSegments:2,curveSegments:4});g.scale(e,e,e);g.rotateX(-Math.PI/2);return g;}
+  var mat=function(c,ru){return new T3.MeshStandardMaterial({color:c?cor(c):0xffffff,roughness:ru,metalness:.05,envMapIntensity:.6});};
+  // grade de tipos; o bloco 2x2 do centro é a logo
+  var P=1.05,NX=cel?6:12,NZ=cel?6:9,pecas=[],ch=Object.keys(GL3).filter(function(c){return c!=='c';}),sem=7;
+  function rnd(){sem=(sem*16807)%2147483647;return sem/2147483647;}
+  var azul=['#1d4ed8','#2563eb','#1e40af','#1e3a8a','#3b82f6','#1d4ed8','#1e3a8a'],marca={'2,0':'#10b981','-1,2':'#f59e0b','1,-2':'#ef4444'},fixa={'2,0':'ã','-1,2':'é','1,-2':'õ'},ult='';
+  for(var x=-NX;x<=NX;x++)for(var z=-NZ;z<=NZ;z++){
+    if((x===0||x===1)&&(z===0||z===1))continue;
+    var id=x+','+z,l;do{l=ch[Math.floor(rnd()*ch.length)];}while(l===ult);ult=l;
+    pecas.push({x:(x-.5)*P,z:(z-.5)*P,l:fixa[id]||l,c:cor(marca[id]||azul[Math.floor(rnd()*azul.length)]),b:marca[id]?.32:rnd()*.34-.12,f:rnd()*6.28,h:0,a:0});
+  }
+  var corpo=new T3.InstancedMesh(bloco(1,1.5),mat(null,.5),pecas.length);corpo.castShadow=corpo.receiveShadow=true;
+  pecas.forEach(function(p,i){corpo.setColorAt(i,p.c);});S.add(corpo);
+  var ml=mat('#f8fafc',.42),letras={};
+  ch.forEach(function(c){var ps=pecas.filter(function(p){return p.l===c;});if(!ps.length)return;
+    var m=new T3.InstancedMesh(letra(formas(GL3[c]),.00082),ml,ps.length);m.castShadow=!cel;m.receiveShadow=true;ps.forEach(function(p,i){p.m=m;p.i=i;});letras[c]=m;S.add(m);});
+  var logo=new T3.Group(),lb=new T3.Mesh(bloco(2.05,2),mat('#ffffff',.3)),lc=new T3.Mesh(letra(formas(GL3.c),.0019),mat('#1d4ed8',.32)),
+      cs=new T3.Shape(CHECK3.map(function(p){return new T3.Vector2(p[0],p[1]);})),lk=new T3.Mesh(letra([cs],.0019),mat('#10b981',.32));
+  lc.position.z=-.3;lk.position.z=-.17;lc.position.x=lk.position.x=-.02;[lb,lc,lk].forEach(function(m){m.castShadow=m.receiveShadow=true;logo.add(m);});S.add(logo);
+  var M=new T3.Matrix4(),ray=new T3.Raycaster(),pl=new T3.Plane(new T3.Vector3(0,1,0),0),alvo=new T3.Vector3(99,0,99),dedo=new T3.Vector3(99,0,99),mx=0,my=0,cx=0,cy=0,W=0,H=0,vivo=true,raf=0;
+  function medir(){
+    var r=cv.parentNode.getBoundingClientRect();if(!r.width||(r.width===W&&r.height===H))return;W=r.width;H=r.height;R.setSize(W,H,false);C.aspect=W/H;
+    var pq=W<=768,pn=pq?0:Math.min(500,W*.42);
+    C.userData={d:pq?10.5:14.5};
+    C.setViewOffset(W,H,pn/2+0,pq?H*.09:H*.1,W,H);C.updateProjectionMatrix();
+  }
+  function quadro(t){
+    var s=t/1000,pronto=true;
+    cx+=(mx-cx)*.05;cy+=(my-cy)*.05;alvo.lerp(dedo,.12);
+    var d=C.userData.d;C.position.set(d*(.13+cx*.05),d*(.88-cy*.03),d*.55);C.lookAt(0,0,0);
+    pecas.forEach(function(p,i){
+      var di=Math.sqrt(p.x*p.x+p.z*p.z),en=parado?1:Math.min(1,Math.max(0,(s-di*.07)/.9));en=1-Math.pow(1-en,3);
+      var dx=p.x-alvo.x,dz=p.z-alvo.z,up=Math.exp(-(dx*dx+dz*dz)/1.6)*.55;
+      var y=p.b+Math.sin(s*.7+p.f*.35+di*.55)*.13+up-(1-en)*3;
+      M.makeTranslation(p.x,y,p.z);corpo.setMatrixAt(i,M);
+      M.makeTranslation(p.x,y+.0,p.z);p.m.setMatrixAt(p.i,M);
+    });
+    corpo.instanceMatrix.needsUpdate=true;Object.keys(letras).forEach(function(c){letras[c].instanceMatrix.needsUpdate=true;});
+    var e=parado?1:Math.min(1,s/1.1);e=1-Math.pow(1-e,3);logo.position.y=.62+Math.sin(s*.7)*.06-(1-e)*3;
+    R.render(S,C);
+  }
+  var t0=0,ant=0,n=0,soma=0;
+  function passo(t){
+    if(!vivo)return;raf=requestAnimationFrame(passo);
+    if(!t0){t0=t;ant=t;}
+    if(t-ant<(cel?30:14))return;
+    var dt=t-ant;ant=t;medir();quadro(t-t0);
+    if(t-t0>1500){n++;soma+=dt;if(n===30){if(soma/n>70){parar();}n=0;soma=0;}}   // aparelho lento: congela a cena
+  }
+  function parar(){cancelAnimationFrame(raf);raf=0;}
+  function ir(){if(vivo&&!raf&&!parado){t0=0;t0=performance.now()-4000;ant=performance.now();raf=requestAnimationFrame(passo);}}
+  function ponteiro(e){
+    mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;
+    var r=cv.getBoundingClientRect(),v=new T3.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));
+    ray.setFromCamera(v,C);var q=new T3.Vector3();if(ray.ray.intersectPlane(pl,q))dedo.copy(q);
+  }
+  function visivel(){if(document.hidden)parar();else ir();}
+  function redim(){medir();if(!raf)quadro(9000);}
+  addEventListener('pointermove',ponteiro,{passive:true});addEventListener('resize',redim);document.addEventListener('visibilitychange',visivel);
+  medir();if(parado)quadro(9000);else raf=requestAnimationFrame(passo);
+  return{quadro:quadro,parar:parar,fim:function(){vivo=false;parar();removeEventListener('pointermove',ponteiro);removeEventListener('resize',redim);document.removeEventListener('visibilitychange',visivel);
+    S.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});if(S.environment)S.environment.dispose();R.dispose();if(R.forceContextLoss)R.forceContextLoss();}};
+}
+
+// ═══════════ CELULAR: menu lateral com o dedo, barra inferior, notas ═══════════
+var _ubim=0;
+function ehCel(){return window.innerWidth<=768;}
+function toggleSidebar(abrir){
+  var sb=document.getElementById('sidebar'),ov=document.getElementById('sb-overlay');
+  if(typeof abrir!=='boolean')abrir=!sb.classList.contains('open');
+  sb.classList.toggle('open',abrir);ov.classList.toggle('show',abrir);document.body.classList.toggle('menu-aberto',abrir);
+  var b=document.getElementById('bn-menu');if(b)b.setAttribute('aria-expanded',abrir?'true':'false');
+}
+function attBnav(){
+  if(ba<4)_ubim=ba;
+  document.querySelectorAll('.bnav button[data-v]').forEach(function(b){var v=b.getAttribute('data-v');b.classList.toggle('on',v==='n'?ba<4:+v===ba);});
+}
+function irNotas(){mudaBim(_ubim);window.scrollTo(0,0);}
+function irTela(b){mudaBim(b);window.scrollTo(0,0);}
+function modoLista(){var on=document.body.classList.toggle('ed-lista'),b=document.getElementById('tb-edl');if(b)b.setAttribute('aria-pressed',on?'true':'false');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-aberto'))toggleSidebar(false);});
+(function(){
+  var x0,y0,t0,dx=0,modo=null,larg=300,sb=document.getElementById('sidebar'),ov=document.getElementById('sb-overlay');
+  function preso(el){   // está sobre algo que ainda rola para a esquerda, ou num campo?
+    for(;el&&el!==document.body;el=el.parentElement){if(/^(INPUT|SELECT|TEXTAREA|CANVAS)$/.test(el.tagName)||el.scrollLeft>0)return true;}
+    return false;
+  }
+  function solta(){sb.style.transition='';sb.style.transform='';ov.style.opacity='';modo=null;}
+  document.addEventListener('touchstart',function(e){
+    modo=null;if(!ehCel()||e.touches.length!==1)return;
+    if(document.querySelector('.overlay.show,.senha-overlay.show'))return;
+    var ab=sb.classList.contains('open'),t=e.touches[0];
+    if(!ab&&(t.clientX>innerWidth*.5||preso(e.target)))return;
+    x0=t.clientX;y0=t.clientY;t0=Date.now();dx=0;larg=sb.offsetWidth||300;modo=ab?'f?':'a?';
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!modo)return;var t=e.touches[0],y=t.clientY-y0;dx=t.clientX-x0;
+    if(modo.length===2){
+      if(Math.abs(dx)<10&&Math.abs(y)<10)return;
+      if(Math.abs(y)>Math.abs(dx)*.8||(modo==='a?'?dx<0:dx>0)){modo=null;return;}
+      modo=modo.charAt(0);sb.style.transition='none';if(modo==='a'){ov.classList.add('show');}
+    }
+    var p=modo==='a'?Math.min(0,-larg+dx):Math.min(0,dx);
+    sb.style.transform='translateX('+p+'px)';ov.style.opacity=String(1+p/larg);
+  },{passive:true});
+  function fim(){
+    if(!modo)return;if(modo.length===2){modo=null;return;}
+    var rapido=Math.abs(dx)/(Date.now()-t0+1)>.4,passou=Math.abs(dx)>larg*.35,ab=modo==='a'?(rapido||passou):!(rapido||passou);
+    solta();toggleSidebar(ab);
+  }
+  document.addEventListener('touchend',fim);document.addEventListener('touchcancel',function(){if(modo&&modo.length===1){var a=modo==='f';solta();toggleSidebar(a);}modo=null;});
+  // notas: tocar seleciona o número; Enter/Próximo desce para o aluno seguinte
+  var foco=null;
+  document.addEventListener('pointerdown',function(){foco=document.activeElement;},true);
+  document.addEventListener('click',function(e){var c=e.target;if(c.classList&&c.classList.contains('cell')&&foco!==c){try{c.select();}catch(_){}}});
+  document.addEventListener('keydown',function(e){
+    var c=e.target;if(e.key!=='Enter'||!c.classList||!c.classList.contains('cell'))return;
+    e.preventDefault();var td=c.closest('td'),tr=c.closest('tr'),n=[].indexOf.call(tr.children,td);
+    do{tr=tr.nextElementSibling;}while(tr&&(tr.hidden||tr.classList.contains('busca-oculto')));
+    var p=tr&&tr.children[n]&&tr.children[n].querySelector('.cell');if(p){p.focus();p.select();}else c.blur();
+  });
+})();
+
 // ── INIT ──
 (function init(){
   aplicaTema();
@@ -2278,12 +2596,7 @@ window.addEventListener('appinstalled',function(){
   // Update login screen with saved escola name before showing
   try{
     var savedEsc=lj(EK);
-    if(savedEsc){
-      var loginEl=document.getElementById('senha-escola-nome');
-      var profEl=document.getElementById('senha-prof-nome');
-      if(loginEl)loginEl.textContent=savedEsc.loginNome||savedEsc.escola||'E.M.E.F. Dr. Gedeão Chaves';
-      if(profEl&&savedEsc.prof)profEl.textContent='Prof. '+savedEsc.prof+' — '+(savedEsc.comp||'Língua Portuguesa');
-    }
+    if(savedEsc)pintaLogin(savedEsc);
   }catch(e){}
   iniciarLogin();
 })();
@@ -2293,12 +2606,6 @@ window.addEventListener('appinstalled',function(){
 
 
 // ── SIDEBAR ──
-function toggleSidebar(){
-  var sb=document.getElementById('sidebar');
-  var ov=document.getElementById('sb-overlay');
-  var open=sb.classList.toggle('open');
-  ov.classList.toggle('show',open);
-}
 function setSnav(el){
   document.querySelectorAll('.sb-item').forEach(function(b){b.classList.remove('active');});
   el.classList.add('active');
@@ -2308,8 +2615,7 @@ function setSnav(el){
   var t=document.getElementById('hdr-title');
   if(t)t.textContent=titles[String(ba)]||'Portal Escolar';
   if(window.innerWidth<=768){
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sb-overlay').classList.remove('show');
+    toggleSidebar(false);window.scrollTo(0,0);
   }
 }
 function updSidebar(){
