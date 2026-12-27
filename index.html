@@ -1002,6 +1002,102 @@ tbody tr[hidden]{display:none}
 @media screen and (min-width:769px){.stats-panel{padding-bottom:12px}.lista-cab{min-height:30px;padding-bottom:8px}.lista-tit{font-size:13px;font-weight:500;letter-spacing:0;color:var(--txt2)}}
 .oculto,.toolbar .oculto{display:none!important}
 
+/* ══ CORRETOR DE PROVAS ══ */
+body.tela-cor .toolbar,body.tela-cor .cab-ic{display:none!important}
+.cor{max-width:1120px;margin:0 auto;padding:20px 28px 60px;color:var(--txt)}
+.c-topo{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.c-topo h2{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-right:auto;text-wrap:balance}
+.c-tit{margin-right:auto;min-width:0;flex:1}.c-tit span{font-size:13.5px;color:var(--txt2)}
+.cor h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.cor .ms,.c-rev .ms{font-size:20px;flex-shrink:0}
+.c-volta{width:44px;height:44px;border:none;background:none;color:var(--txt);border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:-10px}
+.c-volta:hover{background:var(--surface2)}.cor .c-volta .ms,.c-rev .c-volta .ms{font-size:24px}
+.c-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--border2);background:var(--surface);color:var(--txt);font:600 14px var(--font);cursor:pointer}
+.c-bt:hover{background:var(--surface2)}
+.c-bt.pri{background:var(--primary2);border-color:var(--primary2);color:#fff}.c-bt.pri:hover{background:#1e40af}
+.c-bt.per{color:var(--danger-txt)}.c-bt.gr{min-height:50px;font-size:15px;padding:0 28px}
+.c-bt:disabled,.c-lk:disabled{opacity:.45;cursor:not-allowed}
+.c-lk{border:none;background:none;color:var(--accent);font:600 14px var(--font);cursor:pointer;padding:10px 0;margin-right:22px;text-align:left}.c-lk.per{color:var(--danger-txt)}
+.c-acoes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.c-aj{font-size:13.5px;line-height:1.5;color:var(--txt2);margin:10px 0}
+.c-vazio{padding:44px 24px;text-align:center;border:1px dashed var(--border2);border-radius:18px;color:var(--txt2);font-size:15px;line-height:1.6}.c-vazio p:first-child{color:var(--txt);font-weight:600}.c-vazio p{max-width:52ch;margin:0 auto}.c-vazio .c-bt{margin-top:14px}
+.c-provas{display:grid;gap:10px}
+.c-prova{display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--txt);font-family:var(--font);cursor:pointer}
+.c-prova:hover{border-color:var(--primary)}.c-prova b{font-size:16px}.c-prova span:not(.ms){font-size:13.5px;color:var(--txt2);grid-column:1}.c-prova em{font-style:normal;font-size:13.5px;color:var(--warning-txt);grid-column:1}.c-prova .ms{grid-column:2;grid-row:1/4;align-self:center;color:var(--txt2)}
+.c-bloco{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.c-form label:not(.c-chk){display:block;font-size:13.5px;font-weight:600;margin-bottom:7px;color:var(--txt)}
+.c-form input[type=text],.c-form input[type=number],.c-form select{height:46px;border-radius:11px;border:1px solid var(--border2);background:var(--input);color:var(--txt);font:500 16px var(--font);padding:0 14px;width:100%}
+.c-form select option{background:var(--surface-solid);color:var(--txt)}
+.c-form input[type=number]{width:104px}
+.c-lin{display:flex;flex-wrap:wrap;gap:18px 30px;margin-top:18px}.c-form>.c-lin:first-child{margin-top:0}
+.c-un{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--txt2)}
+.c-seg{display:inline-flex;padding:4px;gap:4px;border-radius:12px;background:var(--surface2)}
+.c-seg button{height:38px;padding:0 17px;border:none;border-radius:9px;background:none;color:var(--txt2);font:600 14px var(--font);cursor:pointer}.c-seg .on{background:var(--primary2);color:#fff}
+.c-chk{display:inline-flex;align-items:center;gap:11px;margin-top:20px;font-size:15px;cursor:pointer;min-height:32px}.c-chk input,.c-lan input{width:21px;height:21px;accent-color:var(--primary);flex-shrink:0}
+.c-aviso{padding:13px 16px;border-radius:12px;font-size:14px;line-height:1.5;margin-bottom:14px;background:rgba(16,185,129,.13);color:var(--txt)}.c-aviso.ruim{background:rgba(245,158,11,.16)}.c-aviso .c-lk{padding:0;margin:0 0 0 6px}.c-aviso[hidden]{display:none}
+.c-grade{columns:236px;column-gap:22px}.c-grade.comd{columns:310px}.c-q{break-inside:avoid;margin-bottom:3px}
+.c-q{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;min-height:50px}
+.c-q>b{width:27px;font-size:14px;text-align:right;margin-right:5px;font-variant-numeric:tabular-nums}
+.c-q.falta,.c-q.duv{background:rgba(245,158,11,.17)}
+.c-l{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border2);background:none;color:var(--txt2);font:600 14.5px var(--font);cursor:pointer;flex-shrink:0;padding:0}
+.c-l:hover{border-color:var(--primary)}.c-l.on{background:var(--primary2);border-color:var(--primary2);color:#fff}
+.c-d{width:66px;height:40px;margin-left:6px;border-radius:10px;border:1px solid var(--border2);background:var(--input);color:var(--txt);font:600 15px var(--font);text-align:center;text-transform:uppercase}
+.c-pe{margin-top:18px;display:flex;justify-content:flex-end}
+.c-abas{display:flex;gap:26px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.c-abas button{border:none;background:none;padding:12px 0;font:600 15px var(--font);color:var(--txt2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.c-abas .on{color:var(--accent);border-color:var(--accent)}
+.c-res{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:14px;color:var(--txt2)}.c-res .c-lk{margin-right:0}
+.c-lista{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.c-al{display:flex;align-items:center;border-bottom:1px solid var(--border)}.c-al:last-child,.c-lan:last-child{border-bottom:none}
+.c-al-n{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:9px 18px;border:none;background:none;color:var(--txt);font:500 15.5px/1.3 var(--font);text-align:left;cursor:pointer}
+.c-al-n:hover:not(:disabled){background:var(--surface2)}.c-al-n:disabled,.c-al-m:disabled{cursor:not-allowed;opacity:.55}
+.c-al-n b{font-size:20px;color:var(--success-txt);white-space:nowrap;font-variant-numeric:tabular-nums}.c-al-n b.baixo{color:var(--danger-txt)}.c-al-n small{font-size:13px;font-weight:500;color:var(--txt2)}
+.c-al-n i{font-style:normal;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+.c-al-m{width:52px;height:52px;margin-right:6px;border:none;background:none;color:var(--txt2);cursor:pointer;border-radius:12px;display:flex;align-items:center;justify-content:center}.c-al-m:hover{background:var(--surface2)}
+.c-lan{display:flex;align-items:center;gap:15px;padding:11px 18px;min-height:62px;border-bottom:1px solid var(--border);cursor:pointer}.c-lan-n{flex:1;font-size:15.5px;font-weight:500}.c-lan-n small{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:var(--txt2)}.c-lan b{font-size:20px;font-variant-numeric:tabular-nums}.c-lan.igual{opacity:.6;cursor:default}
+.c-num{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--border);border-radius:18px;margin-bottom:16px}.c-num div{padding:16px 20px}.c-num div+div{border-left:1px solid var(--border)}.c-num b{display:block;font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.c-num span{font-size:13.5px;color:var(--txt2)}
+.c-duas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.c-bar{display:grid;grid-template-columns:92px 1fr 48px;align-items:center;gap:2px 12px;padding:8px 0;font-size:14px}.c-bar b{text-align:right;font-variant-numeric:tabular-nums}.c-bar small{grid-column:2/4;font-size:13px;color:var(--txt2);line-height:1.4}
+.c-bar-t{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden}.c-bar-t i{display:block;height:100%;border-radius:6px}.c-bar-t .ver{background:#ef4444}.c-bar-t .vde{background:#10b981}
+.c-tab{overflow-x:auto;-webkit-overflow-scrolling:touch}.c-tab table{border-collapse:separate;border-spacing:0;font-size:13px}.c-tab th,.c-tab td{padding:8px 6px;min-width:30px;text-align:center;border-bottom:1px solid var(--border);background:none;font-weight:500;text-transform:none;letter-spacing:0;position:static;color:var(--txt)}.c-tab th{color:var(--txt2)}.c-tab .n{text-align:left;position:sticky;left:0;background:var(--surface-solid);min-width:170px;max-width:240px;padding-right:12px;z-index:1}
+.c-tab .ok{background:rgba(16,185,129,.2)}.c-tab .er{background:rgba(239,68,68,.2)}.c-tab .br{color:var(--txt2)}.c-tab .gb td{font-weight:700}
+.overlay{z-index:500}.toast{z-index:600}
+/* conferência da foto */
+.c-rev{position:fixed;inset:0;z-index:450;background:rgba(2,8,35,.6);display:flex;justify-content:center;align-items:center;padding:24px}.c-rev[hidden]{display:none}
+body.c-aberto{overflow:hidden}body.c-aberto .toast{bottom:auto;top:66px}
+.c-rev-cx{width:100%;max-width:980px;max-height:100%;display:flex;flex-direction:column;background:var(--surface-solid);color:var(--txt);border-radius:22px;overflow:hidden}
+.c-rev-cab{display:flex;align-items:center;gap:6px;padding:10px 20px;border-bottom:1px solid var(--border)}.c-rev-cab h2{font-size:18px;font-weight:700}
+.c-rev-corpo{overflow-y:auto;padding:18px 22px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 26px;align-items:start}
+.c-placar{grid-column:1/3;display:flex;align-items:center;gap:18px;font-size:14.5px;line-height:1.5;color:var(--txt2)}.c-placar b{font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--txt);white-space:nowrap}.c-placar small{font-size:18px;font-weight:600;color:var(--txt2);letter-spacing:0}.c-placar em{font-style:normal}.c-placar .duv{color:var(--warning-txt);font-weight:600}
+#c-previa{width:100%;border-radius:12px;border:1px solid var(--border2);grid-row:2/4}
+.c-rev-corpo:not(:has(canvas)) .c-grade{grid-column:1/3}
+.c-grade.rev{columns:262px;column-gap:14px}
+.rev .c-q.ok .c-l.on{background:#059669;border-color:#059669}.rev .c-q.er .c-l.on{background:#dc2626;border-color:#dc2626}.rev .c-l.certa:not(.on){border:2px dashed #10b981;color:var(--success-txt)}
+.c-st{font-size:12.5px;color:var(--txt2);margin-left:2px}.c-q.duv .c-st{color:var(--warning-txt);font-weight:600}
+.c-rev-corpo>.c-acoes{grid-column:1/3;margin:4px 0 0}
+.c-rev-pe{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--border)}
+.c-lendo{padding:44px 26px 50px;text-align:center;line-height:1.6;color:var(--txt2)}.c-lendo b{color:var(--txt);font-size:17px}.c-lendo p{max-width:46ch;margin:0 auto 12px}.c-lendo .c-acoes{justify-content:center;margin:20px 0 0}
+.c-gira{width:42px;height:42px;margin:0 auto 18px;border-radius:50%;border:4px solid var(--border2);border-top-color:var(--primary);animation:cgira .8s linear infinite}@keyframes cgira{to{transform:rotate(360deg)}}
+@media (max-width:768px){
+  .cor{padding:6px 14px 110px}
+  .c-topo{gap:8px;margin-bottom:12px}.c-topo h2{font-size:21px}.c-topo .c-bt{padding:0 13px}
+  .c-bloco{padding:18px 16px}
+  .c-form .c-lin{gap:16px 22px}.c-form select{min-width:0}
+  .c-grade,.c-grade.comd,.c-grade.rev{columns:1}
+  .c-topo .c-tit{flex:1 1 calc(100% - 60px)}.c-tit~.c-bt{flex:1}
+  .c-form .c-lin>div:has(select){flex:1 1 100%}
+  .c-q{gap:8px;padding:4px}.c-l{width:44px;height:44px}.c-q>b{margin-right:4px}
+  .c-acoes .c-bt{flex:1 1 100%}
+  .c-abas{gap:0;justify-content:space-between}
+  .c-duas{grid-template-columns:1fr;gap:0}
+  .c-num div{padding:14px 12px}.c-num b{font-size:22px}.c-num span{font-size:12.5px;line-height:1.35;display:block}
+  .c-al-n{padding:9px 6px 9px 16px}.c-al-n:last-child{padding-right:16px}
+  .c-pe{position:sticky;bottom:76px;z-index:5}.c-pe .c-bt{width:100%;box-shadow:0 8px 24px rgba(2,8,35,.3)}
+  .c-tab .n{min-width:118px;max-width:130px}
+  .c-rev{padding:0;align-items:stretch}.c-rev-cx{border-radius:0}
+  .c-rev-corpo{grid-template-columns:1fr;padding:16px}.c-placar,.c-rev-corpo>.c-acoes,.c-rev-corpo:not(:has(canvas)) .c-grade{grid-column:1}#c-previa{grid-row:auto;max-width:360px;margin:0 auto}
+  .c-rev-cab{padding:8px 14px 8px 18px}.c-rev-pe{padding-left:14px;padding-right:14px}.c-rev-pe .c-bt{flex:1;padding:0 10px}.c-rev-pe .pri{flex:2}
+}
+
 /* ══ IMPRESSÃO A4 — sempre no visual claro, idêntico em qualquer tema ══ */
 @media print{
   :root,body,body.light{
@@ -1147,6 +1243,7 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
     <button class="sb-item active" onclick="mudaBim(0);setSnav(this)"><span class="ms">edit_note</span><span>Lançar Notas</span></button>
     <button class="sb-item" onclick="mudaBim(5);setSnav(this)"><span class="ms">warning</span><span>Abaixo da Média</span></button>
     <button class="sb-item" onclick="mudaBim(6);setSnav(this)"><span class="ms">refresh</span><span>Recuperações</span></button>
+    <button class="sb-item" onclick="abrirCorretor()"><span class="ms">document_scanner</span><span>Corretor de provas</span></button>
     <div class="sb-section">Análise</div>
     <button class="sb-item" onclick="mudaBim(4);setSnav(this)"><span class="ms">summarize</span><span>Resumo Anual</span></button>
     <button class="sb-item" onclick="mudaBim(7);setSnav(this)"><span class="ms">assessment</span><span>Relatório</span></button>
@@ -1258,13 +1355,17 @@ tr.busca-dest td.ca .nt{background:rgba(59,130,246,.18);border-radius:5px}
   <button data-v="n" onclick="irNotas()"><span class="ms">edit_note</span>Notas</button>
   <button data-v="4" onclick="irTela(4)"><span class="ms">summarize</span>Resumo</button>
   <button data-v="7" onclick="irTela(7)"><span class="ms">assessment</span>Relatório</button>
-  <button data-v="11" onclick="irTela(11)"><span class="ms">description</span>Ata</button>
+  <button data-v="14" onclick="abrirCorretor()"><span class="ms">document_scanner</span>Corretor</button>
   <button id="bn-menu" onclick="toggleSidebar()" aria-expanded="false" aria-controls="sidebar"><span class="ms">menu</span>Menu</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 <button class="pwa-btn" id="pwa-btn" onclick="instalarPWA()">&#128640; Instalar no celular</button>
 <!-- MODAIS -->
+<input type="file" id="c-foto" accept="image/*" capture="environment" hidden onchange="cRecebeFoto(this)">
+<input type="file" id="c-galeria" accept="image/*" hidden onchange="cRecebeFoto(this)">
+<input type="file" id="c-doc" accept=".pdf,.docx,application/pdf" hidden onchange="cRecebeDoc(this)">
+<div class="c-rev np" id="c-rev" role="dialog" aria-modal="true" aria-label="Conferir respostas" hidden></div>
 <div class="overlay" id="ov-acoes"><div class="modal acoes"><h3>Opções</h3>
 <button onclick="acao(function(){imprimirCom('portrait')})"><span class="ms">print</span>Imprimir em retrato</button>
 <button onclick="acao(function(){imprimirCom('landscape')})"><span class="ms">print</span>Imprimir em paisagem</button>
@@ -1890,6 +1991,7 @@ function expExcel(){
 function render(){
   if(chi){chi.destroy();chi=null;}
   _chs.forEach(function(c){try{c.destroy();}catch(e){}});_chs=[];
+  document.body.classList.toggle('tela-cor',ba===14);
   rTabs();rBtabs();rYS();attBnav();
   var turma=T()[ta],mc=document.getElementById('mc'),show=ba<4;
   if(!mc)return;
@@ -1913,6 +2015,7 @@ function render(){
   else if(ba===11)mc.innerHTML=bAta(turma);
   else if(ba===12)mc.innerHTML=bObs(turma);
   else if(ba===13){mc.innerHTML=bEvT();setTimeout(rChET,100);}
+  else if(ba===14)mc.innerHTML=bCor();
   if(roMode)setTimeout(aplicaRO,50);
   buscar(document.getElementById('busca').value||'');
   aplicaFiltro();
@@ -1925,7 +2028,7 @@ function edN(tid,bim,i){var nt=document.getElementById(tid+'_b'+bim+'_nt'+i),ni=
 function svN(tid,bim,i){
   var nt=document.getElementById(tid+'_b'+bim+'_nt'+i),ni=document.getElementById(tid+'_b'+bim+'_ni'+i);
   var nv=ni.value.trim().toUpperCase();if(!nv){ni.style.display='none';nt.style.display='';return;}
-  T().forEach(function(t){if(t.id===tid)t.alunos[i]=nv;});
+  T().forEach(function(t){if(t.id===tid){if(t.alunos[i]!==nv)cMudaNome(t,i,nv);t.alunos[i]=nv;}});
   nt.textContent=nv;ni.style.display='none';nt.style.display='';autoSave();
 }
 // ── ALUNOS ──
@@ -1952,6 +2055,7 @@ function delAluno(idx){
     function(){
       var tid=t.id;
       // remove aluno
+      cMudaNome(t,idx,null);
       t.alunos.splice(idx,1);
       // reindexar notas
       var tN=N()[tid];
@@ -2381,6 +2485,7 @@ function delAno(y){
   delete anos[y];saveAnos();
   clearPendYear(y);delete structDirty[y];saveSD();delete pushing[y];
   if(db)db.child(y).remove();
+  cApagaAno(y);
   var used={};
   Object.keys(anos).forEach(function(k){(anos[k].turmas||[]).forEach(function(t){used[t.id]=1;});});
   var oc=false;tids.forEach(function(tid){if(!used[tid]&&obs[tid]){delete obs[tid];oc=true;}});
@@ -2809,7 +2914,7 @@ function pintaCel(){
   var t=T()[ta],ts=document.getElementById('tur-sel'),q=document.getElementById('qt-cel'),bs=document.getElementById('bim-sel');
   if(ts){ts.innerHTML='';T().forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x.nome;ts.appendChild(o);});
     var n=document.createElement('option');n.value='n';n.textContent=T().length?'+ Nova turma':'Criar turma';ts.appendChild(n);ts.value=t?String(ta):'n';}
-  if(bs&&ba>3)bs.options[0].textContent={4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',8:'Gráfico',9:'Evolução do Aluno',10:'Comparativo',11:'Ata Final',12:'Observações',13:'Evolução da Turma'}[ba]||'Bimestre';
+  if(bs&&ba>3)bs.options[0].textContent={4:'Resumo Anual',5:'Abaixo da Média',6:'Recuperações',7:'Relatório',8:'Gráfico',9:'Evolução do Aluno',10:'Comparativo',11:'Ata Final',12:'Observações',13:'Evolução da Turma',14:'Corretor'}[ba]||'Bimestre';
   if(q)q.textContent=(t?t.alunos.length+(t.alunos.length===1?' aluno':' alunos'):'');
   document.querySelectorAll('.so-notas').forEach(function(e){e.style.display=t&&ba<4?'':'none';});
   topoCel();
@@ -2852,6 +2957,422 @@ function nomesTab(){
     if(td.children.length)return;var n=td.textContent,a=document.createElement('span'),b=document.createElement('span');
     a.className='nm-orig';a.textContent=n;b.className='nm-tab';b.textContent=nmCel(n);td.textContent='';td.appendChild(a);td.appendChild(b);});
 }
+
+// ═══════════ CORRETOR: cartão e leitor de foto (roda no aparelho; a foto não sai dele) ═══════════
+function cGeo(N,alt,fmt){   // medidas em mm; o mesmo desenho serve para imprimir e para ler
+  var p=fmt===4,W=p?105:148.5,H=p?148.5:210,M=p?6:9,Q=p?5.5:7,cols=p?(N<=10?1:2):(N<=22?1:N<=44?2:3),rows=Math.ceil(N/cols),y0=p?43:54;
+  var fim=H-M-Q-(p?4:5),py=Math.min(8.4,rows>1?(fim-y0)/(rows-1):8),st=p?(alt===5?7.4:8.6):(cols===3?8:9.6),r=2.55,larg=8+(alt-1)*st+2*r,vao=(W-cols*larg)/(cols+1);
+  var g={W:W,H:H,M:M,Q:Q,N:N,alt:alt,fmt:fmt,r:r,st:st,py:py,b:[],num:[],cent:[[M+Q/2,M+Q/2],[W-M-Q/2,M+Q/2],[M+Q/2,H-M-Q/2],[W-M-Q/2,H-M-Q/2]]};
+  g.os=p?3:3.5;g.orient=[M+Q+(p?3:4)+g.os/2,M+Q/2];g.lim=[g.orient[0]+(p?6:9),g.orient[1]];
+  for(var q=0;q<N;q++){var c=Math.floor(q/rows),l=q%rows,x=vao+c*(larg+vao),y=y0+l*py,L=[];g.num.push([x+5,y]);for(var k=0;k<alt;k++)L.push([x+8+r+k*st,y]);g.b.push(L);}
+  return g;
+}
+function cLer(g,w,h,geo){   // tenta 4 ajustes de luz; só aceita se o cartão inteiro conferir
+  var u={erro:'cantos'},A=[[14,.68],[14,.55],[24,.62],[9,.6]];
+  for(var i=0;i<A.length;i++){var o=cLer1(g,w,h,geo,A[i][0],A[i][1]);if(!o.erro)return o;if(o.erro==='outro')u=o;}
+  return u;
+}
+function cLer1(g,w,h,geo,DV,LI){
+  const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+s}}
+  const med=(x0,y0,x1,y1)=>{x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(w,x1|0);y1=Math.min(h,y1|0);const a=(x1-x0)*(y1-y0);return a>0?(I[y1*(w+1)+x1]-I[y0*(w+1)+x1]-I[y1*(w+1)+x0]+I[y0*(w+1)+x0])/a:255};
+  const R=Math.round(Math.max(w,h)/DV),b=new Uint8Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)b[y*w+x]=g[y*w+x]<med(x-R,y-R,x+R,y+R)*LI?1:0;
+  // componentes
+  const L=new Int32Array(w*h),st=new Int32Array(w*h),C=[];let id=0;
+  for(let i=0;i<w*h;i++)if(b[i]&&!L[i]){id++;let n=0,sx=0,sy=0,a=w,c=0,d=h,e=0,p=0;st[p++]=i;L[i]=id;while(p){const j=st[--p],x=j%w,y=(j-x)/w;n++;sx+=x;sy+=y;if(x<a)a=x;if(x>c)c=x;if(y<d)d=y;if(y>e)e=y;
+    if(x&&b[j-1]&&!L[j-1]){L[j-1]=id;st[p++]=j-1}if(x<w-1&&b[j+1]&&!L[j+1]){L[j+1]=id;st[p++]=j+1}if(y&&b[j-w]&&!L[j-w]){L[j-w]=id;st[p++]=j-w}if(y<h-1&&b[j+w]&&!L[j+w]){L[j+w]=id;st[p++]=j+w}}
+    const bw=c-a+1,bh=e-d+1,m=Math.max(w,h);if(bw>m*.012&&bh>m*.012&&bw<m*.09&&bh<m*.09&&bw/bh>.55&&bw/bh<1.8&&n/(bw*bh)>.5)C.push({x:sx/n,y:sy/n,n,f:n/(bw*bh)})}
+  C.sort((p,q)=>q.n-p.n);const K=C.slice(0,14);let best=null;
+  const hom=(P,Q)=>{const A=[];for(let i=0;i<4;i++){const[x,y]=P[i],[u,v]=Q[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])}
+    for(let i=0;i<8;i++){let m=i;for(let j=i;j<8;j++)if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;[A[i],A[m]]=[A[m],A[i]];if(Math.abs(A[i][i])<1e-9)return null;for(let j=0;j<8;j++)if(j!==i){const f=A[j][i]/A[i][i];for(let k=i;k<9;k++)A[j][k]-=f*A[i][k]}}
+    const H=A.map((r,i)=>r[8]/r[i]);return(x,y)=>{const d=H[6]*x+H[7]*y+1;return[(H[0]*x+H[1]*y+H[2])/d,(H[3]*x+H[4]*y+H[5])/d]}};
+  const esc=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+  for(let i=0;i<K.length;i++)for(let j=0;j<K.length;j++)if(j!==i)for(let k=0;k<K.length;k++)if(k!==i&&k!==j)for(let l=0;l<K.length;l++)if(l!==i&&l!==j&&l!==k){
+    const a=K[i],q=K[j],c=K[k],d=K[l],ar=[a.n,q.n,c.n,d.n];if(Math.max(...ar)>Math.min(...ar)*3.2)continue;
+    const cr=(o,p,z)=>(p.x-o.x)*(z.y-o.y)-(p.y-o.y)*(z.x-o.x);if(cr(a,q,d)<=0||cr(q,d,c)<=0||cr(d,c,a)<=0||cr(c,a,q)<=0)continue;
+    const DX=geo.W-2*geo.M-geo.Q,DY=geo.H-2*geo.M-geo.Q,qk=geo.Q/7;const top=esc(a,q),lad=esc(a,c),area=top*lad;if(area<w*h*.12)continue;
+    const T=hom(geo.cent,[[a.x,a.y],[q.x,q.y],[c.x,c.y],[d.x,d.y]]);if(!T)continue;
+    // o quadradinho de orientacao tem de estar escuro e o espelho dele claro
+    const u=Math.max(1.5,top/DX*.95*qk),pt=(x,y)=>{const[X,Y]=T(x,y);return med(X-u*.8,Y-u*.8,X+u*.8,Y+u*.8)};
+    const o=pt(...geo.orient),br=pt(geo.lim[0],geo.lim[1]);if(o>br*.72)continue;
+    let cq=0;for(const[cx,cy]of geo.cent){let d1=0,l=0;for(const[p,z]of[[0,0],[-2.3,-2.3],[2.3,-2.3],[-2.3,2.3],[2.3,2.3]])d1=Math.max(d1,pt(cx+p*qk,cy+z*qk));l=255;for(const[p,z]of[[-5.3,0],[5.3,0],[0,-5.3],[0,5.3]])l=Math.min(l,pt(cx+p*qk,cy+z*qk));cq+=d1<l*.62?1:0}if(cq<4)continue;
+    // proporcao das marcas: lado esperado 7mm
+    const lado=Math.sqrt((a.n+q.n+c.n+d.n)/4),e=lado/(top/DX);let s=-Math.abs(Math.log(e/geo.Q))*3-Math.abs(Math.log(lad/top/(DY/DX)))+(a.f+q.f+c.f+d.f)/4;
+    if(!best||s>best.s)best={s,T,top}}
+  if(!best||best.s<-.9)return{erro:'cantos'};
+  const T=best.T,r=1.75,m2=geo.st/2,p2=geo.py/2,V=geo.b.map(q=>q.map(([x,y])=>{let s=0,n=0;for(let a=-r;a<=r;a+=.35)for(let c=-r;c<=r;c+=.35)if(a*a+c*c<=r*r){const[X,Y]=T(x+a,y+c);s+=g[Math.min(h-1,Math.max(0,Math.round(Y)))*w+Math.min(w-1,Math.max(0,Math.round(X)))];n++}
+    let p=[];for(const[a,c]of[[-m2,0],[m2,0],[-m2,1.5],[m2,1.5],[-m2,-1.5],[m2,-1.5]]){const[X,Y]=T(x+a,y+c);p.push(g[Math.min(h-1,Math.max(0,Math.round(Y)))*w+Math.min(w-1,Math.max(0,Math.round(X)))])}p.sort((a,b)=>a-b);return 1-(s/n)/p[4]}));
+  // conferencia final: o contorno impresso das bolinhas tem de estar onde o modelo diz
+  const px=(x,y)=>{const[X,Y]=T(x,y);return g[Math.min(h-1,Math.max(0,Math.round(Y)))*w+Math.min(w-1,Math.max(0,Math.round(X)))]};let bom=0,tot=0;
+  for(const q of geo.b)for(const[x,y]of q){let a=0,f=0;for(let k=0;k<16;k++){const c=Math.cos(k*Math.PI/8),z=Math.sin(k*Math.PI/8);a+=px(x+2.55*c,y+2.55*z);if(k%2===0)f+=px(x+m2*.92*c,y+p2*z)}tot++;if(a/16<f/8*.975)bom++}
+  if(bom/tot<.8)return{erro:'outro',q:bom/tot};
+  const all=V.flat().sort((a,b)=>a-b),vz=all[Math.floor(all.length*.4)];   // bolinha vazia tipica deste cartao
+  return{T,q:bom/tot,r:V.map(v=>{const z=v.map(x=>x-vz),o=z.map((_,i)=>i).sort((a,b)=>z[b]-z[a]),m=z[o[0]],s=z[o[1]];if(m<.12)return'-';if(m<.2)return'?';if(s>.2&&s>m*.6)return'*';if(s>m*.45&&s>.13)return'?';return'ABCDE'[o[0]]}),V}
+}
+function cCartaoSvg(geo,ox,oy,titulo){
+  var p=geo.fmt===4,W=geo.W,h='<g transform="translate('+ox+','+oy+')">',t=function(x,y,z,v,w,a,f){return'<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" font-size="'+z+'" font-weight="'+(w||400)+'" text-anchor="'+(a||'start')+'" fill="'+(f||'#000')+'">'+v+'</text>';},ln=function(a,b,y){return'<path d="M'+a+' '+y+'H'+b+'" stroke="#000" stroke-width=".25"/>';};
+  geo.cent.forEach(function(c){h+='<rect x="'+(c[0]-geo.Q/2)+'" y="'+(c[1]-geo.Q/2)+'" width="'+geo.Q+'" height="'+geo.Q+'"/>';});
+  h+='<rect x="'+(geo.orient[0]-geo.os/2)+'" y="'+(geo.orient[1]-geo.os/2)+'" width="'+geo.os+'" height="'+geo.os+'"/>';
+  var m=p?9:20,z=p?2.9:3.4;
+  h+=t(W/2,p?11:14,p?4.2:5.4,'CARTÃO-RESPOSTA',700,'middle')+t(W/2,p?16:20.5,z,titulo||'',400,'middle');
+  h+=t(m,p?23.5:29,z,'Aluno(a):')+ln(m+(p?13:15.5),W-m,p?24:29.6)+t(m,p?30:36.5,z,'Turma:')+ln(m+(p?10:12),W*.42,p?30.5:37)+t(W*.45,p?30:36.5,z,'Data:')+ln(W*.45+(p?8:9.5),W-m,p?30.5:37);
+  h+=t(m,p?36.5:44.5,p?2.35:3,'Pinte a bolinha inteira, com caneta azul ou preta. Só uma por questão.');
+  geo.b.forEach(function(L,q){h+=t(geo.num[q][0],geo.num[q][1]+1.25,3.5,q+1,700,'end');L.forEach(function(c,k){h+='<circle cx="'+c[0].toFixed(2)+'" cy="'+c[1].toFixed(2)+'" r="'+geo.r+'" fill="none" stroke="#555" stroke-width=".28"/>'+t(c[0],c[1]+1.05,2.9,'ABCDE'[k],400,'middle','#8a8a8a');});});
+  return h+'</g>';
+}
+function cFolhaSvg(geo,titulo){
+  var p=geo.fmt===4,W=p?210:297,H=p?297:210,s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" style="display:block;width:'+W+'mm;height:'+H+'mm;font-family:Arial,Helvetica,sans-serif">',c=' stroke="#999" stroke-width=".25" stroke-dasharray="2 2"/>';
+  s+=cCartaoSvg(geo,0,0,titulo)+cCartaoSvg(geo,geo.W,0,titulo);
+  if(p)s+=cCartaoSvg(geo,0,geo.H,titulo)+cCartaoSvg(geo,geo.W,geo.H,titulo)+'<path d="M0 148.5H210"'+c;
+  return s+'<path d="M'+geo.W+' 0V'+H+'"'+c+'</svg>';
+}
+
+// ═══════════ CORRETOR DE PROVAS ═══════════
+// Guarda só letras (ex.: "CBDA-*"), nunca fotos. Fica em /corretor, separado das notas.
+// Uma nota do portal só muda em cLancar(), depois da confirmação do professor.
+var COR={tela:'lista',pid:null,aba:'corrigir',ed:null,rev:null,alvo:null,lan:null},PV=lj('ng9cor')||{},PP=lj('ng9corp')||{},cref=null,_cImg=null;
+var SAEB={D1:'Localizar informações explícitas em um texto',D2:'Estabelecer relações entre partes de um texto (repetições e substituições)',D3:'Inferir o sentido de uma palavra ou expressão',D4:'Inferir uma informação implícita em um texto',D5:'Interpretar texto com auxílio de material gráfico',D6:'Identificar o tema de um texto',D7:'Identificar a tese de um texto',D8:'Relacionar a tese e os argumentos que a sustentam',D9:'Diferenciar as partes principais das secundárias',D10:'Identificar o conflito gerador do enredo e os elementos da narrativa',D11:'Estabelecer relação de causa e consequência',D12:'Identificar a finalidade de textos de diferentes gêneros',D13:'Identificar marcas linguísticas do locutor e do interlocutor',D14:'Distinguir um fato da opinião relativa a esse fato',D15:'Estabelecer relações lógico-discursivas (conjunções, advérbios)',D16:'Identificar efeitos de ironia ou humor',D17:'Reconhecer o efeito de sentido da pontuação',D18:'Reconhecer o efeito de sentido da escolha de uma palavra ou expressão',D19:'Reconhecer o efeito de sentido de recursos ortográficos ou morfossintáticos',D20:'Reconhecer formas de tratar uma informação em textos sobre o mesmo tema',D21:'Reconhecer posições distintas sobre o mesmo fato ou tema'};
+var CAMPOS={af:['Avaliação Formativa',3],aad:['Avaliação Diversificada',2]};
+function hx(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});}
+function ic(n){return'<span class="ms" aria-hidden="true">'+n+'</span>';}
+function vz(n){var s='';while(n-->0)s+='-';return s;}
+function num1(v){return v.toFixed(1).replace('.',',');}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function cP(){return(PV.p||{})[COR.pid];}
+function cSalvaLocal(){lj('ng9cor',PV);lj('ng9corp',PP);}
+function cPoe(o,path,v){var k=path.split('/'),i;for(i=0;i<k.length-1;i++){if(!o[k[i]]||typeof o[k[i]]!=='object')o[k[i]]={};o=o[k[i]];}if(v===null)delete o[k[i]];else o[k[i]]=v;}
+function cManda(k){var v=PP[k];if(!cref)return;cref.child(k).set(v,function(e){if(e){ss('Sem internet — salvo localmente','warn');return;}if(PP[k]===v){delete PP[k];cSalvaLocal();}ss('Salvo na nuvem ✓','ok');});}
+function cSet(k,v){cPoe(PV,k,v);Object.keys(PP).forEach(function(x){if(x.indexOf(k+'/')===0)delete PP[x];});PP[k]=v;cSalvaLocal();ss('Salvando...','sync');cManda(k);}
+function cLiga(){
+  if(cref)return;
+  try{cref=firebase.database().ref('corretor');}catch(e){cref=null;return;}
+  Object.keys(PP).forEach(cManda);
+  cref.on('value',function(s){var n=s.val()||{};Object.keys(PP).forEach(function(k){cPoe(n,k,PP[k]);});
+    if(JSON.stringify(n)===JSON.stringify(PV))return;PV=n;cSalvaLocal();if(ba===14&&COR.tela!=='editar'&&!COR.rev)render();},function(){});
+}
+function cChave(t,i){var f=function(n){return String(n).replace(/[.#$\[\]\/]/g,'_');},n=f(t.alunos[i]),d=0;for(var j=0;j<i;j++)if(f(t.alunos[j])===n)d++;return d?n+'~'+(d+1):n;}
+function cRes(pid,tid){return((PV.r||{})[pid]||{})[tid]||{};}
+function cAcertos(p,r){var n=0;for(var i=0;i<p.q;i++)if(p.g[i]!=='-'&&r[i]===p.g[i])n++;return n;}
+function cNota(ac,q,max,m){if(ac<=0)return 0;var passo=(m||90)/100/(max/.5);return Math.min(max,Math.max(.5,Math.floor(+(ac/q/passo).toFixed(6))*.5));}
+function cFalta(p){return p.g.split('').filter(function(c){return c==='-';}).length;}
+function cVai(o){Object.keys(o).forEach(function(k){COR[k]=o[k];});render();window.scrollTo(0,0);}
+function abrirCorretor(){flushNow();ba=14;COR.tela='lista';render();document.querySelectorAll('.sb-item').forEach(function(b){b.classList.toggle('active',/abrirCorretor/.test(b.getAttribute('onclick')||''));});var h=document.getElementById('hdr-title');if(h)h.textContent='Corretor de provas';if(ehCel())toggleSidebar(false);window.scrollTo(0,0);}
+function bCor(){cLiga();if(COR.tela==='editar'&&COR.ed)return cTelaEditar();if(COR.tela==='prova'&&cP())return cTelaProva();COR.tela='lista';return cTelaLista();}
+
+// ── LISTA DE PROVAS ──
+function cTelaLista(){
+  var P=PV.p||{},ks=Object.keys(P).filter(function(k){return P[k].y===ano;}).sort(function(a,b){return(P[b].t||0)-(P[a].t||0);}),h='<div class="cor"><div class="c-topo"><h2>Corretor de provas</h2><button class="c-bt pri" onclick="cNova()">'+ic('add')+'Nova prova</button></div>';
+  if(!ks.length)return h+'<div class="c-vazio"><p>Nenhuma prova em '+hx(ano)+'.</p><p>Crie a prova, informe o gabarito e imprima o cartão-resposta. Depois é só fotografar o cartão de cada aluno.</p></div></div>';
+  h+='<div class="c-provas">';
+  ks.forEach(function(k){var p=P[k],r=(PV.r||{})[k]||{},n=0;Object.keys(r).forEach(function(t){n+=Object.keys(r[t]).length;});var f=cFalta(p);
+    h+='<button class="c-prova" onclick="cVai({tela:\'prova\',pid:\''+k+'\',aba:\'corrigir\',lan:null})"><b>'+hx(p.n)+'</b><span>'+p.q+' questões, '+(n===1?'1 cartão corrigido':n+' cartões corrigidos')+'</span>'+(f?'<em>'+(f===1?'Falta 1 resposta':'Faltam '+f+' respostas')+' no gabarito</em>':'')+ic('chevron_right')+'</button>';});
+  return h+'</div></div>';
+}
+// ── CRIAR / EDITAR PROVA ──
+function cNova(){COR.ed={id:null,n:'',q:10,a:4,f:2,g:vz(10),s:0,d:[],m:90};cVai({tela:'editar'});}
+function cEdita(){var p=cP();COR.ed={id:COR.pid,n:p.n,q:p.q,a:p.a,f:p.f,g:p.g,s:p.s?1:0,d:(p.d||'').split('|'),m:p.m||90};cVai({tela:'editar'});}
+function seg(nome,ops,v){return'<div class="c-seg" role="group">'+ops.map(function(o){return'<button type="button" class="'+(o[0]===v?'on':'')+'" aria-pressed="'+(o[0]===v)+'" onclick="cEd(\''+nome+'\','+o[0]+')">'+o[1]+'</button>';}).join('')+'</div>';}
+function cTelaEditar(){
+  var e=COR.ed;
+  return'<div class="cor"><div class="c-topo"><button class="c-volta" onclick="cVai({tela:COR.ed.id?\'prova\':\'lista\'})" aria-label="Voltar">'+ic('arrow_back')+'</button><h2>'+(e.id?'Editar prova':'Nova prova')+'</h2></div>'
+  +'<div class="c-bloco c-form"><label for="c-n">Nome da prova</label><input id="c-n" type="text" maxlength="50" value="'+hx(e.n)+'" placeholder="Ex.: II Simulado" oninput="COR.ed.n=this.value">'
+  +'<div class="c-lin"><div><label for="c-q">Número de questões</label><input id="c-q" type="number" inputmode="numeric" min="1" max="60" value="'+e.q+'" onchange="cEd(\'q\',+this.value)"></div>'
+  +'<div><label>Alternativas</label>'+seg('a',[[4,'A a D'],[5,'A a E']],e.a)+'</div>'
+  +'<div><label>Cartões por folha A4</label>'+(e.q<=20?seg('f',[[2,'2'],[4,'4']],e.f):seg('f',[[2,'2']],2))+'</div>'
+  +'<div><label for="c-m">Nota máxima a partir de</label><div class="c-un"><input id="c-m" type="number" inputmode="numeric" min="50" max="100" value="'+e.m+'" onchange="cEd(\'m\',+this.value)"><span>% de acertos</span></div></div></div>'
+  +'<label class="c-chk"><input type="checkbox" '+(e.s?'checked':'')+' onchange="cEd(\'s\',this.checked?1:0)"><span>Usar os descritores do Saeb (9º ano)</span></label></div>'
+  +'<div class="c-bloco"><h3>Gabarito</h3><p class="c-aj">Toque na letra certa de cada questão, ou preencha de uma vez:</p><div class="c-acoes">'
+  +'<button class="c-bt" onclick="cPedeFoto({tipo:\'gabarito\'})">'+ic('photo_camera')+'Fotografar um cartão preenchido</button>'
+  +'<button class="c-bt" onclick="document.getElementById(\'c-doc\').click()">'+ic('upload_file')+'Enviar prova em PDF ou Word</button>'
+  +'<button class="c-bt" onclick="cColar()">'+ic('content_paste')+'Digitar tudo</button></div>'
+  +'<div id="c-aviso" class="c-aviso" aria-live="polite" hidden></div><div id="c-grade">'+cGrade()+'</div></div>'
+  +'<div class="c-pe"><button class="c-bt pri gr" onclick="cSalvaProva()">Salvar prova</button></div></div>';
+}
+function cGrade(){
+  var e=COR.ed,h='<div class="c-grade'+(e.s?' comd':'')+'">';
+  for(var i=0;i<e.q;i++){h+='<div class="c-q'+(e.g[i]==='-'?' falta':'')+'" id="c-q'+i+'"><b>'+(i+1)+'</b>';
+    for(var k=0;k<e.a;k++){var L='ABCDE'[k];h+='<button type="button" class="c-l'+(e.g[i]===L?' on':'')+'" aria-label="Questão '+(i+1)+', letra '+L+'" aria-pressed="'+(e.g[i]===L)+'" onclick="cMarca('+i+',\''+L+'\')">'+L+'</button>';}
+    if(e.s)h+='<input class="c-d" list="c-saeb" value="'+hx(e.d[i]||'')+'" placeholder="D" aria-label="Descritor da questão '+(i+1)+'" maxlength="8" oninput="COR.ed.d['+i+']=this.value.toUpperCase().replace(/[|\\s]/g,\'\')">';
+    h+='</div>';}
+  return h+'</div>'+(e.s?'<datalist id="c-saeb">'+Object.keys(SAEB).map(function(d){return'<option value="'+d+'">'+hx(SAEB[d])+'</option>';}).join('')+'</datalist><p class="c-aj">Escolha de D1 a D21 ou escreva outro código, como D35 ou A1.</p>':'');
+}
+function cAjQ(q){var e=COR.ed;q=Math.max(1,Math.min(e.a===5?44:60,Math.round(q)||1));e.g=(e.g+vz(q)).slice(0,q);e.d=e.d.slice(0,q);e.q=q;if(q>20)e.f=2;}
+function cEd(k,v){var e=COR.ed;if(k==='q')cAjQ(v);else if(k==='m')e.m=Math.max(50,Math.min(100,Math.round(v)||90));else e[k]=v;if(k==='a'){if(v===4)e.g=e.g.replace(/E/g,'-');cAjQ(e.q);}render();}
+function cMarca(i,L){var e=COR.ed;e.g=e.g.slice(0,i)+(e.g[i]===L?'-':L)+e.g.slice(i+1);var d=document.getElementById('c-q'+i);d.classList.toggle('falta',e.g[i]==='-');d.querySelectorAll('.c-l').forEach(function(b){var on=b.textContent===e.g[i];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+function cAviso(m,ruim){var a=document.getElementById('c-aviso');if(!a)return;a.hidden=!m;a.className='c-aviso'+(ruim?' ruim':'');a.textContent=m||'';}
+function cColar(){
+  var e=COR.ed,s=prompt('Digite as respostas em ordem, só as letras. Exemplo: CBDAB',e.g.replace(/-/g,''));if(s===null)return;
+  s=s.toUpperCase().replace(e.a===5?/[^A-E]/g:/[^A-D]/g,'');if(!s){cAviso('Nenhuma letra válida foi digitada.',1);return;}
+  e.g=(s+vz(e.q)).slice(0,e.q);render();cAviso(s.length===e.q?'Gabarito preenchido. Confira antes de salvar.':'Você digitou '+s.length+' letras e a prova tem '+e.q+' questões. Confira.',s.length!==e.q);
+}
+function cPoeGab(r,origem){
+  var e=COR.ed;e.g=r.map(function(x){return/^[A-E]$/.test(x)?x:'-';}).join('');render();var f=cFalta(e);
+  cAviso(f?origem+': encontrei '+(e.q-f)+' de '+e.q+' respostas. Marque as que estão em amarelo e confira as outras.':origem+': encontrei as '+e.q+' respostas. Confira antes de salvar.',!!f);
+}
+function cSalvaProva(){
+  var e=COR.ed,n=e.n.trim();if(!n){toast('Dê um nome para a prova','var(--danger-txt)');document.getElementById('c-n').focus();return;}
+  var id=e.id||'p'+Date.now().toString(36),d=[];for(var i=0;i<e.q;i++)d.push(e.d[i]||'');
+  var v={n:n,q:e.q,a:e.a,f:e.f,g:e.g,m:e.m,s:e.s,y:e.id?cP().y:ano,t:e.id?cP().t:Date.now()};if(d.join(''))v.d=d.join('|');
+  cSet('p/'+id,v);toast('Prova salva','var(--success-txt)');cVai({tela:'prova',pid:id,aba:'corrigir',ed:null});
+}
+function cApagaProva(){var p=cP(),id=COR.pid;confirmar('Apagar prova','Apagar "'+p.n+'" e todos os resultados dela? As notas já lançadas no portal continuam. Esta ação não pode ser desfeita.',function(){cSet('r/'+id,null);cSet('p/'+id,null);toast('Prova apagada','var(--success-txt)');cVai({tela:'lista',pid:null});});}
+
+// ── TELA DA PROVA ──
+function cTelaProva(){
+  var p=cP(),t=T()[ta],f=cFalta(p),h='<div class="cor"><div class="c-topo"><button class="c-volta" onclick="cVai({tela:\'lista\'})" aria-label="Voltar">'+ic('arrow_back')+'</button><div class="c-tit"><h2>'+hx(p.n)+'</h2><span>'+p.q+' questões</span></div>'
+  +'<button class="c-bt" onclick="cImprimeCartao()">'+ic('print')+'Cartão</button><button class="c-bt" onclick="cEdita()">'+ic('edit')+'Editar</button></div>';
+  if(f)h+='<div class="c-aviso ruim">'+(f===1?'Falta 1 resposta':'Faltam '+f+' respostas')+' no gabarito. <button class="c-lk" onclick="cEdita()">Completar gabarito</button></div>';
+  h+='<div class="c-abas" role="tablist">'+[['corrigir','Corrigir'],['resultados','Resultados'],['lancar','Lançar notas']].map(function(a){return'<button role="tab" aria-selected="'+(COR.aba===a[0])+'" class="'+(COR.aba===a[0]?'on':'')+'" onclick="COR.aba=\''+a[0]+'\';render()">'+a[1]+'</button>';}).join('')+'</div>';
+  h+=COR.aba==='resultados'?cAbaRes(p,t):COR.aba==='lancar'?cAbaLan(p,t):cAbaCor(p,t,f);
+  return h+'</div>';
+}
+function cAbaCor(p,t,f){
+  var R=cRes(COR.pid,t.id),n=0,h='';
+  t.alunos.forEach(function(nm,i){var r=R[cChave(t,i)],ok=!!r;if(ok)n++;var ac=ok?cAcertos(p,r):0;
+    h+='<div class="c-al"><button class="c-al-n" '+(f?'disabled':'')+' onclick="'+(ok?'cRever('+i+')':'cPedeFoto({tipo:\'aluno\',i:'+i+'})')+'"><span>'+hx(nmCel(nm))+'</span>'+(ok?'<b class="'+(ac/p.q<.6?'baixo':'')+'">'+ac+'<small> de '+p.q+'</small></b>':'<i>'+ic('photo_camera')+'Fotografar</i>')+'</button>'
+    +(ok?'':'<button class="c-al-m" '+(f?'disabled':'')+' onclick="cManual('+i+')" aria-label="Marcar as respostas de '+hx(nmCel(nm))+' na mão" title="Marcar na mão">'+ic('touch_app')+'</button>')+'</div>';});
+  return'<div class="c-res"><span>'+n+' de '+t.alunos.length+' corrigidos</span><button class="c-lk" '+(f?'disabled':'')+' onclick="cPedeFoto({tipo:\'avulsa\'})">Corrigir um cartão avulso, sem salvar</button></div>'+(t.alunos.length?'<div class="c-lista">'+h+'</div>':'<div class="c-vazio"><p>Esta turma ainda não tem alunos.</p></div>')
+  +'<p class="c-aj">A leitura por foto está em teste: confira o resultado antes de salvar.</p>'
+  +(n?'<button class="c-lk per" onclick="cApagaTurma()">Apagar os resultados desta turma</button>':'')+'<button class="c-lk per" onclick="cApagaProva()">Apagar esta prova</button>';
+}
+function cApagaTurma(){var t=T()[ta],p=cP(),id=COR.pid;confirmar('Apagar resultados','Apagar os resultados de "'+p.n+'" na turma '+t.nome+'? As notas já lançadas no portal continuam.',function(){cSet('r/'+id+'/'+t.id,null);render();toast('Resultados apagados','var(--success-txt)');});}
+
+// ── FOTO E CONFERÊNCIA ──
+function cPedeFoto(alvo,galeria){COR.alvo=alvo;var f=document.getElementById(galeria?'c-galeria':'c-foto');f.value='';f.click();}
+function cGeoDe(p){return cGeo(p.q,p.a,p.f);}
+function cRecebeFoto(inp){
+  var f=inp.files&&inp.files[0],alvo=COR.alvo;inp.value='';if(!f||!alvo)return;
+  COR.rev={alvo:alvo,fase:'lendo'};cPintaRev();
+  var u=URL.createObjectURL(f),im=new Image();
+  im.onerror=function(){URL.revokeObjectURL(u);COR.rev={alvo:alvo,fase:'erro',m:'Não consegui abrir essa imagem.'};cPintaRev();};
+  im.onload=function(){setTimeout(function(){
+    var p=alvo.tipo==='gabarito'?COR.ed:cP(),k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;
+    var x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);im.onerror=im.onload=null;im.src='';
+    var d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(var i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;
+    var geo=cGeoDe(p),o=cLer(g,w,h,geo);
+    if(o.erro&&p.q<=20){geo=cGeo(p.q,p.a,p.f===4?2:4);var o2=cLer(g,w,h,geo);if(!o2.erro)o=o2;}
+    if(o.erro){c.width=0;COR.rev={alvo:alvo,fase:'erro',m:o.erro==='outro'?'Este cartão não parece ser desta prova, ou a foto ficou ruim.':'Não encontrei os 4 quadrados pretos dos cantos.'};cPintaRev();return;}
+    if(alvo.tipo==='gabarito'){c.width=0;COR.rev=null;cPintaRev();cPoeGab(o.r,'Foto');return;}
+    _cImg={c:c,T:o.T,geo:geo,k:w/geo.W};
+    COR.rev={alvo:alvo,fase:'ver',r:o.r.map(function(v){return v;}),foto:true};cPintaRev();
+  },40);};
+  im.src=u;
+}
+function cManual(i){COR.rev={alvo:{tipo:'aluno',i:i},fase:'ver',r:vz(cP().q).split('')};cPintaRev();}
+function cRever(i){var r=cRes(COR.pid,T()[ta].id)[cChave(T()[ta],i)];COR.rev={alvo:{tipo:'aluno',i:i},fase:'ver',r:(r+vz(cP().q)).slice(0,cP().q).split(''),salvo:true};cPintaRev();}
+function cFecha(){if(_cImg){_cImg.c.width=0;_cImg=null;}COR.rev=null;COR.alvo=null;cPintaRev();if(ba===14&&COR.tela==='prova')render();}
+function cPintaRev(){
+  var o=document.getElementById('c-rev'),v=COR.rev;document.body.classList.toggle('c-aberto',!!v);o.hidden=!v;if(!v){o.innerHTML='';return;}
+  var nm=v.alvo.tipo==='aluno'?nmCel(T()[ta].alunos[v.alvo.i]):v.alvo.tipo==='gabarito'?'Gabarito':'Cartão avulso',cab='<div class="c-rev-cab"><button class="c-volta" onclick="cFecha()" aria-label="Fechar">'+ic('close')+'</button><h2>'+hx(nm)+'</h2></div>';
+  if(v.fase==='lendo'){o.innerHTML='<div class="c-rev-cx">'+cab+'<div class="c-lendo"><div class="c-gira"></div><p>Lendo o cartão…</p></div></div>';return;}
+  if(v.fase==='erro'){o.innerHTML='<div class="c-rev-cx">'+cab+'<div class="c-lendo"><p><b>'+v.m+'</b></p><p>Deixe o cartão inteiro na foto, com os 4 cantos aparecendo, em lugar claro e sem dobras. Fotografe um cartão por vez.</p><div class="c-acoes"><button class="c-bt pri" onclick="cPedeFoto(COR.rev.alvo)">'+ic('photo_camera')+'Tirar outra foto</button><button class="c-bt" onclick="cPedeFoto(COR.rev.alvo,1)">'+ic('image')+'Escolher da galeria</button>'+(v.alvo.tipo==='aluno'?'<button class="c-bt" onclick="cManual(COR.rev.alvo.i)">'+ic('touch_app')+'Marcar na mão</button>':'')+'</div></div></div>';return;}
+  var p=cP();
+  o.innerHTML='<div class="c-rev-cx">'+cab+'<div class="c-rev-corpo"><div class="c-placar" id="c-placar"></div>'+(_cImg?'<canvas id="c-previa" role="img" aria-label="Foto do cartão com as respostas lidas"></canvas>':'')+'<div class="c-grade rev" id="c-rg"></div>'
+  +(v.salvo?'<div class="c-acoes"><button class="c-bt" onclick="cPedeFoto(COR.rev.alvo)">'+ic('photo_camera')+'Fotografar de novo</button><button class="c-bt per" onclick="cApagaAluno()">'+ic('delete')+'Apagar resultado</button></div>':'')+'</div>'
+  +'<div class="c-rev-pe" id="c-rev-pe"></div></div>';
+  cAtRev();
+}
+function cProximo(){var t=T()[ta],R=cRes(COR.pid,t.id),i=COR.rev.alvo.i;for(var k=1;k<t.alunos.length;k++){var j=(i+k)%t.alunos.length;if(!R[cChave(t,j)])return j;}return-1;}
+function cAtRev(){
+  var v=COR.rev,p=cP(),ac=cAcertos(p,v.r),dv=v.r.filter(function(x){return x==='?';}).length,br=v.r.filter(function(x){return x==='-';}).length,du=v.r.filter(function(x){return x==='*';}).length,s=[];
+  if(dv)s.push(dv===1?'1 questão com dúvida: toque na letra certa':dv+' questões com dúvida: toque na letra certa');if(br)s.push(br+' em branco');if(du)s.push(du+' com duas marcas');
+  document.getElementById('c-placar').innerHTML='<b>'+ac+'<small> de '+p.q+'</small></b><span>'+pct(ac,p.q)+'% de acertos'+(s.length?'<br><em class="'+(dv?'duv':'')+'">'+s.join(', ')+'</em>':'')+'</span>';
+  var h='';for(var i=0;i<p.q;i++){var x=v.r[i],c=x==='?'?'duv':x===p.g[i]?'ok':'er';h+='<div class="c-q '+c+'"><b>'+(i+1)+'</b>';for(var k=0;k<p.a;k++){var L='ABCDE'[k];h+='<button type="button" class="c-l'+(x===L?' on':'')+(p.g[i]===L?' certa':'')+'" aria-label="Questão '+(i+1)+', letra '+L+(p.g[i]===L?', resposta certa':'')+'" aria-pressed="'+(x===L)+'" onclick="cCorr('+i+',\''+L+'\')">'+L+'</button>';}h+='<span class="c-st">'+(x==='-'?'branco':x==='*'?'duas':x==='?'?'dúvida':'')+'</span></div>';}
+  document.getElementById('c-rg').innerHTML=h;
+  var pe=document.getElementById('c-rev-pe');
+  if(v.alvo.tipo==='avulsa')pe.innerHTML='<button class="c-bt" onclick="cFecha()">Fechar sem salvar</button><button class="c-bt pri" onclick="cPedeFoto({tipo:\'avulsa\'})">'+ic('photo_camera')+'Outro cartão</button>';
+  else{var j=cProximo();pe.innerHTML='<button class="c-bt'+(j<0||v.salvo?' pri':'')+'" onclick="cGuarda()">Salvar</button>'+(j>=0&&!v.salvo?'<button class="c-bt pri" onclick="cGuarda('+j+')">'+ic(v.foto?'photo_camera':'arrow_forward')+'<span>Salvar e ir para '+hx(nmCel(T()[ta].alunos[j]).split(' ')[0])+'</span></button>':'');}
+  cPrevia();
+}
+function cCorr(i,L){COR.rev.r[i]=COR.rev.r[i]===L?'-':L;cAtRev();}
+function cPrevia(){   // desenha por cima da foto o que foi lido; a foto some ao fechar
+  var cv=document.getElementById('c-previa');if(!cv||!_cImg)return;var I=_cImg,p=cP(),v=COR.rev,G=I.geo,W=720,H=Math.round(W*G.H/G.W),x=cv.getContext('2d',{willReadFrequently:true});cv.width=W;cv.height=H;
+  if(!I.reta){var s=I.c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,I.c.width,I.c.height),o=x.createImageData(W,H),e=G.W/W;
+    for(var b=0,q=0;b<H;b++)for(var a=0;a<W;a++,q+=4){var P=I.T(a*e,b*e),X=Math.round(P[0]),Y=Math.round(P[1]);o.data[q+3]=255;if(X>=0&&Y>=0&&X<I.c.width&&Y<I.c.height){var z=(Y*I.c.width+X)*4;o.data[q]=s.data[z];o.data[q+1]=s.data[z+1];o.data[q+2]=s.data[z+2];}}
+    I.reta=o;}
+  x.putImageData(I.reta,0,0);var m=W/G.W;x.lineWidth=5;
+  G.b.forEach(function(L,q){var k='ABCDE'.indexOf(v.r[q]),c='ABCDE'.indexOf(p.g[q]);
+    if(v.r[q]==='?'){x.strokeStyle='#f59e0b';x.strokeRect((L[0][0]-3.6)*m,(L[0][1]-3)*m,(L[L.length-1][0]-L[0][0]+7.2)*m,6*m);return;}
+    if(k>=0){x.strokeStyle=k===c?'#10b981':'#ef4444';x.beginPath();x.arc(L[k][0]*m,L[k][1]*m,3.3*m,0,7);x.stroke();}
+    if(k!==c&&c>=0){x.setLineDash([6,5]);x.strokeStyle='#10b981';x.beginPath();x.arc(L[c][0]*m,L[c][1]*m,3.3*m,0,7);x.stroke();x.setLineDash([]);}});
+}
+function cGuarda(prox){
+  var v=COR.rev,p=cP(),t=T()[ta],dv=v.r.filter(function(x){return x==='?';}).length;
+  if(dv){toast(dv===1?'Resolva a questão com dúvida antes de salvar':'Resolva as '+dv+' questões com dúvida antes de salvar','var(--danger-txt)');var q=document.querySelector('#c-rg .duv');if(q)q.scrollIntoView({block:'center'});return;}
+  cSet('r/'+COR.pid+'/'+t.id+'/'+cChave(t,v.alvo.i),v.r.join(''));
+  toast(nmCel(t.alunos[v.alvo.i]).split(' ')[0]+': '+cAcertos(p,v.r)+' de '+p.q,'var(--success-txt)');var foto=v.foto;cFecha();
+  if(prox!==undefined){if(foto)cPedeFoto({tipo:'aluno',i:prox});else cManual(prox);}
+}
+function cApagaAluno(){var t=T()[ta],i=COR.rev.alvo.i,id=COR.pid;confirmar('Apagar resultado','Apagar o resultado de '+nmCel(t.alunos[i])+' nesta prova?',function(){cSet('r/'+id+'/'+t.id+'/'+cChave(t,i),null);cFecha();});}
+
+// ── RESULTADOS ──
+function cEst(p,t){
+  var R=cRes(COR.pid,t.id),e={al:[],q:[],d:{},soma:0},i;
+  t.alunos.forEach(function(n,i){var r=R[cChave(t,i)];if(!r)return;r=(r+vz(p.q)).slice(0,p.q);var a=cAcertos(p,r);e.al.push({i:i,n:n,r:r,ac:a});e.soma+=a;});
+  var ds=(p.s&&p.d||'').split('|');
+  for(i=0;i<p.q;i++){var o={i:i,ok:0,br:0,du:0,m:{},d:ds[i]||''};e.al.forEach(function(a){var x=a.r[i];if(x===p.g[i])o.ok++;else if(x==='-')o.br++;else if(x==='*')o.du++;else o.m[x]=(o.m[x]||0)+1;});
+    o.err=e.al.length-o.ok;var w=Object.keys(o.m).sort(function(a,b){return o.m[b]-o.m[a];})[0];o.dis=w&&o.m[w]>1?w:'';e.q.push(o);
+    if(o.d){var D=e.d[o.d]||(e.d[o.d]={ok:0,n:0,q:[]});D.ok+=o.ok;D.n+=e.al.length;D.q.push(i+1);}}
+  e.pior=e.q.filter(function(o){return o.err>0;}).sort(function(a,b){return b.err-a.err||a.i-b.i;});e.melhor=e.q.filter(function(o){return o.ok>0;}).sort(function(a,b){return b.ok-a.ok||a.i-b.i;});
+  e.ds=Object.keys(e.d).sort(function(a,b){return e.d[a].ok/e.d[a].n-e.d[b].ok/e.d[b].n||(a<b?-1:1);});
+  return e;
+}
+function cBarra(l,s,a,b,c){return'<div class="c-bar"><span class="c-bar-l">'+l+'</span><span class="c-bar-t"><i class="'+c+'" style="width:'+pct(a,b)+'%"></i></span><b>'+pct(a,b)+'%</b>'+(s?'<small>'+s+'</small>':'')+'</div>';}
+function cAbaRes(p,t){
+  var e=cEst(p,t),n=e.al.length;if(!n)return'<div class="c-vazio"><p>Nenhum cartão corrigido nesta turma.</p><button class="c-bt" onclick="COR.aba=\'corrigir\';render()">Corrigir cartões</button></div>';
+  var md=e.soma/n,h='<div class="c-num"><div><b>'+num1(md)+'</b><span>média de acertos, de '+p.q+'</span></div><div><b>'+pct(e.soma,n*p.q)+'%</b><span>de acertos da turma</span></div><div><b>'+n+'</b><span>de '+t.alunos.length+' alunos corrigidos</span></div></div>'
+  +'<div class="c-acoes"><button class="c-bt pri" onclick="cPdf()">'+ic('picture_as_pdf')+'Relatório em PDF</button><button class="c-bt" onclick="cExcel()">'+ic('table_view')+'Relatório em Excel</button></div><div class="c-duas">';
+  h+='<div class="c-bloco"><h3>Questões que mais erraram</h3>'+(e.pior.length?e.pior.slice(0,5).map(function(o){return cBarra('Questão '+(o.i+1),[o.d,o.dis?'mais marcada: '+o.dis:'','certa: '+p.g[o.i]].filter(Boolean).join(', '),o.err,n,'ver');}).join(''):'<p class="c-aj">Ninguém errou nenhuma questão.</p>')+'</div>';
+  h+='<div class="c-bloco"><h3>Questões que mais acertaram</h3>'+e.melhor.slice(0,5).map(function(o){return cBarra('Questão '+(o.i+1),o.d,o.ok,n,'vde');}).join('')+'</div></div>';
+  if(e.ds.length)h+='<div class="c-bloco"><h3>Acertos por descritor</h3>'+e.ds.map(function(d){return cBarra(hx(d),(SAEB[d]||'')+(SAEB[d]?'. ':'')+(e.d[d].q.length>1?'Questões ':'Questão ')+e.d[d].q.join(', '),e.d[d].ok,e.d[d].n,e.d[d].ok/e.d[d].n<.6?'ver':'vde');}).join('')+'</div>';
+  h+='<div class="c-bloco"><h3>Acertos e erros de cada aluno</h3><div class="c-tab"><table><thead><tr><th class="n">Aluno(a)</th><th>Acertos</th>'+e.q.map(function(o){return'<th>'+(o.i+1)+'</th>';}).join('')+'</tr></thead><tbody>'
+  +e.al.map(function(a){return'<tr><td class="n">'+hx(nmCel(a.n))+'</td><td><b>'+a.ac+'</b></td>'+a.r.split('').map(function(x,i){var k=x===p.g[i];return'<td class="'+(k?'ok':x==='-'?'br':'er')+'">'+(x==='-'?'–':x==='*'?'2':x)+'</td>';}).join('')+'</tr>';}).join('')
+  +'<tr class="gb"><td class="n">Gabarito</td><td></td>'+p.g.split('').map(function(x){return'<td>'+x+'</td>';}).join('')+'</tr></tbody></table></div><p class="c-aj">Verde: acertou. Vermelho: errou. Traço: em branco. 2: marcou duas letras.</p></div>';
+  return h;
+}
+
+// ── LANÇAR NO PORTAL ──
+function cLan(){var k=COR.pid+(T()[ta]||{}).id;if(!COR.lan)COR.lan={c:'af',b:_ubim,mk:{}};if(COR.lan.k!==k){COR.lan.mk={};COR.lan.k=k;}return COR.lan;}
+function cLinhas(p,t){
+  var L=cLan(),mx=CAMPOS[L.c][1],e=cEst(p,t),N0=((N()[t.id]||{})['b'+L.b])||{};
+  return e.al.map(function(a){var v=pnum((N0[a.i]||{})[L.c]),n=cNota(a.ac,p.q,mx,p.m),o={i:a.i,n:a.n,ac:a.ac,velha:v,nova:n,igual:v===n};o.mk=!o.igual&&(L.mk[a.i]!==undefined?L.mk[a.i]:v===0);return o;});
+}
+function cAbaLan(p,t){
+  var L=cLan(),l=cLinhas(p,t),m=l.filter(function(o){return o.mk;}).length,tem=l.filter(function(o){return !o.igual&&o.velha>0;}).length;
+  var h='<div class="c-bloco c-form"><div class="c-lin"><div><label for="c-lc">Lançar em</label><select id="c-lc" onchange="COR.lan.c=this.value;COR.lan.mk={};render()">'+Object.keys(CAMPOS).map(function(c){return'<option value="'+c+'"'+(c===L.c?' selected':'')+'>'+CAMPOS[c][0]+' (até '+CAMPOS[c][1]+',0)</option>';}).join('')+'</select></div><div><label for="c-lb">Bimestre</label><select id="c-lb" onchange="COR.lan.b=+this.value;COR.lan.mk={};render()">'+[0,1,2,3].map(function(b){return'<option value="'+b+'"'+(b===L.b?' selected':'')+'>'+(b+1)+'º Bimestre</option>';}).join('')+'</select></div></div>'
+  +'<p class="c-aj">Nota máxima com '+(p.m||90)+'% ou mais de acertos, de meio em meio ponto. Qualquer acerto vale pelo menos 0,5.</p></div>';
+  if(!l.length)return h+'<div class="c-vazio"><p>Nenhum cartão corrigido nesta turma.</p></div>';
+  if(tem)h+='<div class="c-aviso ruim">'+(tem===1?'1 aluno já tem':tem+' alunos já têm')+' outra nota nesse campo. '+(tem===1?'Ela só muda':'Elas só mudam')+' se você marcar.</div>';
+  h+='<div class="c-lista">'+l.map(function(o){return'<label class="c-lan'+(o.igual?' igual':'')+'"><input type="checkbox" '+(o.mk?'checked ':'')+(o.igual?'disabled ':'')+'onchange="COR.lan.mk['+o.i+']=this.checked;render()"><span class="c-lan-n">'+hx(nmCel(o.n))+'<small>'+o.ac+' de '+p.q+' acertos'+(o.igual?(o.nova?', nota já lançada':', sem pontos'):o.velha>0?', nota atual '+num1(o.velha):'')+'</small></span><b>'+num1(o.nova)+'</b></label>';}).join('')+'</div>'
+  +'<div class="c-pe"><button class="c-bt pri gr" '+(m?'':'disabled')+' onclick="cLancar()">'+(m?'Lançar '+m+(m===1?' nota':' notas')+' no '+(L.b+1)+'º Bimestre':'Nenhuma nota marcada')+'</button></div>';
+  return h;
+}
+function cLancar(){
+  var p=cP(),t=T()[ta],L=cLan(),l=cLinhas(p,t).filter(function(o){return o.mk;}),tr=l.filter(function(o){return o.velha>0;}).length;if(!l.length||p.y!==ano)return;
+  confirmar('Lançar notas','Lançar '+l.length+(l.length===1?' nota':' notas')+' em '+CAMPOS[L.c][0]+', '+(L.b+1)+'º Bimestre, turma '+t.nome+'?'+(tr?' '+(tr===1?'1 nota que já existe será trocada.':tr+' notas que já existem serão trocadas.'):''),function(){
+    var B=est.notas[t.id]||(est.notas[t.id]={}),b=B['b'+L.b]||(B['b'+L.b]={});
+    l.forEach(function(o){var c=b[o.i]?cp(b[o.i]):{ac:'0',af:'0',ae:'0',aad:'0',rec:''};c[L.c]=String(o.nova);b[o.i]=c;});
+    autoSave();L.mk={};render();toast(l.length+(l.length===1?' nota lançada':' notas lançadas'),'var(--success-txt)');
+  });
+}
+
+// ── IMPRESSÃO E RELATÓRIOS ──
+function cArq(s){return s.replace(/[\\\/:*?"<>|]/g,'-');}
+function cJanela(titulo,css,corpo){
+  var w=window.open('','_blank');if(!w){toast('O navegador bloqueou a janela. Permita pop-ups para este site.','var(--danger-txt)');return;}
+  w.document.open();w.document.write('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+hx(cArq(titulo))+'</title><style>'+css+'.bar{position:sticky;top:0;background:#1d4ed8;color:#fff;font:15px Arial,sans-serif;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}.bar button{font:700 15px Arial,sans-serif;padding:11px 20px;border:0;border-radius:9px;background:#fff;color:#1d4ed8}@media print{.bar{display:none}}</style></head><body>'+corpo+'</body></html>');w.document.close();
+  w.focus();setTimeout(function(){try{w.print();}catch(e){}},500);
+}
+function cImprimeCartao(){var p=cP(),g=cGeoDe(p);cJanela('Cartão-resposta - '+p.n,'@page{size:A4 '+(p.f===4?'portrait':'landscape')+';margin:0}*{margin:0;box-sizing:border-box}svg{max-width:100%}@media screen{svg{height:auto!important}}@media print{svg{max-width:none}}','<div class="bar"><span>Imprima em tamanho real (100%), sem ajustar à página.</span><button onclick="print()">Imprimir</button></div>'+cFolhaSvg(g,hx(p.n)));}
+function cPdf(){
+  var p=cP(),t=T()[ta],e=cEst(p,t),n=e.al.length,bar=function(a,b,c){return'<span class="b"><i style="width:'+pct(a,b)+'%;background:'+c+'"></i></span> '+pct(a,b)+'%';},fs=p.q>44?6.3:p.q>30?7.4:8.6;
+  var tq=function(tt,a,campo,cor){return'<div><h2>'+tt+'</h2><table class="r"><tr><th>Questão</th>'+(e.ds.length?'<th>Descritor</th>':'')+'<th>'+(campo==='err'?'Erros':'Acertos')+'</th><th>Certa</th>'+(campo==='err'?'<th>Mais marcada</th>':'')+'</tr>'+a.slice(0,10).map(function(o){return'<tr><td>'+(o.i+1)+'</td>'+(e.ds.length?'<td>'+hx(o.d)+'</td>':'')+'<td class="l">'+bar(o[campo],n,cor)+' ('+o[campo]+')</td><td>'+p.g[o.i]+'</td>'+(campo==='err'?'<td>'+o.dis+'</td>':'')+'</tr>';}).join('')+'</table></div>';};
+  var c='<div class="bar"><span>Para salvar, escolha "Salvar como PDF".</span><button onclick="print()">Imprimir ou salvar</button></div><main><header>'+(/^data:image\//.test(esc.logo||'')?'<img src="'+esc.logo+'" alt="">':'')+'<div><h1>'+hx(p.n)+', '+hx(t.nome)+'</h1><p>'+hx(esc.escola)+'. Prof. '+hx(esc.prof)+', '+hx(esc.comp)+', '+hx(p.y)+'</p></div></header>'
+  +'<p class="s"><b>'+n+'</b> de '+t.alunos.length+' alunos corrigidos. Média de <b>'+num1(e.soma/n)+'</b> acertos em '+p.q+' questões (<b>'+pct(e.soma,n*p.q)+'%</b>).</p>'
+  +'<table class="g" style="font-size:'+fs+'pt"><thead><tr><th class="n">Aluno(a)</th>'+e.q.map(function(o){return'<th>'+(o.i+1)+'</th>';}).join('')+'<th>Total</th><th>%</th></tr>'+(e.ds.length?'<tr class="d"><th class="n">Descritor</th>'+e.q.map(function(o){return'<th>'+hx(o.d)+'</th>';}).join('')+'<th></th><th></th></tr>':'')+'<tr class="d"><th class="n">Gabarito</th>'+p.g.split('').map(function(x){return'<th>'+x+'</th>';}).join('')+'<th></th><th></th></tr></thead><tbody>'
+  +e.al.map(function(a){return'<tr><td class="n">'+hx(a.n)+'</td>'+a.r.split('').map(function(x,i){return'<td class="'+(x===p.g[i]?'ok':x==='-'?'br':'er')+'">'+(x==='-'?'–':x==='*'?'2':x)+'</td>';}).join('')+'<td><b>'+a.ac+'</b></td><td>'+pct(a.ac,p.q)+'</td></tr>';}).join('')
+  +'<tr class="d"><th class="n">Acertos da turma</th>'+e.q.map(function(o){return'<th>'+o.ok+'</th>';}).join('')+'<th>'+e.soma+'</th><th></th></tr></tbody></table><p class="lg">Verde: acertou. Vermelho: errou. Traço: em branco. 2: marcou duas letras.</p>'
+  +'<div class="dd">'+tq('Questões que mais erraram',e.pior,'err','#dc2626')+tq('Questões que mais acertaram',e.melhor,'ok','#059669')+'</div>'
+  +(e.ds.length?'<div class="ds"><h2>Acertos por descritor</h2><table class="r"><tr><th>Descritor</th><th>Habilidade</th><th>Questões</th><th>Acertos</th></tr>'+e.ds.map(function(d){var D=e.d[d];return'<tr><td>'+hx(d)+'</td><td class="l">'+(SAEB[d]||'')+'</td><td>'+D.q.join(', ')+'</td><td class="l">'+bar(D.ok,D.n,D.ok/D.n<.6?'#dc2626':'#059669')+'</td></tr>';}).join('')+'</table></div>':'')+'</main>';
+  cJanela(t.nome+' - '+p.n+' - '+p.y,'@page{size:A4 landscape;margin:9mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#111;font-size:9.5pt}main{max-width:1100px;margin:auto}@media screen{main{padding:16px;overflow-x:auto}}header{display:flex;gap:12px;align-items:center;border-bottom:2px solid #1d4ed8;padding-bottom:6px}header img{height:46px}h1{font-size:15pt;margin:0}header p{margin:2px 0 0}h2{font-size:11.5pt;margin:12px 0 5px}.s{margin:8px 0}table{border-collapse:collapse}td,th{border:1px solid #c5ccd6;text-align:center;padding:1.6px 2px}.g{width:100%}.g .n{text-align:left;white-space:nowrap;padding-right:6px;font-weight:400}.g thead{display:table-header-group}tr{break-inside:avoid}.d th{background:#eef2f7;font-weight:600}.g .d .n{font-weight:700}thead th{background:#dbe7fb}.ok{background:#d1fae5;color:#065f46}.er{background:#fee2e2;color:#991b1b}.br{color:#777}.lg{font-size:8pt;color:#555;margin:4px 0}.dd{display:flex;gap:18px;break-inside:avoid}.dd>div{flex:1}.r{width:100%}.r th{background:#eef2f7}.r td{padding:3px 6px}.r .l{text-align:left}.b{display:inline-block;width:80px;height:7px;background:#e5e7eb;vertical-align:middle;border-radius:4px;overflow:hidden}.b i{display:block;height:100%}h2{break-after:avoid}',c);
+}
+var _lib={};
+function cLib(u){return _lib[u]||(_lib[u]=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/'+u;s.onload=ok;s.onerror=function(){delete _lib[u];no(new Error('rede'));};document.head.appendChild(s);}));}
+function cCol(n){var s='';while(n>0){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26);}return s;}
+function cExcel(){
+  toast('Montando a planilha…','var(--primary2)');
+  cLib('exceljs@4.4.0/dist/exceljs.min.js').then(function(){return cMontaExcel(cP(),T()[ta]);}).then(function(b){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=cArq(T()[ta].nome+' - '+cP().n+' - '+cP().y)+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+  }).catch(function(){toast('Não consegui montar a planilha. Verifique a internet.','var(--danger-txt)');});
+}
+function cMontaExcel(p,t){
+  var e=cEst(p,t),n=e.al.length,X=new ExcelJS.Workbook(),q=p.q,f=function(c){return{type:'pattern',pattern:'solid',fgColor:{argb:c}};},bd={style:'thin',color:{argb:'FFC5CCD6'}},B={top:bd,left:bd,right:bd,bottom:bd},ct={horizontal:'center',vertical:'middle'};
+  var pinta=function(w,a,b){for(var r=a;r<=b;r++)w.getRow(r).eachCell({includeEmpty:true},function(c){c.border=B;if(c.col>2||r===a)c.alignment=ct;});};
+  // 1) no formato da planilha da coordenação: C, E e NR
+  var w=X.addWorksheet('Lançamento',{views:[{state:'frozen',xSplit:2,ySplit:5}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  w.addRow([esc.escola]);w.addRow([p.n+', '+t.nome+', '+p.y]);w.addRow(['Alunos na turma: '+t.alunos.length+'. Avaliados: '+n]);w.getRow(1).font=w.getRow(2).font={bold:true,size:12};
+  w.addRow(['','QUESTÃO'].concat(e.q.map(function(o){return o.i+1;}),['T']));w.addRow(['Nº',e.ds.length?'MATRIZ SAEB':'NOME'].concat(e.q.map(function(o){return o.d;}),['']));
+  var R0=6,R1=5+t.alunos.length,ult=cCol(q+2);
+  t.alunos.forEach(function(nm,i){var a=e.al.filter(function(z){return z.i===i;})[0],r=R0+i;w.addRow([i+1,nm].concat(e.q.map(function(o){return!a?'':a.r[o.i]===p.g[o.i]?'C':a.r[o.i]==='-'?'NR':'E';}),[a?{formula:'COUNTIF(C'+r+':'+ult+r+',"C")',result:a.ac}:'']));});
+  [['TOTAL DE ACERTOS','C','ok'],['TOTAL DE ERROS','E'],['NÃO RESPONDIDA','NR','br']].forEach(function(z){w.addRow(['',z[0]].concat(e.q.map(function(o){var c=cCol(o.i+3);return{formula:'COUNTIF('+c+R0+':'+c+R1+',"'+z[1]+'")',result:z[2]?o[z[2]]:n-o.ok-o.br};}),[{formula:'SUM(C'+(w.rowCount+1)+':'+ult+(w.rowCount+1)+')',result:e.q.reduce(function(s,o){return s+(z[2]?o[z[2]]:n-o.ok-o.br);},0)}]));});
+  pinta(w,4,w.rowCount);[4,5].forEach(function(r){w.getRow(r).eachCell(function(c){c.fill=f('FFDBE7FB');c.font={bold:true};});});for(var r=R1+1;r<=w.rowCount;r++)w.getRow(r).eachCell(function(c){c.fill=f('FFEEF2F7');c.font={bold:true};});
+  for(r=R0;r<=R1;r++)w.getRow(r).eachCell(function(c){if(c.value==='C')c.fill=f('FFD1FAE5');else if(c.value==='E')c.fill=f('FFFEE2E2');});
+  w.getColumn(1).width=5;w.getColumn(2).width=Math.min(48,Math.max(20,Math.max.apply(null,t.alunos.map(function(x){return x.length;}).concat([0]))+3));for(var c=3;c<=q+2;c++)w.getColumn(c).width=4.6;w.getColumn(q+3).width=6;
+  // 2) letra marcada por aluno
+  w=X.addWorksheet('Respostas',{views:[{state:'frozen',xSplit:2,ySplit:2}]});w.addRow(['Nº','Aluno(a)'].concat(e.q.map(function(o){return o.i+1;}),['Acertos','%']));w.addRow(['','GABARITO'].concat(p.g.split('')));
+  e.al.forEach(function(a){w.addRow([a.i+1,a.n].concat(a.r.split('').map(function(x){return x==='-'?'':x==='*'?'duas':x;}),[a.ac,a.ac/q]));w.lastRow.getCell(q+4).numFmt='0%';});pinta(w,1,w.rowCount);[1,2].forEach(function(r){w.getRow(r).font={bold:true};w.getRow(r).eachCell(function(c){c.fill=f('FFDBE7FB');});});
+  for(r=3;r<=w.rowCount;r++)for(c=3;c<=q+2;c++){var ce=w.getRow(r).getCell(c);ce.fill=f(ce.value===p.g[c-3]?'FFD1FAE5':ce.value?'FFFEE2E2':'FFFFFFFF');}
+  w.getColumn(1).width=5;w.getColumn(2).width=40;for(c=3;c<=q+2;c++)w.getColumn(c).width=5.4;w.getColumn(q+3).width=9;
+  // 3) questões, da mais errada para a mais acertada
+  w=X.addWorksheet('Questões');w.addRow(['Questão','Descritor','Certa','Acertos','Erros','Em branco','% de acertos','Errada mais marcada']);
+  e.q.slice().sort(function(a,b){return a.ok-b.ok||a.i-b.i;}).forEach(function(o){w.addRow([o.i+1,o.d,p.g[o.i],o.ok,o.err-o.br,o.br,o.ok/n,o.dis]);w.lastRow.getCell(7).numFmt='0%';});pinta(w,1,w.rowCount);w.getRow(1).font={bold:true};w.getRow(1).eachCell(function(c){c.fill=f('FFDBE7FB');});w.columns.forEach(function(c){c.width=14;c.alignment=ct;});w.getColumn(8).width=22;
+  if(e.ds.length){w=X.addWorksheet('Descritores');w.addRow(['Descritor','Habilidade','Questões','% de acertos']);e.ds.forEach(function(d){var D=e.d[d];w.addRow([d,SAEB[d]||'',D.q.join(', '),D.ok/D.n]);w.lastRow.getCell(4).numFmt='0%';});pinta(w,1,w.rowCount);w.getRow(1).font={bold:true};w.getRow(1).eachCell(function(c){c.fill=f('FFDBE7FB');});w.getColumn(1).width=12;w.getColumn(2).width=72;w.getColumn(3).width=18;w.getColumn(4).width=14;}
+  return X.xlsx.writeBuffer();
+}
+
+// ── GABARITO A PARTIR DA PROVA (PDF OU WORD) ──
+function cRecebeDoc(inp){
+  var f=inp.files&&inp.files[0];inp.value='';if(!f)return;cAviso('Lendo a prova…');
+  var pdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf',dx=/\.docx$/i.test(f.name);
+  if(!pdf&&!dx){cAviso('Envie um arquivo PDF ou Word (.docx).',1);return;}
+  f.arrayBuffer().then(function(b){return pdf?cLePdf(b):cLeDocx(b);}).then(function(o){
+    if(!COR.ed)return;var n=o.r.length,ach=o.r.filter(Boolean).length;
+    if(!ach){cAviso('Não encontrei respostas marcadas nessa prova. A letra certa precisa estar pintada, em negrito, colorida ou destacada, ou ter uma lista de gabarito no fim. Você pode marcar aqui embaixo.',1);return;}
+    if(n!==COR.ed.q&&n>=2)cAjQ(n);var r=[];for(var i=0;i<COR.ed.q;i++)r.push(o.r[i]||'-');cPoeGab(r,'Prova');
+  }).catch(function(){cAviso('Não consegui ler esse arquivo. Marque o gabarito aqui embaixo.',1);});
+}
+function cListaGab(txt){   // "Gabarito: 1-C 2-B ..."
+  var k=txt.toLowerCase().lastIndexOf('gabarito');if(k<0)return null;var s=txt.slice(k),re=/(?:^|[^\d])(\d{1,2})\s*[\)\.\-–:ªº]*\s*([A-E])(?![A-Za-zÀ-ú])(?!\s*[\)\.]?\s+[B-E](?![A-Za-zÀ-ú]))/g,m,o=[],n=0;
+  while((m=re.exec(s))){var i=+m[1];if(i>=1&&i<=60&&!o[i-1]){o[i-1]=m[2];n++;}}
+  if(n<3||n<o.length*.6)return null;for(var j=0;j<o.length;j++)o[j]=o[j]||'';return o;
+}
+function cUnico(v){   // qual das alternativas é diferente das outras?
+  var c={};v.forEach(function(x){c[x]=(c[x]||0)+1;});var k=Object.keys(c);if(k.length!==2)return-1;var u=k.filter(function(x){return c[x]===1;});return u.length===1&&v.length>2?v.indexOf(u[0]):-1;
+}
+function cGrupos(ms){var G=[],g=null;ms.forEach(function(m){if(m.l==='A'){g=[m];G.push(g);}else if(g&&m.l==='ABCDE'[g.length])g.push(m);});return G.filter(function(g){return g.length>=4;});}
+function cLeDocx(buf){
+  return cLib('jszip@3.10.1/dist/jszip.min.js').then(function(){return JSZip.loadAsync(buf);}).then(function(z){return Promise.all([z.file('word/document.xml').async('string'),z.file('word/numbering.xml')?z.file('word/numbering.xml').async('string'):'']);}).then(function(a){
+    var W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',P=new DOMParser(),D=P.parseFromString(a[0],'text/xml'),tg=function(e,n){return[].slice.call(e.getElementsByTagNameNS(W,n));},at=function(e,n){return e?e.getAttributeNS(W,n)||'':'';},letra={};
+    if(a[1]){var Q=P.parseFromString(a[1],'text/xml'),ab={};tg(Q,'abstractNum').forEach(function(x){ab[at(x,'abstractNumId')]=tg(x,'lvl').map(function(l){return/Letter/.test(at(tg(l,'numFmt')[0],'val'));});});tg(Q,'num').forEach(function(x){letra[at(x,'numId')]=ab[at(tg(x,'abstractNumId')[0],'val')]||[];});}
+    var ms=[],txt='',sq=0,alt=COR.ed.a;
+    tg(D,'p').forEach(function(p){
+      var rs=tg(p,'r').map(function(r){var pr=tg(r,'rPr')[0],g=function(n){return pr?tg(pr,n)[0]:null;},on=function(n){var e=g(n);return e&&!/^(0|false|none)$/.test(at(e,'val'))?'1':'0';},cor=at(g('color'),'val').toLowerCase();
+        return{t:tg(r,'t').map(function(x){return x.textContent;}).join(''),s:[on('highlight'),/^(auto|ffffff|)$/i.test(at(g('shd'),'fill'))?'':at(g('shd'),'fill'),/^(auto|000000|)$/.test(cor)?'':cor,on('b'),on('u')].join('|')};}).filter(function(r){return r.t.trim();});
+      var s=rs.map(function(r){return r.t;}).join('').trim();txt+=s+'\n';
+      var np=tg(p,'numPr')[0],num=np&&letra[at(tg(np,'numId')[0],'val')],lista=num&&num[+at(tg(np,'ilvl')[0],'val')||0],m=/^\(?\s*([A-Ea-e])\s*[\)\.\-–:]/.exec(s)||/^\(\s*[xX ]?\s*\)\s*([A-Ea-e])\b/.exec(s);
+      var est=rs.length?rs[rs.length-1].s:'';
+      if(m){ms.push({l:m[1].toUpperCase(),s:est+(/^\(\s*[xX]\s*\)/.test(s)?'x':'')});sq=0;}
+      else if(lista&&s){ms.push({l:'ABCDE'[sq%alt],s:est});sq++;}
+      else if(s)sq=0;
+    });
+    var G=cGrupos(ms),r=G.map(function(g){var i=cUnico(g.map(function(o){return o.s;}));if(i<0)i=cUnico(g.map(function(o){return o.s.split('|').slice(0,3).join();}));return i<0?'':'ABCDE'[i];}),l=cListaGab(txt);
+    return{r:l&&l.filter(Boolean).length>r.filter(Boolean).length?l:r};
+  });
+}
+function cLePdf(buf){
+  return cLib('pdfjs-dist@3.11.174/build/pdf.min.js').then(function(){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';return fetch(pdfjsLib.GlobalWorkerOptions.workerSrc).then(function(r){return r.blob();}).then(function(b){pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(b);}).then(function(){return pdfjsLib.getDocument({data:buf}).promise;});}).then(function(doc){
+    var ms=[],txt='',pg=function(i){
+      if(i>doc.numPages||i>20)return Promise.resolve();
+      return doc.getPage(i).then(function(p){var vp=p.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;var x=c.getContext('2d',{willReadFrequently:true});
+        return p.render({canvasContext:x,viewport:vp}).promise.then(function(){return p.getTextContent();}).then(function(tc){
+          tc.items.forEach(function(it){txt+=it.str+(it.hasEOL?'\n':' ');var s=it.str.trim(),m=/^([A-E])$/.exec(s)||/^\(?\s*([A-Ea-e])\s*[\)\.\-–:]/.exec(s);if(!m)return;
+            var t=pdfjsLib.Util.transform(vp.transform,it.transform),h=Math.hypot(t[2],t[3])||12,q=Math.min(it.width*2,h*(s.length>1?6:.8))||h*.7,X=Math.max(0,Math.round(t[4]-h*.22)),Y=Math.max(0,Math.round(t[5]-h*.95)),w=Math.max(2,Math.round(q+h*.44)),H=Math.max(2,Math.round(h*1.2)),d=x.getImageData(X,Y,w,H).data,dk=0,sa=0,n=w*H;
+            for(var j=0;j<d.length;j+=4){var a=Math.max(d[j],d[j+1],d[j+2]),b=Math.min(d[j],d[j+1],d[j+2]);dk+=255-(a+b)/2;sa+=a-b;}
+            ms.push({l:m[1].toUpperCase(),f:it.fontName,v:dk/n+sa/n,c:sa/n});});
+          c.width=0;return pg(i+1);});});};
+    return pg(1).then(function(){
+      var r=cGrupos(ms).map(function(g){var i=cUnico(g.map(function(o){return o.f;}));if(i<0){var o=g.map(function(z,k){return[z.v,k];}).sort(function(a,b){return b[0]-a[0];}),df=o[0][0]-o[1][0];if(df>22&&o[1][0]-o[o.length-1][0]<df*.6)i=o[0][1];}if(i<0){var u=g.map(function(z,k){return[z.c,k];}).sort(function(a,b){return b[0]-a[0];});if(u[0][0]>5&&u[1][0]<u[0][0]*.4)i=u[0][1];}return i<0?'':'ABCDE'[i];}),l=cListaGab(txt);
+      return{r:l&&l.filter(Boolean).length>=r.filter(Boolean).length?l:r};
+    });
+  });
+}
+// aluno renomeado ou excluído, ano apagado: os resultados acompanham
+function cComNuvem(f){cLiga();if(!cref){f(PV);return;}cref.once('value',function(s){f(s.val()||{});},function(){f(PV);});}
+function cMudaNome(t,i,novo){
+  var a=cChave(t,i),t2={alunos:t.alunos.slice()},tid=t.id,b=null;if(novo){t2.alunos[i]=novo;b=cChave(t2,i);}if(a===b)return;
+  cComNuvem(function(V){Object.keys(V.r||{}).forEach(function(p){var r=(V.r[p]||{})[tid];if(r&&r[a]){if(b)cSet('r/'+p+'/'+tid+'/'+b,r[a]);cSet('r/'+p+'/'+tid+'/'+a,null);}});});
+}
+function cApagaAno(y){cComNuvem(function(V){Object.keys(V.p||{}).forEach(function(p){if(V.p[p].y===y){cSet('r/'+p,null);cSet('p/'+p,null);}});});}
 
 // ── INIT ──
 (function init(){
