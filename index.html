@@ -1003,7 +1003,7 @@ tbody tr[hidden]{display:none}
 .oculto,.toolbar .oculto{display:none!important}
 
 /* ══ CORRETOR DE PROVAS ══ */
-body.tela-cor .toolbar,body.tela-cor .cab-ic{display:none!important}
+body.tela-cor .turma-tabs,body.tela-cor #tur-sel,body.tela-cor #qt-cel,body.tela-cor .toolbar,body.tela-cor .cab-ic{display:none!important}
 .cor{max-width:1120px;margin:0 auto;padding:20px 28px 60px;color:var(--txt)}
 .c-topo{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .c-topo h2{font-size:23px;font-weight:700;letter-spacing:-.02em;margin-right:auto;text-wrap:balance}
@@ -1045,6 +1045,9 @@ body.tela-cor .toolbar,body.tela-cor .cab-ic{display:none!important}
 .c-pe{margin-top:18px;display:flex;justify-content:flex-end}
 .c-abas{display:flex;gap:26px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
 .c-abas button{border:none;background:none;padding:12px 0;font:600 15px var(--font);color:var(--txt2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}.c-abas .on{color:var(--accent);border-color:var(--accent)}
+.c-tus{display:flex;flex-wrap:wrap;gap:8px}#c-tu{margin-top:18px}#c-tu .c-aj{margin:9px 0 0}#c-tu .c-aj:empty{display:none}
+.c-tus button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--border2);background:var(--surface);color:var(--txt);font:600 15px var(--font);cursor:pointer}.c-tus button:hover{border-color:var(--primary)}.c-tus .on{background:var(--primary2);border-color:var(--primary2);color:#fff}
+.c-tus.pr{margin-bottom:14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}.c-tus.pr button{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 18px;white-space:nowrap}.c-tus.pr span{font-size:12.5px;font-weight:500;color:var(--txt2)}.c-tus.pr .on span{color:rgba(255,255,255,.88)}
 .c-res{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:14px;color:var(--txt2)}.c-res .c-lk{margin-right:0}
 .c-lista{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden}
 .c-al{display:flex;align-items:center;border-bottom:1px solid var(--border)}.c-al:last-child,.c-lan:last-child{border-bottom:none}
@@ -2100,6 +2103,7 @@ function delTurma(){
   var ts=T(),t=ts[ta];if(!t)return;var tid=t.id,nm=t.nome;
   document.querySelectorAll('.overlay').forEach(function(o){o.classList.remove('show');});
   if(!confirm('Excluir "'+nm+'"? Não pode ser desfeito!'))return;
+  cApagaTur(tid);
   ts.splice(ta,1);if(est.notas&&est.notas[tid])delete est.notas[tid];if(obs&&obs[tid])delete obs[tid];
   est.turmas=ts;ta=Math.max(0,Math.min(ta,ts.length-1));
   render();autoSave();saveObs();toast('Turma "'+nm+'" excluída','var(--success-txt)');
@@ -3057,7 +3061,9 @@ function cNota(ac,q,max,m){if(ac<=0)return 0;var passo=(m||90)/100/(max/.5);retu
 function cFalta(p){return p.g.split('').filter(function(c){return c==='-';}).length;}
 function cVai(o){Object.keys(o).forEach(function(k){COR[k]=o[k];});render();window.scrollTo(0,0);}
 function abrirCorretor(){flushNow();ba=14;COR.tela='lista';render();document.querySelectorAll('.sb-item').forEach(function(b){b.classList.toggle('active',/abrirCorretor/.test(b.getAttribute('onclick')||''));});var h=document.getElementById('hdr-title');if(h)h.textContent='Corretor de provas';if(ehCel())toggleSidebar(false);window.scrollTo(0,0);}
-function bCor(){cLiga();if(COR.tela==='editar'&&COR.ed)return cTelaEditar();if(COR.tela==='prova'&&cP())return cTelaProva();COR.tela='lista';return cTelaLista();}
+function bCor(){cLiga();
+  if(COR.tela==='prova'&&cP()&&cP().y!==ano||COR.tela==='editar'&&COR.ed&&COR.ed.y!==ano){COR.tela='lista';COR.pid=null;COR.ed=null;}   // prova é do ano em que foi criada
+  if(COR.tela==='editar'&&COR.ed)return cTelaEditar();if(COR.tela==='prova'&&cP())return cTelaProva();COR.tela='lista';return cTelaLista();}
 
 // ── LISTA DE PROVAS ──
 function cTelaLista(){
@@ -3065,17 +3071,17 @@ function cTelaLista(){
   if(!ks.length)return h+'<div class="c-vazio"><p>Nenhuma prova em '+hx(ano)+'.</p><p>Crie a prova, informe o gabarito e imprima o cartão-resposta. Depois é só fotografar o cartão de cada aluno.</p></div></div>';
   h+='<div class="c-provas">';
   ks.forEach(function(k){var p=P[k],r=(PV.r||{})[k]||{},n=0;Object.keys(r).forEach(function(t){n+=Object.keys(r[t]).length;});var f=cFalta(p);
-    h+='<button class="c-prova" onclick="cVai({tela:\'prova\',pid:\''+k+'\',aba:\'corrigir\',lan:null})"><b>'+hx(p.n)+'</b><span>'+p.q+' questões, '+(n===1?'1 cartão corrigido':n+' cartões corrigidos')+'</span>'+(f?'<em>'+(f===1?'Falta 1 resposta':'Faltam '+f+' respostas')+' no gabarito</em>':'')+ic('chevron_right')+'</button>';});
+    h+='<button class="c-prova" onclick="cVai({tela:\'prova\',pid:\''+k+'\',aba:\'corrigir\',lan:null})"><b>'+hx(p.n)+'</b><span>'+hx(cNomes(p))+'</span><span>'+p.q+' questões, '+(n===1?'1 cartão corrigido':n+' cartões corrigidos')+'</span>'+(f?'<em>'+(f===1?'Falta 1 resposta':'Faltam '+f+' respostas')+' no gabarito</em>':'')+ic('chevron_right')+'</button>';});
   return h+'</div></div>';
 }
 // ── CRIAR / EDITAR PROVA ──
-function cNova(){COR.ed={id:null,n:'',q:10,a:4,f:2,g:vz(10),s:0,d:[],m:90};cVai({tela:'editar'});}
-function cEdita(){var p=cP();COR.ed={id:COR.pid,n:p.n,q:p.q,a:p.a,f:p.f,g:p.g,s:p.s?1:0,d:(p.d||'').split('|'),m:p.m||90};cVai({tela:'editar'});}
+function cNova(){COR.ed={id:null,n:'',q:10,a:4,f:2,g:vz(10),s:0,d:[],m:90,c:[],cm:false,y:ano};cVai({tela:'editar'});}
+function cEdita(){var p=cP();COR.ed={id:COR.pid,n:p.n,q:p.q,a:p.a,f:p.f,g:p.g,s:p.s?1:0,d:(p.d||'').split('|'),m:p.m||90,c:cTs(p).map(function(i){return T()[i].id;}),cm:true,y:p.y};cVai({tela:'editar'});}
 function seg(nome,ops,v){return'<div class="c-seg" role="group">'+ops.map(function(o){return'<button type="button" class="'+(o[0]===v?'on':'')+'" aria-pressed="'+(o[0]===v)+'" onclick="cEd(\''+nome+'\','+o[0]+')">'+o[1]+'</button>';}).join('')+'</div>';}
 function cTelaEditar(){
   var e=COR.ed;
   return'<div class="cor"><div class="c-topo"><button class="c-volta" onclick="cVai({tela:COR.ed.id?\'prova\':\'lista\'})" aria-label="Voltar">'+ic('arrow_back')+'</button><h2>'+(e.id?'Editar prova':'Nova prova')+'</h2></div>'
-  +'<div class="c-bloco c-form"><label for="c-n">Nome da prova</label><input id="c-n" type="text" maxlength="50" value="'+hx(e.n)+'" placeholder="Ex.: II Simulado" oninput="COR.ed.n=this.value">'
+  +'<div class="c-bloco c-form"><label for="c-n">Nome da prova</label><input id="c-n" type="text" maxlength="50" value="'+hx(e.n)+'" placeholder="Ex.: II Simulado" oninput="COR.ed.n=this.value;cAutoTurma(this.value,\'nome da prova\')"><div id="c-tu">'+cTuEd()+'</div>'
   +'<div class="c-lin"><div><label for="c-q">Número de questões</label><input id="c-q" type="number" inputmode="numeric" min="1" max="60" value="'+e.q+'" onchange="cEd(\'q\',+this.value)"></div>'
   +'<div><label>Alternativas</label>'+seg('a',[[4,'A a D'],[5,'A a E']],e.a)+'</div>'
   +'<div><label>Cartões por folha A4</label>'+(e.q<=20?seg('f',[[2,'2'],[4,'4']],e.f):seg('f',[[2,'2']],2))+'</div>'
@@ -3109,20 +3115,23 @@ function cPoeGab(r,origem){
   var e=COR.ed;e.g=r.map(function(x){return/^[A-E]$/.test(x)?x:'-';}).join('');render();var f=cFalta(e);
   cAviso(f?origem+': encontrei '+(e.q-f)+' de '+e.q+' respostas. Marque as que estão em amarelo e confira as outras.':origem+': encontrei as '+e.q+' respostas. Confira antes de salvar.',!!f);
 }
-function cSalvaProva(){
+function cSalvaProva(ok){
   var e=COR.ed,n=e.n.trim();if(!n){toast('Dê um nome para a prova','var(--danger-txt)');document.getElementById('c-n').focus();return;}
+  if(!e.c.length){toast('Escolha a turma da prova','var(--danger-txt)');document.getElementById('c-tu').scrollIntoView({block:'center'});return;}
+  var a0=e.id&&cP(),nr=0,R0=(PV.r||{})[e.id]||{};Object.keys(R0).forEach(function(k){nr+=Object.keys(R0[k]).length;});
+  if(ok!==true&&a0&&nr&&(a0.q!==e.q||a0.a!==e.a)){confirmar('Mudar a prova','Esta prova já tem '+(nr===1?'1 cartão corrigido':nr+' cartões corrigidos')+'. Mudar o número de questões ou de alternativas altera os acertos, e os cartões já impressos deixam de ser lidos. Quer mudar mesmo assim?',function(){cSalvaProva(true);});return;}
   var id=e.id||'p'+Date.now().toString(36),d=[];for(var i=0;i<e.q;i++)d.push(e.d[i]||'');
-  var v={n:n,q:e.q,a:e.a,f:e.f,g:e.g,m:e.m,s:e.s,y:e.id?cP().y:ano,t:e.id?cP().t:Date.now()};if(d.join(''))v.d=d.join('|');
+  var v={n:n,c:e.c.join('|'),q:e.q,a:e.a,f:e.f,g:e.g,m:e.m,s:e.s,y:e.id?cP().y:ano,t:e.id?cP().t:Date.now()};if(d.join(''))v.d=d.join('|');
   cSet('p/'+id,v);toast('Prova salva','var(--success-txt)');cVai({tela:'prova',pid:id,aba:'corrigir',ed:null});
 }
 function cApagaProva(){var p=cP(),id=COR.pid;confirmar('Apagar prova','Apagar "'+p.n+'" e todos os resultados dela? As notas já lançadas no portal continuam. Esta ação não pode ser desfeita.',function(){cSet('r/'+id,null);cSet('p/'+id,null);toast('Prova apagada','var(--success-txt)');cVai({tela:'lista',pid:null});});}
 
 // ── TELA DA PROVA ──
 function cTelaProva(){
-  var p=cP(),t=T()[ta],f=cFalta(p),h='<div class="cor"><div class="c-topo"><button class="c-volta" onclick="cVai({tela:\'lista\'})" aria-label="Voltar">'+ic('arrow_back')+'</button><div class="c-tit"><h2>'+hx(p.n)+'</h2><span>'+p.q+' questões</span></div>'
+  var p=cP(),ts=cTs(p);if(ts.indexOf(ta)<0&&ts.length)ta=ts[0];var t=T()[ta],f=cFalta(p),h='<div class="cor"><div class="c-topo"><button class="c-volta" onclick="cVai({tela:\'lista\'})" aria-label="Voltar">'+ic('arrow_back')+'</button><div class="c-tit"><h2>'+hx(p.n)+'</h2><span>'+p.q+' questões</span></div>'
   +'<button class="c-bt" onclick="cImprimeCartao()">'+ic('print')+'Cartão</button><button class="c-bt" onclick="cEdita()">'+ic('edit')+'Editar</button></div>';
   if(f)h+='<div class="c-aviso ruim">'+(f===1?'Falta 1 resposta':'Faltam '+f+' respostas')+' no gabarito. <button class="c-lk" onclick="cEdita()">Completar gabarito</button></div>';
-  h+='<div class="c-abas" role="tablist">'+[['corrigir','Corrigir'],['resultados','Resultados'],['lancar','Lançar notas']].map(function(a){return'<button role="tab" aria-selected="'+(COR.aba===a[0])+'" class="'+(COR.aba===a[0]?'on':'')+'" onclick="COR.aba=\''+a[0]+'\';render()">'+a[1]+'</button>';}).join('')+'</div>';
+  h+='<div class="c-abas" role="tablist">'+[['corrigir','Corrigir'],['resultados','Resultados'],['lancar','Lançar notas']].map(function(a){return'<button role="tab" aria-selected="'+(COR.aba===a[0])+'" class="'+(COR.aba===a[0]?'on':'')+'" onclick="COR.aba=\''+a[0]+'\';render()">'+a[1]+'</button>';}).join('')+'</div>'+cTuProva(p,ts);
   h+=COR.aba==='resultados'?cAbaRes(p,t):COR.aba==='lancar'?cAbaLan(p,t):cAbaCor(p,t,f);
   return h+'</div>';
 }
@@ -3316,7 +3325,7 @@ function cRecebeDoc(inp){
   var pdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf',dx=/\.docx$/i.test(f.name);
   if(!pdf&&!dx){cAviso('Envie um arquivo PDF ou Word (.docx).',1);return;}
   f.arrayBuffer().then(function(b){return pdf?cLePdf(b):cLeDocx(b);}).then(function(o){
-    if(!COR.ed)return;var n=o.r.length,ach=o.r.filter(Boolean).length;
+    if(!COR.ed)return;cAutoTurma(f.name.replace(/[_-]+/g,' ')+'\n'+(o.t||'').slice(0,1200),'arquivo da prova');var n=o.r.length,ach=o.r.filter(Boolean).length;
     if(!ach){cAviso('Não encontrei respostas marcadas nessa prova. A letra certa precisa estar pintada, em negrito, colorida ou destacada, ou ter uma lista de gabarito no fim. Você pode marcar aqui embaixo.',1);return;}
     if(n!==COR.ed.q&&n>=2)cAjQ(n);var r=[];for(var i=0;i<COR.ed.q;i++)r.push(o.r[i]||'-');cPoeGab(r,'Prova');
   }).catch(function(){cAviso('Não consegui ler esse arquivo. Marque o gabarito aqui embaixo.',1);});
@@ -3346,7 +3355,7 @@ function cLeDocx(buf){
       else if(s)sq=0;
     });
     var G=cGrupos(ms),r=G.map(function(g){var i=cUnico(g.map(function(o){return o.s;}));if(i<0)i=cUnico(g.map(function(o){return o.s.split('|').slice(0,3).join();}));return i<0?'':'ABCDE'[i];}),l=cListaGab(txt);
-    return{r:l&&l.filter(Boolean).length>r.filter(Boolean).length?l:r};
+    return{t:txt,r:l&&l.filter(Boolean).length>r.filter(Boolean).length?l:r};
   });
 }
 function cLePdf(buf){
@@ -3362,7 +3371,7 @@ function cLePdf(buf){
           c.width=0;return pg(i+1);});});};
     return pg(1).then(function(){
       var r=cGrupos(ms).map(function(g){var i=cUnico(g.map(function(o){return o.f;}));if(i<0){var o=g.map(function(z,k){return[z.v,k];}).sort(function(a,b){return b[0]-a[0];}),df=o[0][0]-o[1][0];if(df>22&&o[1][0]-o[o.length-1][0]<df*.6)i=o[0][1];}if(i<0){var u=g.map(function(z,k){return[z.c,k];}).sort(function(a,b){return b[0]-a[0];});if(u[0][0]>5&&u[1][0]<u[0][0]*.4)i=u[0][1];}return i<0?'':'ABCDE'[i];}),l=cListaGab(txt);
-      return{r:l&&l.filter(Boolean).length>=r.filter(Boolean).length?l:r};
+      return{t:txt,r:l&&l.filter(Boolean).length>=r.filter(Boolean).length?l:r};
     });
   });
 }
@@ -3373,6 +3382,31 @@ function cMudaNome(t,i,novo){
   cComNuvem(function(V){Object.keys(V.r||{}).forEach(function(p){var r=(V.r[p]||{})[tid];if(r&&r[a]){if(b)cSet('r/'+p+'/'+tid+'/'+b,r[a]);cSet('r/'+p+'/'+tid+'/'+a,null);}});});
 }
 function cApagaAno(y){cComNuvem(function(V){Object.keys(V.p||{}).forEach(function(p){if(V.p[p].y===y){cSet('r/'+p,null);cSet('p/'+p,null);}});});}
+
+// ── TURMAS DA PROVA ──
+function cTs(p){var c=(p.c||'').split('|').filter(Boolean),o=[];T().forEach(function(t,i){if(!c.length||c.indexOf(t.id)>=0)o.push(i);});return o.length?o:T().map(function(_,i){return i;});}
+function cNomes(p){var i=cTs(p);return i.length===T().length&&i.length>1?'Todas as turmas':i.map(function(k){return T()[k].nome;}).join(', ');}
+function cSerie(n){var m=/(\d+)\D*?([A-Za-z])?\s*$/.exec(n.trim());return m?{s:m[1],l:(m[2]||'').toUpperCase()}:{s:n,l:''};}
+function cAchaTurmas(txt){   // "9º ano", "9º A", "9A", "6º e 7º ano" → turmas que existem no portal
+  var o={},re=/(?:^|[^\d])(\d)\s*(?:[º°ªo]\s*)?(ano\b\s*)?["“']?([A-Za-z])?(?![A-Za-zÀ-ú\d])/gi,m,ts=T().map(function(t){var x=cSerie(t.nome);x.id=t.id;return x;});
+  while((m=re.exec(txt))){re.lastIndex=m.index+m[0].length;
+    var marca=/[º°ª]|ano/i.test(m[0])||m[3],L=m[3]&&(m[3]===m[3].toUpperCase()||/^\s*($|[,.;\n])/.test(txt.slice(re.lastIndex)))?m[3].toUpperCase():'';if(!marca)continue;
+    var d=ts.filter(function(t){return t.s===m[1];}),u=L?d.filter(function(t){return t.l===L;}):[];(u.length?u:/[º°ª]|ano/i.test(m[0])?d:[]).forEach(function(t){o[t.id]=1;});}
+  return Object.keys(o);
+}
+function cAutoTurma(txt,de){var e=COR.ed;if(!e||e.cm)return;var a=cAchaTurmas(txt);if(!a.length&&de!==e.cd)return;e.c=a;e.cd=de;cPintaTu();}
+function cPintaTu(){var d=document.getElementById('c-tu');if(d)d.innerHTML=cTuEd();}
+function cTuEd(){
+  var e=COR.ed,ts=T(),sr={};ts.forEach(function(t){var x=cSerie(t.nome).s;(sr[x]=sr[x]||[]).push(t.id);});
+  return'<label id="c-tl">Turmas que vão fazer esta prova</label><div class="c-tus" role="group" aria-labelledby="c-tl">'+ts.map(function(t){var on=e.c.indexOf(t.id)>=0;return'<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="cTocaTu(\''+t.id+'\')">'+(on?ic('check'):'')+hx(t.nome)+'</button>';}).join('')+'</div>'
+  +'<p class="c-aj">'+(!ts.length?'Crie uma turma primeiro.':e.c.length&&!e.cm?'Escolhi pelo '+e.cd+'. Toque nas turmas se quiser mudar.':e.c.length?'':'Toque nas turmas, ou escreva a turma no nome da prova, como "Simulado 9º ano", que eu escolho sozinho.')+'</p>';
+}
+function cTocaTu(id){
+  var e=COR.ed,i=e.c.indexOf(id);if(i>=0&&e.id&&Object.keys(cRes(e.id,id)).length){toast('Esta turma já tem cartões corrigidos. Apague os resultados dela antes de tirar.','var(--danger-txt)');return;}
+  e.cm=true;if(i<0)e.c.push(id);else e.c.splice(i,1);cPintaTu();
+}
+function cTuProva(p,ts){return'<div class="c-tus pr" role="group" aria-label="Turma">'+ts.map(function(i){var t=T()[i],R=cRes(COR.pid,t.id),n=t.alunos.filter(function(_,k){return R[cChave(t,k)];}).length;return'<button class="'+(i===ta?'on':'')+'" aria-pressed="'+(i===ta)+'" onclick="ta='+i+';render()"><b>'+hx(t.nome)+'</b><span>'+n+' de '+t.alunos.length+'</span></button>';}).join('')+'</div>';}
+function cApagaTur(tid){cComNuvem(function(V){Object.keys(V.p||{}).forEach(function(p){if(((V.r||{})[p]||{})[tid])cSet('r/'+p+'/'+tid,null);});});}
 
 // ── INIT ──
 (function init(){
